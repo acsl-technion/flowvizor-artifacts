@@ -1,0 +1,5 @@
+{
+    "hostname": "manual",
+    "experiment_core": 2,
+    "experiment_march": "MARCH_GOLDEN"
+}
