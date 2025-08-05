@@ -1,0 +1,25 @@
+comp:                 2fir
+commit:               f4789b66a2c99fccc692794e178878c1a0539d8b 
+branch:               add_IBPB
+
+# for rescue if lost
+saved_path:           /home/ofir/sca-fuzzer-ofir/research-repo/exec/debug_ibpb/return-indirect-BTB-ibpb/check-PBRSBA-fuzz/Post-Barrier-Reproduce 
+
+###################### CPU Details ####################
+Name:                 12th Gen Intel(R) Core(TM) i5-12500
+MCU version:          0x32
+Tested core:          0    
+
+
+###################### Mitigations ####################
+IA32_SPEC_CTRL:       0x401
+
+
+######################OS details:######################
+
+Distributor ID:       Ubuntu
+Description:          Ubuntu 22.04.5 LTS
+Release:              22.04
+Codename:             jammy
+
+
