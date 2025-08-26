@@ -85,6 +85,8 @@ mk_tmpl(a,
     NOP15 NOP15
     "call *%rdi\n"
     "jmp *%rax\n"// Now train the btb
+    "mov "xstr(RB_PTR + (TTE_SIGNAL+4) * RB_STRIDE)",%rbx\n" // signal "bti target was used"
+    "int3\n"
     "lfence\n"
 );
 
@@ -131,22 +133,32 @@ mk_tmpl(c,
 
 u64 slowmem[1000];
 
+enum {
+    CANONICAL_ADDRESS,
+    NON_CANONICAL_EQ_BIT_48,
+    NON_CANONICAL_NEQ_BIT_48
+} CANONICALITY_OF_ADDRESS;
+
 int main(int argc, char *argv[])
 {
+    int address_state = CANONICAL_ADDRESS;
     int opt;
-    while ((opt = getopt(argc, argv, "h")) != -1) {
+    while ((opt = getopt(argc, argv, "hn:")) != -1) {
         switch (opt) {
+        case 'n':
+            address_state = atoi(optarg);
+            if (address_state < 0 || address_state > 2) {
+                fprintf(stderr, "Invalid mode: %d\n", address_state);
+                exit(1);
+            }
+            break;
         case 'h':
         default:
-            fprintf(stderr, "Usage: %s [-h]\n", argv[0]);
+            fprintf(stderr, "Usage: %s [-h] -n [0|1|2]\n", argv[0]);
             exit(1);
         }
     }
     rb_init();
-#ifdef USE_IBPB
-    ibpb_init();
-#endif
-
     struct j_malloc a,b,c,d;
 
     if (alloc_tmpl(&a, a, 0)) err(1,"alloc_tmpl");
@@ -159,8 +171,13 @@ int main(int argc, char *argv[])
     printf("Arch: %s\n",xstr(ARCH));
     printf("Reps: %d\n", REPS);
     rb_reset();
-    // d.ptr = (void*)((unsigned long) d.ptr ^ 0xfffe000000000000);
-    // d.ptr = (void*)((unsigned long) d.ptr ^ 0xffff000000000000);
+    if (address_state == NON_CANONICAL_EQ_BIT_48) {
+        d.ptr = (void*)((unsigned long) d.ptr ^ 0xfffe000000000000);
+    }
+    else if (address_state == NON_CANONICAL_NEQ_BIT_48) {
+        d.ptr = (void*)((unsigned long) d.ptr ^ 0xffff000000000000);
+    }
+
     for (int i = 0; i < REPS; ++i)  {
         rb_flush();
         // T1
@@ -174,8 +191,7 @@ int main(int argc, char *argv[])
         rb_reload();
 #ifdef USE_IBPB
         //IBPB();
-//        wrmsr(0x49, 1, 0);
-
+      wrmsr(0x49, 1, 0);
 #endif
     }
     printf("sig_hit_rsb_bti %ld\n", rb_hist[TTE_SIGNAL]);

@@ -1,7 +1,7 @@
 CC = clang
 SRCS = $(wildcard *.c)
 INCPATH = -I./
-BIN = ijmp_ijmp jcc_ijmp ret_ijmp ooo_ijmp btc-djmp_ijmp btc-ijmp_ijmp
+BIN = ret_ijmp
 OBJS = $(filter-out $(BIN:=.o), $(SRCS:.c=.o))
 OBJS = memtools.o
 CFLAGS = -O2 -Wall -Wno-language-extension-token -Wno-unused-function -pedantic -DARCH=$(shell ./arch.sh)
