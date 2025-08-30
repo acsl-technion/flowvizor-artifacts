@@ -1,5 +1,0 @@
-intel-microcode:
-     3.20240312.1build1 500
-        500 http://il.archive.ubuntu.com/ubuntu noble/main amd64 Packages
-
-microcode       : 0x34
