@@ -1,0 +1,60 @@
+# Clauses (don't matter)
+contract_observation_clause: ct
+contract_execution_clause:
+    - cond
+
+executor_taskset: 2
+
+# Generation parameters (kept here just in case)
+input_gen_entropy_bits: 24
+inputs_per_class: 2
+
+min_successors_per_bb: 2
+max_successors_per_bb: 4
+
+min_bb_per_function: 4
+max_bb_per_function: 6
+
+program_size: 36
+avg_mem_accesses: 12
+
+program_generator_seed: 100
+input_gen_seed: 100
+
+# Removes all extensions besides indirect dispatch table
+disable_phr_reset: true
+disable_rsb_underflow_prologue: true
+disable_indirect_dispatch_table: false
+
+# No mwait at all
+x86_executor_enable_mwait_reset: false
+x86_executor_enable_reset_on_start_of_round: false
+
+executor_only: true
+executor_sample_sizes: [300]
+
+enable_observation_filter: true
+enable_speculation_filter: true
+
+# INSTRUCTIONS
+instruction_categories:
+- BASE-BINARY
+- BASE-BITBYTE
+- BASE-CMOV
+- BASE-CONVERT
+- BASE-DATAXFER
+- BASE-FLAGOP
+- BASE-LOGICAL
+- BASE-MISC
+- BASE-NOP
+- BASE-POP
+- BASE-PUSH
+- BASE-SETCC
+- BASE-STRINGOP
+- BASE-COND_BR
+- BASE-UNCOND_BR-INDIRECT
+
+logging_modes:
+    - info
+    - stat
+    - dbg_executor_raw
