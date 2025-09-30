@@ -1,4 +1,4 @@
-# Running the End-to-End Evaluation
+# Running the Contract Construction Latency Evaluation
 
 1. Run the evaluation in the branch **`evaluation-contract-construction-latency`** and with commit hash **`a9cbe86`**.
 

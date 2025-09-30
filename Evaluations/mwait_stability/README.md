@@ -1,13 +1,21 @@
-run the evaluation in the branch "evaluation-mwait-stability" and with commit hash b69bea1
+# Running the Mwait Stability Evaluation
 
-# Running the End-to-End Evaluation
-
-1. Run the evaluation in the branch **`evaluation-end-to-end`** and with commit hash **`05d35e4`**.
+1. Run the evaluation in the branch **`evaluation-mwait-stability`** and with commit hash **`b69bea1`** 
 
 2. To run the evaluation:  
    2.1. Place this evaluation directory in:  
    <pre>
-   $HOME/sca-fuzzer-ofir/evaluation/end_to_end 
+   $HOME/sca-fuzzer-ofir/evaluation/mwait_stability
    </pre>
-   2.2 Run: 
-   ```bash
+   2.2 Inside **`sca-fuzzer-ofir`** Run: 
+   <pre>
+   chmod +x ./evaluation/mwait_stability/generate-testcases.sh
+   chmod +x ./evaluation/mwait_stability/run_single_evaluation.sh
+   chmod +x ./evaluation/mwait_stability/run_all_evaluations.sh
+   ./evaluation/mwait_stability/generate-testcases.sh                 // To generate tests only
+   ./evaluation/mwait_stability/run_all_evaluations.sh                // To run the evaluation after generating tests
+   ./evaluation/mwait_stability/run_all_evaluations.sh -g             // To run the evaluation and generate tests before together
+   </pre>
+
+**Note:** the scripts need to run properly installed Revizor and when the "x86_executor" kernel module is loaded (see [Revizor: quick start guide](https://microsoft.github.io/sca-fuzzer/quick-start/))
+ 

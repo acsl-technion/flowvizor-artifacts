@@ -1,4 +1,4 @@
-# Running the End-to-End Evaluation
+# Running the Cond FPR Evaluation
 
 1. Run the evaluation in the branch **`evaluation-contract-construction-latency`** and with commit hash **`a9cbe86`** 
 (yes, it's the same branch as contract construction latency).
