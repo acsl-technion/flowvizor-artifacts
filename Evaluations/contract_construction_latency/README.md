@@ -15,5 +15,5 @@
    ./evaluation/contract_construction_latency/run_evaluation.sh                // To run the evaluation
    </pre>
 
-**Note:** the scripts need to run when the "x86_executor" kernel module is loaded (see [text](https://microsoft.github.io/sca-fuzzer/quick-start/))
+**Note:** the scripts need to run properly installed Revizor and when the "x86_executor" kernel module is loaded (see [Revizor: quick start guide](https://microsoft.github.io/sca-fuzzer/quick-start/))
  
