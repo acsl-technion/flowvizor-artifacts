@@ -1,6 +1,6 @@
 #!/bin/bash
 
-root_dir="$HOME/sca-fuzzer-ofir/evaluation/executor-runtime"
+root_dir="$HOME/sca-fuzzer-ofir/evaluation/executor_latency"
 source $HOME/venv-revizor/bin/activate
 old_dir=$(realpath $(pwd))
 cd $HOME/sca-fuzzer-ofir/ 
