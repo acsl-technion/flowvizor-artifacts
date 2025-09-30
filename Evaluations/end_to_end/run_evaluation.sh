@@ -1,10 +1,10 @@
 #!/bin/bash
 
-root_dir="$HOME/proj/sca-fuzzer-ofir/evaluation/end-to-end"
+root_dir="$HOME/sca-fuzzer-ofir/evaluation/end_to_end"
 source $HOME/venv-revizor/bin/activate
 old_dir=$(realpath $(pwd))
-cd $HOME/proj/sca-fuzzer-ofir/ 
-revizor="$HOME/proj/sca-fuzzer-ofir/revizor.py"
+cd $HOME/sca-fuzzer-ofir/ 
+revizor="$HOME/sca-fuzzer-ofir/revizor.py"
 
 # Parse params
 TESTS_NUMBER=10000

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-root_dir="$HOME/sca-fuzzer-ofir/evaluation/COND_FPR_original_again"
+root_dir="$HOME/sca-fuzzer-ofir/evaluation/cond_fpr"
 
 source $HOME/venv-revizor/bin/activate
 old_dir=$(realpath $(pwd))
