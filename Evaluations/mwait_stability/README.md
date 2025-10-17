@@ -18,4 +18,10 @@
    </pre>
 
 **Note:** the scripts need to run properly installed Revizor and when the "x86_executor" kernel module is loaded (see [Revizor: quick start guide](https://microsoft.github.io/sca-fuzzer/quick-start/))
- 
+
+3. Generate Paper Figures
+Either use our runs in `traces` or replace the files with your own results from step 2. 
+```sh
+python3 plot.py
+```
+
