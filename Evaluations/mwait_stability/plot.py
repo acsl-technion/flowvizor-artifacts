@@ -129,9 +129,9 @@ def main():
     # Define the three dataset directories
     base_dir = "traces"
     datasets = {
-        'cond': os.path.join(base_dir, "cond/"),
-        'ibp': os.path.join(base_dir, "ibp/"),
-        'btb': os.path.join(base_dir, "btb/")
+        'CBP': os.path.join(base_dir, "cond/"),
+        'IBP': os.path.join(base_dir, "ibp/"),
+        'iBTB': os.path.join(base_dir, "btb/")
     }
     
     # Process each dataset
@@ -145,8 +145,8 @@ def main():
     plt.figure(figsize=(4, 3))
     plt.rcParams.update({'font.size': 14})
     
-    colors = {'cond': 'blue', 'ibp': 'teal', 'btb': 'violet'}
-    markers = {'cond': 'o', 'ibp': 's', 'btb': '^'}
+    colors = {'CBP': 'blue', 'IBP': 'teal', 'iBTB': 'violet'}
+    markers = {'CBP': 'o', 'IBP': 's', 'iBTB': '^'}
     
     all_times = []
     
