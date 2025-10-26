@@ -1,0 +1,72 @@
+# Clauses
+program_generator_seed: 123456
+input_gen_seed: 123456
+
+contract_observation_clause: ct
+contract_execution_clause:
+    - seq
+
+executor_taskset: 2
+
+# Mwait duration 
+# x86_executor_mwait_duration_length: 5000000
+
+executor_sample_sizes:
+  - 50
+  - 100
+
+enable_observation_filter: true
+enable_speculation_filter: true
+
+logging_modes:
+    - info
+    - stat
+
+# Generation related parameters
+input_gen_entropy_bits: 24
+inputs_per_class: 2
+
+max_function_per_actor: 1
+min_function_per_actor: 1
+
+max_bb_per_function: 6
+min_bb_per_function: 4
+
+max_successors_per_bb: 4 # enable basic blocks with indirect branches
+min_successors_per_bb: 1 # no returns
+
+program_size: 16
+avg_mem_accesses: 8
+
+# INSTRUCTIONS
+instruction_categories:
+  - BASE-BINARY  # arithmetic instructions
+  - BASE-BITBYTE
+  - BASE-CMOV
+#  - BASE-COND_BR
+  - BASE-CONVERT
+  - BASE-DATAXFER
+  - BASE-LOGICAL
+  - BASE-MISC
+  - BASE-NOP
+ # - BASE-POP
+ # - BASE-PUSH
+  - BASE-SETCC
+  # - BASE-SEMAPHORE
+  - BASE-WIDENOP
+  - BASE-CALL # call instructions
+  # - BASE-STRINGOP
+  - BASE-UNCOND_BR-INDIRECT
+
+
+# for ret speculation 
+allow_indirect_calls: false
+use_call_alternative_probability: 0.5
+
+executor_filtering_repetitions: 10
+model_max_nesting: 4
+
+enable_priming: true
+
+x86_executor_enable_mwait_reset:  false
+x86_executor_enable_reset_on_start_of_round: true
