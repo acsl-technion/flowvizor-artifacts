@@ -1,0 +1,49 @@
+# Clauses
+contract_observation_clause: ct
+contract_execution_clause:
+    - cond
+
+executor_taskset: 2
+
+logging_modes:
+    - info
+    - stat
+
+# Generation related parameters
+input_gen_entropy_bits: 24
+inputs_per_class: 2
+
+min_successors_per_bb: 1
+max_successors_per_bb: 2
+
+min_bb_per_function: 5
+max_bb_per_function: 7
+
+program_size: 36
+avg_mem_accesses: 12
+
+program_generator_seed: 123456
+input_gen_seed: 123456
+
+# Perform the generation with SEQ boosting  
+gen_seq_mode: true
+
+# Disable uncessary extensions
+disable_indirect_dispatch_table: true
+disable_phr_reset: true
+
+# INSTRUCTIONS
+instruction_categories:
+- BASE-BINARY
+- BASE-BITBYTE
+- BASE-CMOV
+- BASE-CONVERT
+- BASE-DATAXFER
+- BASE-FLAGOP
+- BASE-LOGICAL
+- BASE-MISC
+- BASE-NOP
+- BASE-POP
+- BASE-PUSH
+- BASE-SETCC
+- BASE-COND_BR

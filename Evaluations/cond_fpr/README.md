@@ -1,6 +1,6 @@
 # Running the Cond FPR Evaluation
 
-1. Run the evaluation in the branch **`evaluation-contract-construction-latency`** and with commit hash **`a9cbe86`** 
+1. Run the evaluation in the branch **`evaluation-contract-construction-latency`** and with commit hash **`dfb79bdb68bd11a2f60b564c3815056008ca7f40`** 
 (yes, it's the same branch as contract construction latency).
 
 2. To run the evaluation:  
