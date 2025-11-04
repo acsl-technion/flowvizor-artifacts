@@ -26,7 +26,7 @@ logging_modes:
 
 # Generation related parameters
 input_gen_entropy_bits: 24
-inputs_per_class: 2
+inputs_per_class: 1
 
 min_successors_per_bb: 1
 max_successors_per_bb: 2

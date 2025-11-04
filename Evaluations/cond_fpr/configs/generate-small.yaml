@@ -42,8 +42,8 @@ instruction_categories:
 - BASE-FLAGOP
 - BASE-LOGICAL
 - BASE-MISC
-- BASE-NOP
-- BASE-POP
+# - BASE-NOP
+# - BASE-POP
 - BASE-PUSH
 - BASE-SETCC
 - BASE-COND_BR

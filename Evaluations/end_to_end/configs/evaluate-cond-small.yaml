@@ -22,7 +22,7 @@ executor_sample_sizes: [10]
 # Just in case, keep the generation params
 # Generation related parameters
 input_gen_entropy_bits: 24
-inputs_per_class: 2
+inputs_per_class: 1
 
 min_successors_per_bb: 1
 max_successors_per_bb: 2
