@@ -11,7 +11,6 @@
 #    -c <root_dir>        Base directory for campaign results (default: $HOME/sca-fuzzer/evaluation/indirect_flood)
 #    -n <tests_number>    Number of test cases per campaign (default: 10000)
 #    -i <inputs_number>   Number of input samples per test (default: 20)
-#    -b                   Enable BTB-only check (default: false)
 #
 # -----------------------------------------------------------------------------
 set -euo pipefail

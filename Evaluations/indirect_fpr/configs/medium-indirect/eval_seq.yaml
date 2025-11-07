@@ -1,0 +1,42 @@
+# Clauses
+program_generator_seed: 123456
+input_gen_seed: 123456
+
+contract_observation_clause: ct
+contract_execution_clause:
+    - seq
+
+executor_taskset: 2
+
+# Mwait duration 
+# x86_executor_mwait_duration_length: 5000000
+
+executor_sample_sizes:
+  - 50
+  - 100
+
+enable_observation_filter: true
+enable_speculation_filter: true
+
+logging_modes:
+    - info
+    - stat
+
+# Generation related parameters
+input_gen_entropy_bits: 24
+inputs_per_class: 1
+
+
+# for ret speculation
+allow_indirect_calls: false
+use_call_alternative_probability: 0.5
+
+executor_filtering_repetitions: 10
+model_max_nesting: 10
+
+perform_speculative_updates_check: true
+
+enable_priming: true
+
+x86_executor_enable_mwait_reset:  false
+x86_executor_enable_reset_on_start_of_round: true
