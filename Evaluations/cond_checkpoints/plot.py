@@ -78,7 +78,7 @@ if len(sys.argv) > 3:
 else:
     COND_LOG = "cond"
     AM_LOG = "am"
-    RES_FILENAME = "res.png"
+    RES_FILENAME = "loop-exponential.png"
 
 # --- Parse logs ---
 am_chk, am_spec, am_total = parse_log(AM_LOG)
@@ -111,21 +111,25 @@ if len(am_chk_f) == 0:
 x = np.arange(5, 16, 2)
 
 # --- Plot ---
-plt.figure(figsize=(12, 6))
+plt.figure(figsize=(6, 3))
+plt.rcParams.update({'font.size': 14})
+plt.rcParams.update({'pdf.fonttype': 42})
 
 # AM
-plt.plot(x, am_chk_f, label="AM", linestyle="--", color="tab:blue")
+plt.plot(x, am_chk_f, label="AM", marker="o", color="tab:orange")
 # plt.plot(x, am_spec_f, label="AM speculated instructions (COND faster only)", linestyle="-", color="tab:blue", alpha=0.8)
 
 # COND
-plt.plot(x, cond_chk_f, label="COND", linestyle="--", color="tab:orange")
+plt.plot(x, cond_chk_f, label="COND", marker="x", color="tab:blue")
 # plt.plot(x, cond_spec_f, label="COND speculated instructions (COND faster only)", linestyle="-", color="tab:orange", alpha=0.8)
 
-plt.xlabel("loop iterations")
-plt.ylabel("mis-predictions visited")
-plt.title("Amount of mis-predictions visited according to number of loop iterations")
+plt.xlabel("#Loop Iterations")
+plt.ylabel("#visited mispredictions")
+# plt.title("Amount of mis-predictions visited according to number of loop iterations")
 plt.legend()
+plt.yticks([0, 10000, 20000, 30000], ["0", "10k", "20k", "30k"])
 plt.grid(True)
 plt.tight_layout()
 plt.savefig(RES_FILENAME, dpi=300)
-plt.show()
+plt.savefig(RES_FILENAME.replace(".png", ".pdf"))
+# plt.show()
