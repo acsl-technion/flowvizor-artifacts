@@ -1,0 +1,31 @@
+
+INFO: [fuzzer] Starting at 01:47:17
+execution clause:  ['cond-am']
+TEST0:
+
+==== MicroProf Report ====
+fuzzing_round                            calls=       1  total=112257.778 ms  avg=112257777.72 µs  max=112257.778 ms
+boost_inputs                             calls=       1  total=112225.380 ms  avg=112225380.12 µs  max=112225.380 ms
+trace_test_case_with_taints              calls=       1  total=112225.358 ms  avg=112225358.39 µs  max=112225.358 ms
+_execute_test_case                       calls=       1  total=112225.347 ms  avg=112225347.42 µs  max=112225.347 ms
+X86UnicornCondAM.speculate_instruction   calls= 1802500  total= 24845.964 ms  avg=   13.78 µs  max=   3.899 ms
+model.rollback                           calls=  163820  total=  8755.222 ms  avg=   53.44 µs  max=   0.170 ms
+model.checkpoint                         calls=  163820  total=  8180.906 ms  avg=   49.94 µs  max=   3.869 ms
+model.reset_model                        calls=      20  total=    27.267 ms  avg= 1363.33 µs  max=   2.325 ms
+collect_traces                           calls=       1  total=    20.130 ms  avg=20130.14 µs  max=  20.130 ms
+executor.trace_test_case                 calls=       1  total=    20.075 ms  avg=20075.03 µs  max=  20.075 ms
+executor.load_test_case                  calls=       1  total=     2.325 ms  avg= 2324.70 µs  max=   2.325 ms
+load_test_case                           calls=       1  total=     0.780 ms  avg=  779.79 µs  max=   0.780 ms
+==== End Report ====
+
+
+Duration: 0.000
+Finished at 01:49:09
+
+==== MicroProf Report ====
+==== End Report ====
+
+
+==== MicroProf Report ====
+==== End Report ====
+

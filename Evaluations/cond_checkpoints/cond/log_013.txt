@@ -1,0 +1,23 @@
+
+INFO: [fuzzer] Starting at 01:49:10
+execution clause:  ['cond']
+TEST0:
+
+==== MicroProf Report ====
+fuzzing_round                            calls=       1  total= 29609.627 ms  avg=29609626.65 µs  max=29609.627 ms
+boost_inputs                             calls=       1  total= 29584.913 ms  avg=29584913.27 µs  max=29584.913 ms
+trace_test_case_with_taints              calls=       1  total= 29584.897 ms  avg=29584896.93 µs  max=29584.897 ms
+_execute_test_case                       calls=       1  total= 29584.885 ms  avg=29584885.02 µs  max=29584.885 ms
+X86UnicornCond.speculate_instruction     calls=  247453  total= 17830.556 ms  avg=   72.06 µs  max=   2.020 ms
+X86UnicornCond.checkpoint                calls=   17360  total=  1159.300 ms  avg=   66.78 µs  max=   1.748 ms
+X86UnicornCond.rollback                  calls=   17360  total=  1044.054 ms  avg=   60.14 µs  max=   0.236 ms
+collect_traces                           calls=       1  total=    20.146 ms  avg=20145.53 µs  max=  20.146 ms
+executor.trace_test_case                 calls=       1  total=    20.089 ms  avg=20088.62 µs  max=  20.089 ms
+X86UnicornCond.reset_model               calls=      20  total=     4.605 ms  avg=  230.26 µs  max=   1.292 ms
+executor.load_test_case                  calls=       1  total=     2.300 ms  avg= 2299.93 µs  max=   2.300 ms
+load_test_case                           calls=       1  total=     0.785 ms  avg=  785.39 µs  max=   0.785 ms
+==== End Report ====
+
+
+Duration: 0.000
+Finished at 01:49:40
