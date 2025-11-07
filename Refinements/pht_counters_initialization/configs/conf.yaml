@@ -1,0 +1,24 @@
+# Clauses (don't matter)
+contract_observation_clause: ct
+contract_execution_clause:
+    - cond
+
+executor_taskset: 2
+
+# Mwait only on start of round
+x86_executor_enable_mwait_reset: false
+x86_executor_enable_reset_on_start_of_round: true
+x86_executor_mwait_duration_length: 50000000
+
+executor_only: true
+executor_sample_sizes: [10]
+
+enable_observation_filter: true
+enable_speculation_filter: true
+
+logging_modes:
+    - info
+    - stat
+    - dbg_executor_raw
+    - dbg_dump_htraces
+    - dbg_filters
