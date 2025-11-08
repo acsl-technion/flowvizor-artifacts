@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# root_dir="$HOME/sca-fuzzer-ofir/evaluation/end_to_end"
+# root_dir="$HOME/sca-fuzzer/evaluation/end_to_end"
 # source $HOME/venv-revizor/bin/activate
 # old_dir=$(realpath $(pwd))
 # cd $root_dir

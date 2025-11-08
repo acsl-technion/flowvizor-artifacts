@@ -22,8 +22,7 @@ while getopts "l:t:" opt; do
   esac
 done
 
-# EXEC_DIR="/home/ofir/sca-fuzzer/research-repo/exec/${VIOLATION_DIR}"
-EXEC_DIR="/home/ofir/sca-fuzzer/research-repo/${VIOLATION_DIR}"
+EXEC_DIR="$HOME/sca-fuzzer/research-repo/${VIOLATION_DIR}"
 # INPUT_FILES=(${EXEC_DIR}/input_00*.bin)
 INPUT_FILES=(${EXEC_DIR}/inputs/input_00*.bin)
 

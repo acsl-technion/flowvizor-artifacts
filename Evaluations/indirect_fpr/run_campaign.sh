@@ -33,7 +33,7 @@ set -euo pipefail
 
 # === Default parameters ======================================================
 HOME=$(eval echo ~${SUDO_USER:-$USER})
-REVIZOR_DIR="$HOME/sca-fuzzer-ofir"
+REVIZOR_DIR="$HOME/sca-fuzzer"
 ROOT_DIR="$HOME/InsideTheBlackBox-Artifacts/Evaluations/indirect_fpr" # TODO: change this path
 GENERATION_DIR="$ROOT_DIR/testcases" # todo: make it configurable with installation
 CONFIGS_DIR="$ROOT_DIR/configs" # todo: make it configurable with installation

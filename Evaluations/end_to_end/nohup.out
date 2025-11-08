@@ -1,13 +1,13 @@
 >>> Generating small testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
-[ERROR] The working directory `/home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/small_testcases` does not exist
+[ERROR] The working directory `/home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/small_testcases` does not exist
 >>> Generating medium testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
-[ERROR] The working directory `/home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/medium_testcases` does not exist
+[ERROR] The working directory `/home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/medium_testcases` does not exist
 >>> Generating small testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 17:58:04
@@ -37,7 +37,7 @@ Discarded Test Cases:
 Duration: 0.000
 Finished at 18:03:16
 >>> Generating medium testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 18:03:18
@@ -67,7 +67,7 @@ Discarded Test Cases:
 Duration: 0.000
 Finished at 18:08:37
 >>> Generating large testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 18:08:39
@@ -105,7 +105,7 @@ Finished at 18:14:06
 >>> Evaluating large testcases am...
 <<< Done
 >>> Generating small testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 01:13:41
@@ -143,7 +143,7 @@ Discarded Test Cases:
 Duration: 0.000
 Finished at 01:13:42
 >>> Generating small testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 01:16:54
@@ -188,7 +188,7 @@ Discarded Test Cases:
 Duration: 0.000
 Finished at 01:16:54
 >>> Generating small testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 01:35:26
@@ -236,7 +236,7 @@ Discarded Test Cases:
 Duration: 0.000
 Finished at 01:35:26
 >>> Generating small testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 01:35:44
@@ -284,7 +284,7 @@ Discarded Test Cases:
 Duration: 0.000
 Finished at 01:35:44
 >>> Generating small testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 01:38:28
@@ -328,7 +328,7 @@ Discarded Test Cases:
 Duration: 0.000
 Finished at 01:38:29
 >>> Generating small testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 01:43:39
@@ -372,16 +372,16 @@ Discarded Test Cases:
 Duration: 0.000
 Finished at 01:43:39
 >>> Generating small testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 01:48:57
 execution clause:  ['cond']
-1     ( 1%)| Stats: Cls:0/0,In:20,R:0,SF:0,OF:0,Fst:0,CN:0,CT:0,P1:0,CS:0,FC:0,SU:0,PM:0,P2:0,V:0                           File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 32, in parser_assert
+1     ( 1%)| Stats: Cls:0/0,In:20,R:0,SF:0,OF:0,Fst:0,CN:0,CT:0,P1:0,CS:0,FC:0,SU:0,PM:0,P2:0,V:0                           File "/home/username/sca-fuzzer/src/asm_parser.py", line 32, in parser_assert
     parser_error(line_number, explanation)
-  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 24, in parser_error
+  File "/home/username/sca-fuzzer/src/asm_parser.py", line 24, in parser_error
     logger.error(
-  File "/home/yonatan/sca-fuzzer-ofir/src/util.py", line 204, in error
+  File "/home/username/sca-fuzzer/src/util.py", line 204, in error
     print_stack(limit=3)
 
 Encountered an unrecoverable error
@@ -391,15 +391,15 @@ Traceback:
 ERROR: [AsmParser]  Error while parsing assembly (line 0)
        Issue: Unknown label .exit_0
 >>> Generating medium testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 01:48:59
-  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 32, in parser_assert
+  File "/home/username/sca-fuzzer/src/asm_parser.py", line 32, in parser_assert
     parser_error(line_number, explanation)
-  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 24, in parser_error
+  File "/home/username/sca-fuzzer/src/asm_parser.py", line 24, in parser_error
     logger.error(
-  File "/home/yonatan/sca-fuzzer-ofir/src/util.py", line 204, in error
+  File "/home/username/sca-fuzzer/src/util.py", line 204, in error
     print_stack(limit=3)
 execution clause:  ['cond']
 
@@ -410,15 +410,15 @@ Traceback:
 ERROR: [AsmParser]  Error while parsing assembly (line 0)
        Issue: Unknown label .exit_0
 >>> Generating large testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 01:49:01
-  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 32, in parser_assert
+  File "/home/username/sca-fuzzer/src/asm_parser.py", line 32, in parser_assert
     parser_error(line_number, explanation)
-  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 24, in parser_error
+  File "/home/username/sca-fuzzer/src/asm_parser.py", line 24, in parser_error
     logger.error(
-  File "/home/yonatan/sca-fuzzer-ofir/src/util.py", line 204, in error
+  File "/home/username/sca-fuzzer/src/util.py", line 204, in error
     print_stack(limit=3)
 execution clause:  ['cond']
 
@@ -430,16 +430,16 @@ ERROR: [AsmParser]  Error while parsing assembly (line 0)
        Issue: Unknown label .exit_0
 <<< Done
 >>> Generating small testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 01:49:28
 execution clause:  ['cond']
-1     ( 1%)| Stats: Cls:0/0,In:20,R:0,SF:0,OF:0,Fst:0,CN:0,CT:0,P1:0,CS:0,FC:0,SU:0,PM:0,P2:0,V:0                           File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 32, in parser_assert
+1     ( 1%)| Stats: Cls:0/0,In:20,R:0,SF:0,OF:0,Fst:0,CN:0,CT:0,P1:0,CS:0,FC:0,SU:0,PM:0,P2:0,V:0                           File "/home/username/sca-fuzzer/src/asm_parser.py", line 32, in parser_assert
     parser_error(line_number, explanation)
-  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 24, in parser_error
+  File "/home/username/sca-fuzzer/src/asm_parser.py", line 24, in parser_error
     logger.error(
-  File "/home/yonatan/sca-fuzzer-ofir/src/util.py", line 204, in error
+  File "/home/username/sca-fuzzer/src/util.py", line 204, in error
     print_stack(limit=3)
 
 Encountered an unrecoverable error
@@ -449,15 +449,15 @@ Traceback:
 ERROR: [AsmParser]  Error while parsing assembly (line 0)
        Issue: Unknown label .exit_0
 >>> Generating medium testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 01:49:30
-  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 32, in parser_assert
+  File "/home/username/sca-fuzzer/src/asm_parser.py", line 32, in parser_assert
     parser_error(line_number, explanation)
-  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 24, in parser_error
+  File "/home/username/sca-fuzzer/src/asm_parser.py", line 24, in parser_error
     logger.error(
-  File "/home/yonatan/sca-fuzzer-ofir/src/util.py", line 204, in error
+  File "/home/username/sca-fuzzer/src/util.py", line 204, in error
     print_stack(limit=3)
 execution clause:  ['cond']
 
@@ -468,15 +468,15 @@ Traceback:
 ERROR: [AsmParser]  Error while parsing assembly (line 0)
        Issue: Unknown label .exit_0
 >>> Generating large testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 01:49:32
-  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 32, in parser_assert
+  File "/home/username/sca-fuzzer/src/asm_parser.py", line 32, in parser_assert
     parser_error(line_number, explanation)
-  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 24, in parser_error
+  File "/home/username/sca-fuzzer/src/asm_parser.py", line 24, in parser_error
     logger.error(
-  File "/home/yonatan/sca-fuzzer-ofir/src/util.py", line 204, in error
+  File "/home/username/sca-fuzzer/src/util.py", line 204, in error
     print_stack(limit=3)
 execution clause:  ['cond']
 
@@ -488,7 +488,7 @@ ERROR: [AsmParser]  Error while parsing assembly (line 0)
        Issue: Unknown label .exit_0
 <<< Done
 >>> Generating small testcases...
-/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
   import pkg_resources
 
 INFO: [fuzzer] Starting at 02:12:47

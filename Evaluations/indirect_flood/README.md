@@ -6,9 +6,9 @@
 2. To run the evaluation:  
    2.1. Place this evaluation directory in:  
    <pre>
-   $HOME/sca-fuzzer-ofir/evaluation/cond_fpr
+   $HOME/sca-fuzzer/evaluation/cond_fpr
    </pre>
-   2.2 Inside **`sca-fuzzer-ofir`** Run: 
+   2.2 Inside **`sca-fuzzer`** Run: 
    <pre>
    chmod +x ./evaluation/cond_fpr/generate-testcases.sh
    chmod +x ./evaluation/cond_fpr/run_evaluation.sh

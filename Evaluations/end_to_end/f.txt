@@ -3,7 +3,7 @@ index 2afc6d1..8ee042b 100644
 --- a/Evaluations/end_to_end/am/log_large.txt
 +++ b/Evaluations/end_to_end/am/log_large.txt
 @@ -1,150001 +1,27 @@
-+/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
++/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
 +  import pkg_resources
  execution clause:  ['cond-am']
 -TEST0:
@@ -150011,31 +150011,31 @@ index 2afc6d1..8ee042b 100644
 +  Line 70: Error: symbol `.exit_0' is already defined
 +    (the line was parsed as .exit_0:)
 +Traceback (most recent call last):
-+  File "/home/yonatan/sca-fuzzer-ofir/revizor.py", line 21, in <module>
++  File "/home/username/sca-fuzzer/revizor.py", line 21, in <module>
 +    exit_code = main()
-+  File "/home/yonatan/sca-fuzzer-ofir/src/cli.py", line 420, in main
++  File "/home/username/sca-fuzzer/src/cli.py", line 420, in main
 +    exit_code = fuzzer.start_random(args.num_test_cases, args.num_inputs, args.timeout,
-+  File "/home/yonatan/sca-fuzzer-ofir/src/fuzzer.py", line 116, in start_random
++  File "/home/username/sca-fuzzer/src/fuzzer.py", line 116, in start_random
 +    return self._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/x86/x86_fuzzer.py", line 142, in _start
++  File "/home/username/sca-fuzzer/src/x86/x86_fuzzer.py", line 142, in _start
 +    return super()._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/fuzzer.py", line 192, in _start
++  File "/home/username/sca-fuzzer/src/fuzzer.py", line 192, in _start
 +    test_case: TestCase = self.asm_parser.parse_file(self.existing_test_case)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 167, in parse_file
++  File "/home/username/sca-fuzzer/src/asm_parser.py", line 167, in parse_file
 +    self.generator.assemble(asm_file, obj_file, bin_file)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/generator.py", line 348, in assemble
++  File "/home/username/sca-fuzzer/src/generator.py", line 348, in assemble
 +    raise e
-+  File "/home/yonatan/sca-fuzzer-ofir/src/generator.py", line 341, in assemble
++  File "/home/username/sca-fuzzer/src/generator.py", line 341, in assemble
 +    out = run(f"as {asm_file} -o {obj_file}", shell=True, check=True, capture_output=True)
 +  File "/usr/lib/python3.9/subprocess.py", line 528, in run
 +    raise CalledProcessError(retcode, process.args,
-+subprocess.CalledProcessError: Command 'as /home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/large_testcases/tc0/program.asm.patched.asm -o /home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/large_testcases/tc0/program.asm.patched.o' returned non-zero exit status 1.
++subprocess.CalledProcessError: Command 'as /home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/large_testcases/tc0/program.asm.patched.asm -o /home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/large_testcases/tc0/program.asm.patched.o' returned non-zero exit status 1.
 diff --git a/Evaluations/end_to_end/am/log_medium.txt b/Evaluations/end_to_end/am/log_medium.txt
 index fe75a4a..38974cd 100644
 --- a/Evaluations/end_to_end/am/log_medium.txt
 +++ b/Evaluations/end_to_end/am/log_medium.txt
 @@ -1,149933 +1,27 @@
-+/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
++/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
 +  import pkg_resources
  execution clause:  ['cond-am']
 -TEST0:
@@ -299975,31 +299975,31 @@ index fe75a4a..38974cd 100644
 +  Line 57: Error: symbol `.exit_0' is already defined
 +    (the line was parsed as .exit_0:)
 +Traceback (most recent call last):
-+  File "/home/yonatan/sca-fuzzer-ofir/revizor.py", line 21, in <module>
++  File "/home/username/sca-fuzzer/revizor.py", line 21, in <module>
 +    exit_code = main()
-+  File "/home/yonatan/sca-fuzzer-ofir/src/cli.py", line 420, in main
++  File "/home/username/sca-fuzzer/src/cli.py", line 420, in main
 +    exit_code = fuzzer.start_random(args.num_test_cases, args.num_inputs, args.timeout,
-+  File "/home/yonatan/sca-fuzzer-ofir/src/fuzzer.py", line 116, in start_random
++  File "/home/username/sca-fuzzer/src/fuzzer.py", line 116, in start_random
 +    return self._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/x86/x86_fuzzer.py", line 142, in _start
++  File "/home/username/sca-fuzzer/src/x86/x86_fuzzer.py", line 142, in _start
 +    return super()._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/fuzzer.py", line 192, in _start
++  File "/home/username/sca-fuzzer/src/fuzzer.py", line 192, in _start
 +    test_case: TestCase = self.asm_parser.parse_file(self.existing_test_case)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 167, in parse_file
++  File "/home/username/sca-fuzzer/src/asm_parser.py", line 167, in parse_file
 +    self.generator.assemble(asm_file, obj_file, bin_file)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/generator.py", line 348, in assemble
++  File "/home/username/sca-fuzzer/src/generator.py", line 348, in assemble
 +    raise e
-+  File "/home/yonatan/sca-fuzzer-ofir/src/generator.py", line 341, in assemble
++  File "/home/username/sca-fuzzer/src/generator.py", line 341, in assemble
 +    out = run(f"as {asm_file} -o {obj_file}", shell=True, check=True, capture_output=True)
 +  File "/usr/lib/python3.9/subprocess.py", line 528, in run
 +    raise CalledProcessError(retcode, process.args,
-+subprocess.CalledProcessError: Command 'as /home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/medium_testcases/tc0/program.asm.patched.asm -o /home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/medium_testcases/tc0/program.asm.patched.o' returned non-zero exit status 1.
++subprocess.CalledProcessError: Command 'as /home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/medium_testcases/tc0/program.asm.patched.asm -o /home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/medium_testcases/tc0/program.asm.patched.o' returned non-zero exit status 1.
 diff --git a/Evaluations/end_to_end/am/log_small.txt b/Evaluations/end_to_end/am/log_small.txt
 index 05d1d60..12056fe 100644
 --- a/Evaluations/end_to_end/am/log_small.txt
 +++ b/Evaluations/end_to_end/am/log_small.txt
 @@ -1,148341 +1,27 @@
-+/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
++/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
 +  import pkg_resources
  execution clause:  ['cond-am']
 -TEST0:
@@ -448347,31 +448347,31 @@ index 05d1d60..12056fe 100644
 +  Line 38: Error: symbol `.exit_0' is already defined
 +    (the line was parsed as .exit_0:)
 +Traceback (most recent call last):
-+  File "/home/yonatan/sca-fuzzer-ofir/revizor.py", line 21, in <module>
++  File "/home/username/sca-fuzzer/revizor.py", line 21, in <module>
 +    exit_code = main()
-+  File "/home/yonatan/sca-fuzzer-ofir/src/cli.py", line 420, in main
++  File "/home/username/sca-fuzzer/src/cli.py", line 420, in main
 +    exit_code = fuzzer.start_random(args.num_test_cases, args.num_inputs, args.timeout,
-+  File "/home/yonatan/sca-fuzzer-ofir/src/fuzzer.py", line 116, in start_random
++  File "/home/username/sca-fuzzer/src/fuzzer.py", line 116, in start_random
 +    return self._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/x86/x86_fuzzer.py", line 142, in _start
++  File "/home/username/sca-fuzzer/src/x86/x86_fuzzer.py", line 142, in _start
 +    return super()._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/fuzzer.py", line 192, in _start
++  File "/home/username/sca-fuzzer/src/fuzzer.py", line 192, in _start
 +    test_case: TestCase = self.asm_parser.parse_file(self.existing_test_case)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 167, in parse_file
++  File "/home/username/sca-fuzzer/src/asm_parser.py", line 167, in parse_file
 +    self.generator.assemble(asm_file, obj_file, bin_file)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/generator.py", line 348, in assemble
++  File "/home/username/sca-fuzzer/src/generator.py", line 348, in assemble
 +    raise e
-+  File "/home/yonatan/sca-fuzzer-ofir/src/generator.py", line 341, in assemble
++  File "/home/username/sca-fuzzer/src/generator.py", line 341, in assemble
 +    out = run(f"as {asm_file} -o {obj_file}", shell=True, check=True, capture_output=True)
 +  File "/usr/lib/python3.9/subprocess.py", line 528, in run
 +    raise CalledProcessError(retcode, process.args,
-+subprocess.CalledProcessError: Command 'as /home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/small_testcases/tc0/program.asm.patched.asm -o /home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/small_testcases/tc0/program.asm.patched.o' returned non-zero exit status 1.
++subprocess.CalledProcessError: Command 'as /home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/small_testcases/tc0/program.asm.patched.asm -o /home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/small_testcases/tc0/program.asm.patched.o' returned non-zero exit status 1.
 diff --git a/Evaluations/end_to_end/cond/log_large.txt b/Evaluations/end_to_end/cond/log_large.txt
 index db6dedf..930f25f 100644
 --- a/Evaluations/end_to_end/cond/log_large.txt
 +++ b/Evaluations/end_to_end/cond/log_large.txt
 @@ -1,146229 +1,27 @@
-+/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
++/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
 +  import pkg_resources
  execution clause:  ['cond']
 -TEST0:
@@ -594607,31 +594607,31 @@ index db6dedf..930f25f 100644
 +  Line 70: Error: symbol `.exit_0' is already defined
 +    (the line was parsed as .exit_0:)
 +Traceback (most recent call last):
-+  File "/home/yonatan/sca-fuzzer-ofir/revizor.py", line 21, in <module>
++  File "/home/username/sca-fuzzer/revizor.py", line 21, in <module>
 +    exit_code = main()
-+  File "/home/yonatan/sca-fuzzer-ofir/src/cli.py", line 420, in main
++  File "/home/username/sca-fuzzer/src/cli.py", line 420, in main
 +    exit_code = fuzzer.start_random(args.num_test_cases, args.num_inputs, args.timeout,
-+  File "/home/yonatan/sca-fuzzer-ofir/src/fuzzer.py", line 116, in start_random
++  File "/home/username/sca-fuzzer/src/fuzzer.py", line 116, in start_random
 +    return self._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/x86/x86_fuzzer.py", line 142, in _start
++  File "/home/username/sca-fuzzer/src/x86/x86_fuzzer.py", line 142, in _start
 +    return super()._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/fuzzer.py", line 192, in _start
++  File "/home/username/sca-fuzzer/src/fuzzer.py", line 192, in _start
 +    test_case: TestCase = self.asm_parser.parse_file(self.existing_test_case)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 167, in parse_file
++  File "/home/username/sca-fuzzer/src/asm_parser.py", line 167, in parse_file
 +    self.generator.assemble(asm_file, obj_file, bin_file)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/generator.py", line 348, in assemble
++  File "/home/username/sca-fuzzer/src/generator.py", line 348, in assemble
 +    raise e
-+  File "/home/yonatan/sca-fuzzer-ofir/src/generator.py", line 341, in assemble
++  File "/home/username/sca-fuzzer/src/generator.py", line 341, in assemble
 +    out = run(f"as {asm_file} -o {obj_file}", shell=True, check=True, capture_output=True)
 +  File "/usr/lib/python3.9/subprocess.py", line 528, in run
 +    raise CalledProcessError(retcode, process.args,
-+subprocess.CalledProcessError: Command 'as /home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/large_testcases/tc0/program.asm.patched.asm -o /home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/large_testcases/tc0/program.asm.patched.o' returned non-zero exit status 1.
++subprocess.CalledProcessError: Command 'as /home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/large_testcases/tc0/program.asm.patched.asm -o /home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/large_testcases/tc0/program.asm.patched.o' returned non-zero exit status 1.
 diff --git a/Evaluations/end_to_end/cond/log_medium.txt b/Evaluations/end_to_end/cond/log_medium.txt
 index 7ebe256..32b1096 100644
 --- a/Evaluations/end_to_end/cond/log_medium.txt
 +++ b/Evaluations/end_to_end/cond/log_medium.txt
 @@ -1,145493 +1,27 @@
-+/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
++/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
 +  import pkg_resources
  execution clause:  ['cond']
 -TEST0:
@@ -740131,31 +740131,31 @@ index 7ebe256..32b1096 100644
 +  Line 57: Error: symbol `.exit_0' is already defined
 +    (the line was parsed as .exit_0:)
 +Traceback (most recent call last):
-+  File "/home/yonatan/sca-fuzzer-ofir/revizor.py", line 21, in <module>
++  File "/home/username/sca-fuzzer/revizor.py", line 21, in <module>
 +    exit_code = main()
-+  File "/home/yonatan/sca-fuzzer-ofir/src/cli.py", line 420, in main
++  File "/home/username/sca-fuzzer/src/cli.py", line 420, in main
 +    exit_code = fuzzer.start_random(args.num_test_cases, args.num_inputs, args.timeout,
-+  File "/home/yonatan/sca-fuzzer-ofir/src/fuzzer.py", line 116, in start_random
++  File "/home/username/sca-fuzzer/src/fuzzer.py", line 116, in start_random
 +    return self._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/x86/x86_fuzzer.py", line 142, in _start
++  File "/home/username/sca-fuzzer/src/x86/x86_fuzzer.py", line 142, in _start
 +    return super()._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/fuzzer.py", line 192, in _start
++  File "/home/username/sca-fuzzer/src/fuzzer.py", line 192, in _start
 +    test_case: TestCase = self.asm_parser.parse_file(self.existing_test_case)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 167, in parse_file
++  File "/home/username/sca-fuzzer/src/asm_parser.py", line 167, in parse_file
 +    self.generator.assemble(asm_file, obj_file, bin_file)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/generator.py", line 348, in assemble
++  File "/home/username/sca-fuzzer/src/generator.py", line 348, in assemble
 +    raise e
-+  File "/home/yonatan/sca-fuzzer-ofir/src/generator.py", line 341, in assemble
++  File "/home/username/sca-fuzzer/src/generator.py", line 341, in assemble
 +    out = run(f"as {asm_file} -o {obj_file}", shell=True, check=True, capture_output=True)
 +  File "/usr/lib/python3.9/subprocess.py", line 528, in run
 +    raise CalledProcessError(retcode, process.args,
-+subprocess.CalledProcessError: Command 'as /home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/medium_testcases/tc0/program.asm.patched.asm -o /home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/medium_testcases/tc0/program.asm.patched.o' returned non-zero exit status 1.
++subprocess.CalledProcessError: Command 'as /home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/medium_testcases/tc0/program.asm.patched.asm -o /home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/medium_testcases/tc0/program.asm.patched.o' returned non-zero exit status 1.
 diff --git a/Evaluations/end_to_end/cond/log_small.txt b/Evaluations/end_to_end/cond/log_small.txt
 index 701dc10..0cebb6c 100644
 --- a/Evaluations/end_to_end/cond/log_small.txt
 +++ b/Evaluations/end_to_end/cond/log_small.txt
 @@ -1,143187 +1,27 @@
-+/home/yonatan/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
++/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
 +  import pkg_resources
  execution clause:  ['cond']
 -TEST0:
@@ -883349,25 +883349,25 @@ index 701dc10..0cebb6c 100644
 +  Line 38: Error: symbol `.exit_0' is already defined
 +    (the line was parsed as .exit_0:)
 +Traceback (most recent call last):
-+  File "/home/yonatan/sca-fuzzer-ofir/revizor.py", line 21, in <module>
++  File "/home/username/sca-fuzzer/revizor.py", line 21, in <module>
 +    exit_code = main()
-+  File "/home/yonatan/sca-fuzzer-ofir/src/cli.py", line 420, in main
++  File "/home/username/sca-fuzzer/src/cli.py", line 420, in main
 +    exit_code = fuzzer.start_random(args.num_test_cases, args.num_inputs, args.timeout,
-+  File "/home/yonatan/sca-fuzzer-ofir/src/fuzzer.py", line 116, in start_random
++  File "/home/username/sca-fuzzer/src/fuzzer.py", line 116, in start_random
 +    return self._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/x86/x86_fuzzer.py", line 142, in _start
++  File "/home/username/sca-fuzzer/src/x86/x86_fuzzer.py", line 142, in _start
 +    return super()._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/fuzzer.py", line 192, in _start
++  File "/home/username/sca-fuzzer/src/fuzzer.py", line 192, in _start
 +    test_case: TestCase = self.asm_parser.parse_file(self.existing_test_case)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/asm_parser.py", line 167, in parse_file
++  File "/home/username/sca-fuzzer/src/asm_parser.py", line 167, in parse_file
 +    self.generator.assemble(asm_file, obj_file, bin_file)
-+  File "/home/yonatan/sca-fuzzer-ofir/src/generator.py", line 348, in assemble
++  File "/home/username/sca-fuzzer/src/generator.py", line 348, in assemble
 +    raise e
-+  File "/home/yonatan/sca-fuzzer-ofir/src/generator.py", line 341, in assemble
++  File "/home/username/sca-fuzzer/src/generator.py", line 341, in assemble
 +    out = run(f"as {asm_file} -o {obj_file}", shell=True, check=True, capture_output=True)
 +  File "/usr/lib/python3.9/subprocess.py", line 528, in run
 +    raise CalledProcessError(retcode, process.args,
-+subprocess.CalledProcessError: Command 'as /home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/small_testcases/tc0/program.asm.patched.asm -o /home/yonatan/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/small_testcases/tc0/program.asm.patched.o' returned non-zero exit status 1.
++subprocess.CalledProcessError: Command 'as /home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/small_testcases/tc0/program.asm.patched.asm -o /home/username/InsideTheBlackBox-Artifacts/Evaluations/end_to_end/small_testcases/tc0/program.asm.patched.o' returned non-zero exit status 1.
 diff --git a/Evaluations/end_to_end/configs/evaluate-am-large.yaml b/Evaluations/end_to_end/configs/evaluate-am-large.yaml
 index 6edeaeb..f7789ef 100644
 --- a/Evaluations/end_to_end/configs/evaluate-am-large.yaml
@@ -883492,13 +883492,13 @@ index 9b5a3a2..ec01061 100755
 @@ -1,13 +1,13 @@
  #!/bin/bash
  
--root_dir="$HOME/sca-fuzzer-ofir/evaluation/end_to_end"
+-root_dir="$HOME/sca-fuzzer/evaluation/end_to_end"
 +root_dir="$HOME/InsideTheBlackBox-Artifacts/Evaluations/end_to_end" # TODO: change this path
  source $HOME/venv-revizor/bin/activate
  old_dir=$(realpath $(pwd))
- cd $HOME/sca-fuzzer-ofir/ 
--revizor="$HOME/sca-fuzzer-ofir/revizor.py"
-+revizor="$HOME/sca-fuzzer-ofir/revizor.py" # TODO: change this 
+ cd $HOME/sca-fuzzer/ 
+-revizor="$HOME/sca-fuzzer/revizor.py"
++revizor="$HOME/sca-fuzzer/revizor.py" # TODO: change this 
  
  # Parse params
 -TESTS_NUMBER=10000
@@ -883590,13 +883590,13 @@ index 20833c1..4ed8b1a 100755
 @@ -1,10 +1,10 @@
  #!/bin/bash
  
--root_dir="$HOME/sca-fuzzer-ofir/evaluation/end_to_end"
+-root_dir="$HOME/sca-fuzzer/evaluation/end_to_end"
 +root_dir="$HOME/InsideTheBlackBox-Artifacts/Evaluations/end_to_end" # TODO: change this path
  source $HOME/venv-revizor/bin/activate
  old_dir=$(realpath $(pwd))
- cd $HOME/sca-fuzzer-ofir/ 
--revizor="$HOME/sca-fuzzer-ofir/revizor.py"
-+revizor="$HOME/sca-fuzzer-ofir/revizor.py" # TODO: change this
+ cd $HOME/sca-fuzzer/ 
+-revizor="$HOME/sca-fuzzer/revizor.py"
++revizor="$HOME/sca-fuzzer/revizor.py" # TODO: change this
  
  # Parse params
  TESTS_NUMBER=10000

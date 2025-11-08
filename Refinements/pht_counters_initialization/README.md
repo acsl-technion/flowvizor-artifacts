@@ -5,10 +5,10 @@
 2. To run:  
    2.1. Place this directory in:  
    <pre>
-   $HOME/sca-fuzzer-ofir/experiments
+   $HOME/sca-fuzzer/experiments
    </pre>
 
-   2.2. Inside "$HOME/sca-fuzzer-ofir" Run: 
+   2.2. Inside "$HOME/sca-fuzzer" Run: 
    <pre>
    chmod +x ./experiments/pht_counters-initialization/prepare_inputs.sh
    chmod +x ./experiments/pht_counters-initialization/run_experiment.sh

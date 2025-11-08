@@ -1,8 +1,8 @@
 #!/bin/bash
-input_parser="$HOME/sca-fuzzer-ofir/experiments/parse_revizor_input.py"
+input_parser="$HOME/sca-fuzzer/experiments/parse_revizor_input.py"
 prev_dir=$(realpath $(pwd))
-root_dir="$HOME/sca-fuzzer-ofir"
-parser="$HOME/sca-fuzzer-ofir/experiments/parse_revizor_input.py"
+root_dir="$HOME/sca-fuzzer"
+parser="$HOME/sca-fuzzer/experiments/parse_revizor_input.py"
 cd $root_dir
 
 echo ">>> Preparing inputs 1..."

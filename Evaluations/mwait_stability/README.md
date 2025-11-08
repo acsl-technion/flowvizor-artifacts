@@ -5,9 +5,9 @@
 2. To run the evaluation:  
    2.1. Place this evaluation directory in:  
    <pre>
-   $HOME/sca-fuzzer-ofir/evaluation/mwait_stability
+   $HOME/sca-fuzzer/evaluation/mwait_stability
    </pre>
-   2.2 Inside **`sca-fuzzer-ofir`** Run: 
+   2.2 Inside **`sca-fuzzer`** Run: 
    <pre>
    chmod +x ./evaluation/mwait_stability/generate-testcases.sh
    chmod +x ./evaluation/mwait_stability/run_single_evaluation.sh
