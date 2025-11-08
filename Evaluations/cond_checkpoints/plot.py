@@ -112,19 +112,19 @@ x = np.arange(5, 16, 2)
 
 # --- Plot ---
 plt.figure(figsize=(6, 3))
-plt.rcParams.update({'font.size': 14})
+plt.rcParams.update({'font.size': 12})
 plt.rcParams.update({'pdf.fonttype': 42})
 
 # AM
-plt.plot(x, am_chk_f, label="AM", marker="o", color="tab:orange")
+plt.plot(x, am_chk_f, label="Revizor", marker="o", color="tab:orange")
 # plt.plot(x, am_spec_f, label="AM speculated instructions (COND faster only)", linestyle="-", color="tab:blue", alpha=0.8)
 
 # COND
-plt.plot(x, cond_chk_f, label="COND", marker="x", color="tab:blue")
+plt.plot(x, cond_chk_f, label="HW Mispredictions", marker="x", color="tab:blue")
 # plt.plot(x, cond_spec_f, label="COND speculated instructions (COND faster only)", linestyle="-", color="tab:orange", alpha=0.8)
 
-plt.xlabel("#Loop Iterations")
-plt.ylabel("#visited mispredictions")
+plt.xlabel("No. of Loop Iterations")
+plt.ylabel("No. of mispredicted Branches")
 # plt.title("Amount of mis-predictions visited according to number of loop iterations")
 plt.legend()
 plt.yticks([0, 10000, 20000, 30000], ["0", "10k", "20k", "30k"])
