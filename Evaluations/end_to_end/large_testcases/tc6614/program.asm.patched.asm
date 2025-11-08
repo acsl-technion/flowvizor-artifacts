@@ -1,0 +1,81 @@
+.intel_syntax noprefix
+.test_case_enter:
+.section .data.main
+.function_0:
+.bb_0.0:
+.macro.measurement_start: nop qword ptr [rax + 0xff]
+or ax, 91
+or ebx, 0b1000000000000000000000000000000 # instrumentation
+bsf esi, ebx
+add sil, -80 # instrumentation
+not dil
+and rsi, 0b1111111111111 # instrumentation
+setnb byte ptr [r14 +rsi]
+sbb rbx, 71
+test dil, 111
+or cl, 0b1000 # instrumentation
+and cl, 0b11111000 # instrumentation
+mov ax, 1 # instrumentation
+idiv cl
+add sil, -73 # instrumentation
+jp .bb_0.1
+jmp .bb_0.4
+.bb_0.1:
+imul rsi, rax, 119
+and rcx, 0b1111111111111 # instrumentation
+or byte ptr [r14 +rcx], 0b1000 # instrumentation
+and byte ptr [r14 +rcx], 0b11111000 # instrumentation
+mov ax, 1 # instrumentation
+idiv byte ptr [r14 +rcx]
+add dil, -103 # instrumentation
+adc al, -40
+adc bl, dl
+js .bb_0.2
+jmp .bb_0.5
+.bb_0.2:
+test edi, 240565492
+xor cl, -49
+and rcx, 0b1111111111111 # instrumentation
+cmovns rdi, qword ptr [r14 +rcx]
+sub bx, 59
+jl .bb_0.3
+jmp .bb_0.4
+.bb_0.3:
+add ax, 7675
+mov rax, rdi
+and rdx, 0b1111111111000 # instrumentation
+lock not word ptr [r14 +rdx]
+cmovz edx, eax
+cmp ax, bx
+btc ebx, eax
+and edx, -97
+and eax, -1836281675
+cmovnb esi, edi
+jnl .bb_0.4
+jmp .bb_0.5
+.bb_0.4:
+add dil, -3 # instrumentation
+cmc
+or eax, 0b1000000000000000000000000000000 # instrumentation
+bsr ecx, eax
+add sil, -13 # instrumentation
+cmovle rdi, rcx
+cmovnp di, cx
+jrcxz .bb_0.5
+jmp .exit_0
+.bb_0.5:
+add sil, 29 # instrumentation
+inc rdx
+sbb bx, 117
+add rdx, -95
+setle dl
+and rcx, 0b1111111111000 # instrumentation
+lock xor qword ptr [r14 +rcx], -41
+cmovs edx, eax
+cmovnp ax, di
+or al, -2
+.exit_0:
+.macro.measurement_end: nop qword ptr [rax + 0xff]
+jmp .test_case_exit
+.section .data.main
+.test_case_exit:nop

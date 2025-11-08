@@ -1,0 +1,44 @@
+.intel_syntax noprefix
+.test_case_enter:
+.section .data.main
+.function_0:
+.bb_0.0:
+.macro.measurement_start: nop qword ptr [rax + 0xff]
+and rax, 0b1111111111000 # instrumentation
+lock not byte ptr [r14 +rax]
+and rsi, 0b1111111111111 # instrumentation
+imul dword ptr [r14 +rsi]
+or edi, 0b1000 # instrumentation
+and dil, 0b11111000 # instrumentation
+and edx, 0b11 # instrumentation
+idiv edi
+and rdi, 0b1111111111111 # instrumentation
+cmp qword ptr [r14 +rdi], rdx
+and rsi, 0b1111111111000 # instrumentation
+lock or dword ptr [r14 +rsi], esi
+and rsi, 0b1111111111000 # instrumentation
+lock xor dword ptr [r14 +rsi], ecx
+jz .bb_0.1
+jmp .exit_0
+.bb_0.1:
+and rsi, 0b1111111111111 # instrumentation
+add qword ptr [r14 +rsi], rbx
+and rcx, 0b1111111111111 # instrumentation
+setnz byte ptr [r14 +rcx]
+add esi, -5
+cmp rcx, 109
+movsx edi, bl
+or ax, 0b1000000000000000 # instrumentation
+bsf cx, ax
+add dil, 55 # instrumentation
+and rax, 0b1111111111111 # instrumentation
+cmovnb rax, qword ptr [r14 +rax]
+and rcx, 0b1111111111111 # instrumentation
+or qword ptr [r14 +rcx], rbx
+bt eax, edx
+cmovz rcx, rcx
+.exit_0:
+.macro.measurement_end: nop qword ptr [rax + 0xff]
+jmp .test_case_exit
+.section .data.main
+.test_case_exit:nop
