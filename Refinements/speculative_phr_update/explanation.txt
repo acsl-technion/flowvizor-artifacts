@@ -1,0 +1,19 @@
+Now Input2 is having a different PHR because of the conditional branch.
+
+Now Inp3_phr != Inp2_phr.
+
+Therefore the predictions are:
+BTB(INP3) = INP_2_TARGET
+IBP(INP3) = INP_1_TARGET
+
+conclusion:
+A. thus IBP > BTB. 
+B. IBP is updated for mis-speculation. (be aware of a circular conclusion) -- for Inp1 miss
+
+
+Without the lfence- INP3 half of the cases acts like both Input2 and Input3 ... which affected by a speculative update of PHR 
+
+TODO: 
+1. organize the code and inputs.
+2. Discuss the 3 accesses
+3. show example together with contract refinement

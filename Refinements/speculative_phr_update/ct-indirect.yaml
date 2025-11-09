@@ -1,0 +1,31 @@
+input_gen_seed: 1234567
+program_generator_seed: 1234567323
+
+
+# No logging
+logging_modes:
+  - info
+  - dbg_executor_raw   
+
+
+executor_taskset: 2
+# Acceptance tests do not require a large sample size
+
+executor_sample_sizes:
+  - 50
+
+inputs_per_class: 1
+executor_filtering_repetitions: 10
+model_max_nesting: 10
+
+contract_observation_clause: ct
+contract_execution_clause:
+  - indirect
+enable_speculation_filter: true
+enable_observation_filter: true
+
+enable_priming: false
+
+x86_executor_enable_mwait_reset:  False
+x86_executor_enable_reset_on_start_of_round: True
+

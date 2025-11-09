@@ -1,0 +1,46 @@
+# Violation Report
+
+* Test Case ID: 22264
+* Detected: 07.08.25 at 18:07:12
+
+* Time to detection: 55621.522323
+* Statistics:
+Test Cases: 22265
+Inputs per test case: 40.0
+Violations: 20
+Effectiveness: 
+  Total Cls: 19.9
+  Effective Cls: 19.9
+Discarded Test Cases:
+  Speculation Filter: 7
+  Observation Filter: 10001
+  Fast Path: 10706
+  Max Nesting Check: 22
+  Tainting Check: 634
+  Early Priming Check: 874
+  Large Sample Check: 0
+  Priming Check: 0
+
+
+## Generation Properties
+* Program seed: 0
+* Input seed: 1679847
+* Faulty page properties:
+  - Actor main:
+    * PTE: 
+
+## Counterexample Inputs
+
+Input #11
+* Hardware trace:
+ ^..........^.....^..^...........^..................^............ [500]
+
+* Contract trace (hash): 999255858804507922
+* Contract trace (detailed): ['pc:0xa6', 'pc:0xad', 'mem:0x450', 'mem:0x450', 'pc:0xb2', 'pc:0xb5', 'pc:0xbb', 'pc:0xbf', 'mem:0x1cd0', 'mem:0x1cd0', 'pc:0xc5', 'pc:0xcc', 'mem:0x450', 'pc:0xd2', 'pc:0xd9', 'mem:0x0', 'mem:0x0', 'pc:0xdf', 'pc:0xe2', 'pc:0xe6', 'pc:0xed', 'mem:0x3000', 'pc:0xf1', 'pc:0xf5', 'pc:0xfc', 'mem:0x180d', 'pc:0x102', 'pc:0x105', 'pc:0x109', 'pc:0x10d', 'pc:0x114', 'mem:0xe', 'pc:0x119', 'pc:0x120', 'mem:0x12e5', 'pc:0x126', 'pc:0x12a', 'pc:0x130', 'mem:0x3028', 'pc:0x134', 'pc:0x138', 'pc:0x13f', 'mem:0x0', 'pc:0x144', 'pc:0x147', 'pc:0x14e', 'mem:0x0', 'pc:0x153', 'pc:0x157', 'pc:0x15d', 'mem:0x3038', 'pc:0x1af']
+
+Input #31
+* Hardware trace:
+ ^^.........^.....^..^...........^..................^............ [500]
+
+* Contract trace (hash): 999255858804507922
+* Contract trace (detailed): ['pc:0xa6', 'pc:0xad', 'mem:0x450', 'mem:0x450', 'pc:0xb2', 'pc:0xb5', 'pc:0xbb', 'pc:0xbf', 'mem:0x1cd0', 'mem:0x1cd0', 'pc:0xc5', 'pc:0xcc', 'mem:0x450', 'pc:0xd2', 'pc:0xd9', 'mem:0x0', 'mem:0x0', 'pc:0xdf', 'pc:0xe2', 'pc:0xe6', 'pc:0xed', 'mem:0x3000', 'pc:0xf1', 'pc:0xf5', 'pc:0xfc', 'mem:0x180d', 'pc:0x102', 'pc:0x105', 'pc:0x109', 'pc:0x10d', 'pc:0x114', 'mem:0xe', 'pc:0x119', 'pc:0x120', 'mem:0x12e5', 'pc:0x126', 'pc:0x12a', 'pc:0x130', 'mem:0x3028', 'pc:0x134', 'pc:0x138', 'pc:0x13f', 'mem:0x0', 'pc:0x144', 'pc:0x147', 'pc:0x14e', 'mem:0x0', 'pc:0x153', 'pc:0x157', 'pc:0x15d', 'mem:0x3038', 'pc:0x1af']
