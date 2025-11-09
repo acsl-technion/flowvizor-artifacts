@@ -1,4 +1,4 @@
-host: 3fir
+host: 2fir
 branch: evaluation-mwait
 last_commit: dafcf07dc64eba52260d7147e717e80899987184
 date executed: 9.11.25
