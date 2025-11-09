@@ -1,0 +1,23 @@
+input_gen_seed: 1234567
+program_generator_seed: 1234567
+
+
+contract_observation_clause: ct
+contract_execution_clause:
+  - return-indirect-BTB
+
+#################### Important: ##############
+perform_speculative_updates_check: true
+allow_speculative_updates_on_rets: true 
+#############################################
+executor_taskset: 2
+executor_sample_sizes:
+  - 100
+
+follow_misprediction_before_tracing: true
+
+# No logging
+logging_modes:
+  - info
+  # - stat
+  # - dbg_model

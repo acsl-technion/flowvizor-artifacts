@@ -1,0 +1,5 @@
+host: 2fir
+branch: export_branch
+last_commit: 3cf036cde6654bd2e902a3e01273ae7f80cf6322
+date executed: 9.11.25
+time to run: ~1 min.
