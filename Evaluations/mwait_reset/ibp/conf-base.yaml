@@ -1,0 +1,49 @@
+input_gen_seed: 1234567
+program_generator_seed: 1234567
+
+# Acceptance tests do not require a large sample size
+executor_sample_sizes:
+  - 1001
+
+program_generator_seed: 100
+input_gen_seed: 100
+
+analyser_stat_threshold: 1.0
+
+logging_modes:
+    - info
+    - stat
+    # - dbg_dump_htraces
+    # - dbg_executor_raw
+
+enable_observation_filter: false
+enable_speculation_filter: false
+enable_priming: false
+enable_fast_path_model: false
+
+executor_mode: F+R
+executor_warmups: 0
+
+
+# other reset
+x86_executor_enable_reset_on_start_of_round: false
+x86_executor_enable_mwait_reset: false
+
+mwait_evaluation: True
+mwait_evaluation_reset_before_input_idx: 7
+x86_executor_mwait_duration_length: 50000000
+
+
+inputs_per_class: 1
+# No logging
+logging_modes:
+  - info
+  - stat
+  # - dbg_priming
+  #- dbg_violation
+  - dbg_dump_htraces
+  - dbg_executor_raw
+  # - dbg_dump_ctraces
+  #- dbg_model
+
+# Overwrite some of the configuration options to reproduce the violation
