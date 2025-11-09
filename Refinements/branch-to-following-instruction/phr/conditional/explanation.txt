@@ -1,0 +1,14 @@
+Target: taken conditional to following instruction does update the PHR
+We know that not-taken conditional does not update the PHR.
+
+we will show PHR(taken-following) != PHR(not-taken).
+How to Distinguish between PHRs: use them for predicting the same indirect branch. (different phr would result in different index/tag)
+
+In the testcase there is a conditional branch to following instructions.
+Inp_[0,1,3,4] are not-taken.
+Inp_2 is a taken branch.
+
+We will show that Inp_2 has uses a different PHR => inp_3 is not predicting into inp_2 target.
+Thus INP_2 uses a different PHR.
+We know that not-taken conditional does not update the PHR.
+We will conclude that taken conditional branch to following instruction *does update the PHR*.
