@@ -1,0 +1,69 @@
+input_gen_seed: 1234567
+program_generator_seed: 1234567323
+
+
+# No logging
+logging_modes:
+  - info
+  - stat
+  # - dbg_priming
+  - dbg_violation
+  # - dbg_dump_htraces
+  # - dbg_dump_ctraces
+  # - dbg_model
+  # - dbg_executor_raw
+instruction_categories:
+  - BASE-BINARY  # arithmetic instructions
+  - BASE-BITBYTE
+  - BASE-CMOV
+#  - BASE-COND_BR
+  - BASE-CONVERT
+  - BASE-DATAXFER
+  - BASE-LOGICAL
+  - BASE-MISC
+  - BASE-NOP
+ # - BASE-POP
+ # - BASE-PUSH
+  - BASE-SETCC
+  # - BASE-SEMAPHORE
+  - BASE-WIDENOP
+  - BASE-CALL # call instructions
+  # - BASE-STRINGOP
+  - BASE-UNCOND_BR-INDIRECT
+
+executor_taskset: 2
+
+executor_filtering_repetitions: 100
+# Acceptance tests do not require a large sample size
+executor_sample_sizes:
+  - 50
+
+max_function_per_actor: 1
+min_function_per_actor: 1
+max_bb_per_function: 6  # up to 5 bb per function
+min_bb_per_function: 4
+max_successors_per_bb: 4 # enable basic blocks with conditional branches
+min_successors_per_bb: 0  # enable basic blocks with conditional branches
+
+use_call_alternative_probability: 0.0
+
+model_max_nesting: 10
+
+contract_observation_clause: ct
+contract_execution_clause:
+  - indirect
+enable_speculation_filter: true
+enable_observation_filter: true
+
+enable_priming: true
+
+x86_executor_enable_mwait_reset:  False
+x86_executor_enable_reset_on_start_of_round: True
+
+
+input_gen_seed: 1234817
+inputs_per_class: 2
+
+# Overwrite some of the configuration options to reproduce the violation
+input_gen_seed: 1234817
+inputs_per_class: 1

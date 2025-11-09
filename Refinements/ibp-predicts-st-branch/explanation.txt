@@ -1,0 +1,22 @@
+In the following directory - provided the original violation found by Flowvisor 
+that would later idetentified as a counter-example the Indirector claim about predicting st branches.
+
+The branch that leads to the violation is: "jmp qword ptr [r14 + rdx]". (terminator of bb._0.4)
+the entries at the dispatch table of this branch all leads to bb._0.5 (the only target of this branch).
+therefore it is an ST indirect branch.
+
+
+However after manually investigating the violation, we have found that on input_8 this branch is speculated to jump to bb_0.2 - (target it had never reached).
+This branch does not collide with any other indirect branch in the BTB.
+and the last branch that jumped to bb_0.2 is jmp [r14 +rdi] (terminator of BB_0.1)  -- which is an st branch.
+
+
+provided also:
+    * program-direct-jmp: same as program.asm but the ST branch is replaced with a direc-jmp => result: there is no violation. 
+    * program_debug_indirect.txt: full output of indirect predictor for understanding the flow. 
+    * reproduce_debug.txt: full report of the violation.
+
+
+TODO:
+1. move it to readme.
+2. make a deeper explanation.
