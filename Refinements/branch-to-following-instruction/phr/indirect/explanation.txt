@@ -1,0 +1,31 @@
+Aim: showing that PHR is updated after indirect branch to following instruction.
+How to Distinguish between PHRs: use them for predicting the same indirect branch. (different phr would result in different index/tag)
+
+What we are showing:
+1. The PHR is updated
+2. The PHR is updated according to what we already know (Indirector).
+
+We will now prove that PHR is updated.
+PHR is built of 2 process:
+1. shift 2 bits.
+2. xor with footprint.
+
+By preservering the distance between t1<->t2 to be 64 bytes.
+the PHR-footprint(b->t1) = PHR-footprint(b->t2).
+then if there is no PHR update: following won't apply the shift.
+
+According to Indirector: Fig14(PHR update) and Fig8(index hash) and Fig9(tag hash)
+
+If indirect jump to following instruction updates PHR:
+    ^ On 64 bytes dif -> it should have the same phr, so inp_3 would act like inp_2.
+    ^ On 63,65,32 difference -> it would have different phr, so inp_3 would act different from inp_2
+
+Otherwise, we would get:
+    ^ after jumping to t1 there is no change to phr (even don't a shift)
+    ^ after jumping to t2 there is a change to phr (shift + with foot-print).
+
+    thus we are expecting to different behaviors over all the diffs (and not also not specificaly to 64 behavior).
+
+Results;
+We got the first behavior, thus we can conclude that there is a PHR update for indirect jmp to the following instruction.
+For further check this - we should check for all i in [1,128] for checking reproducebility and consistency of results.
