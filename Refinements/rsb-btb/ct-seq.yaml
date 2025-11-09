@@ -1,0 +1,27 @@
+input_gen_seed: 1234567
+program_generator_seed: 1234567
+
+# Acceptance tests do not require a large sample size
+executor_sample_sizes:
+  - 20
+
+
+# No logging
+logging_modes:
+  - info
+  - stat
+  # - dbg_priming
+  #- dbg_violation
+  - dbg_dump_htraces
+
+
+contract_observation_clause: ct
+contract_execution_clause:
+  - seq
+  # - return-indirect-BTB
+
+
+x86_executor_enable_mwait_reset:  True # reset every input
+x86_executor_enable_reset_on_start_of_round: False
+
+inputs_per_class: 1
