@@ -18,6 +18,7 @@ enable_fast_path_model: false
 
 executor_mode: F+R
 executor_warmups: 0
+executor_taskset: 2
 
 
 # other reset
