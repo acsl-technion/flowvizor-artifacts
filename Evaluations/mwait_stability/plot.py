@@ -142,8 +142,8 @@ def main():
         all_data[label] = {'time_ratios': time_ratios, 'ibpb_ratios': ibpb_ratios}
     
     # Create the plot
-    plt.figure(figsize=(4, 3))
-    plt.rcParams.update({'font.size': 14})
+    plt.figure(figsize=(4, 2))
+    plt.rcParams.update({'font.size': 8})
     
     colors = {'CBP': 'blue', 'IBP': 'teal', 'iBTB': 'violet'}
     markers = {'CBP': 'o', 'IBP': 's', 'iBTB': '^'}
@@ -154,7 +154,19 @@ def main():
     for label, data in all_data.items():
         time_ratios = data['time_ratios']
         ibpb_ratios = data['ibpb_ratios']
-        
+        if ibpb_ratios:
+            ibpb_filtered = remove_outliers(ibpb_ratios)
+            if ibpb_filtered:
+                ibpb_mean = np.mean(ibpb_filtered)
+                if all_times:  # Only plot if we have x-axis data
+                    x_range = [min(all_times), max(all_times)]
+                    plt.plot(x_range, [0, 0], color='orange', 
+                            linestyle='-', linewidth=4, alpha=0.8, label=f'CBP (ibpb)')
+                    plt.plot(x_range, [1, 1], color='red', 
+                            linestyle='--', linewidth=4, alpha=0.8, label=f'IBP (ibpb)')
+                    plt.plot(x_range, [1, 1], color=colors['iBTB'], 
+                            linestyle='dotted', linewidth=4, alpha=0.8, label=f'iBTB (ibpb)')
+    
         if time_ratios:
             # Calculate average ratios for each time point
             times = []
@@ -172,8 +184,8 @@ def main():
             
             if times and ratios:
                 all_times.extend(times)
-                plt.plot(times, ratios, color=colors[label], marker=markers[label], 
-                        markersize=6, linewidth=2, alpha=0.7, label=f'{label}')
+                plt.plot(times, [1-x for x in ratios], color=colors[label], marker=markers[label], 
+                        markersize=6, linewidth=2, alpha=0.7, label=f'{label} (mwait)')
                 
                 # Add error bars if we have multiple measurements
                 # if len(ratio_stds) > 0 and any(std > 0 for std in ratio_stds):
@@ -181,17 +193,21 @@ def main():
                 #                alpha=0.3, capsize=3, capthick=1, linestyle='none')
         
         # Plot ibpb measurements as horizontal line
-        if ibpb_ratios:
-            ibpb_filtered = remove_outliers(ibpb_ratios)
-            if ibpb_filtered:
-                ibpb_mean = np.mean(ibpb_filtered)
-                if all_times:  # Only plot if we have x-axis data
-                    x_range = [min(all_times), max(all_times)]
-                    plt.plot(x_range, [ibpb_mean, ibpb_mean], color='orange', 
-                            linestyle='--', linewidth=4, alpha=0.8, label=f'ibpb')
+        # if ibpb_ratios:
+        #     ibpb_filtered = remove_outliers(ibpb_ratios)
+        #     if ibpb_filtered:
+        #         ibpb_mean = np.mean(ibpb_filtered)
+        #         if all_times:  # Only plot if we have x-axis data
+        #             x_range = [min(all_times), max(all_times)]
+        #             plt.plot(x_range, [0, 0], color='orange', 
+        #                     linestyle='-', linewidth=4, alpha=0.8, label=f'CBP (ibpb)')
+        #             plt.plot(x_range, [1, 1], color='red', 
+        #                     linestyle='--', linewidth=4, alpha=0.8, label=f'IBP (ibpb)')
+        #             plt.plot(x_range, [1, 1], color=colors['iBTB'], 
+        #                     linestyle='dotted', linewidth=4, alpha=0.8, label=f'iBTB (ibpb)')
     
-    plt.xlabel('mwait time [ms]', fontsize=16)
-    plt.ylabel('Misprediction rate', fontsize=16)
+    plt.xlabel('mwait time [ms]', fontsize=10)
+    plt.ylabel('Reset Success Rate', fontsize=10)
     plt.grid(True, alpha=0.3)
     
     # Only show legend if we have data to plot
