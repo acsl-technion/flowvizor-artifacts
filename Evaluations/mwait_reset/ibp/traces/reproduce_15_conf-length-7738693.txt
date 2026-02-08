@@ -1,0 +1,30 @@
+/home/username/venv-revizor/lib/python3.9/site-packages/unicorn/unicorn.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+
+INFO: [fuzzer] Starting at 19:12:36
+Segmentation fault (core dumped)
+execution clause:  ['seq']
+Traceback (most recent call last):
+  File "/home/username/sca-fuzzer/revizor.py", line 21, in <module>
+    exit_code = main()
+  File "/home/username/sca-fuzzer/src/cli.py", line 412, in main
+    exit_code = fuzzer.start_from_asm(1, args.num_inputs, 0, False, False)
+  File "/home/username/sca-fuzzer/src/fuzzer.py", line 125, in start_from_asm
+    return self._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, None)
+  File "/home/username/sca-fuzzer/src/x86/x86_fuzzer.py", line 140, in _start
+    return super()._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir)
+  File "/home/username/sca-fuzzer/src/fuzzer.py", line 197, in _start
+    violation = self.fuzzing_round(test_case, inputs)
+  File "/home/username/sca-fuzzer/src/fuzzer.py", line 266, in fuzzing_round
+    violations, args.ctraces, htraces = self._collect_traces(args)
+  File "/home/username/sca-fuzzer/src/fuzzer.py", line 401, in _collect_traces
+    htraces = self.executor.trace_test_case(args.inputs, args.n_reps)
+  File "/home/username/sca-fuzzer/src/x86/x86_executor.py", line 416, in trace_test_case
+    for rid, iid, htrace, pfc_list in read_trace(n_reps, n_inputs, enable_warnings):
+  File "/home/username/sca-fuzzer/src/x86/x86_executor.py", line 135, in read_trace
+    output = subprocess.check_output(
+  File "/usr/lib/python3.9/subprocess.py", line 424, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/usr/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command 'taskset -c 0 cat /sys/x86_executor/trace' returned non-zero exit status 139.
