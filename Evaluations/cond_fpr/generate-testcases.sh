@@ -24,8 +24,7 @@ echo ">>> Generating small testcases..."
 CONFIG="${root_dir}/configs/generate-small.yaml"
 WORK_DIR="${root_dir}/small_testcases"
 
-"$revizor" fuzz \
-    --generate-mode \
+"$revizor" generate \
     -s "base.json" \
     -c $CONFIG \
     -w $WORK_DIR \
@@ -40,8 +39,7 @@ echo ">>> Generating medium testcases..."
 CONFIG="${root_dir}/configs/generate-medium.yaml"
 WORK_DIR="${root_dir}/medium_testcases"
 
-"$revizor" fuzz \
-    --generate-mode \
+"$revizor" generate \
     -s "base.json" \
     -c $CONFIG \
     -w $WORK_DIR \
@@ -56,8 +54,7 @@ echo ">>> Generating large testcases..."
 CONFIG="${root_dir}/configs/generate-large.yaml"
 WORK_DIR="${root_dir}/large_testcases"
 
-"$revizor" fuzz \
-    --generate-mode \
+"$revizor" generate \
     -s "base.json" \
     -c $CONFIG \
     -w $WORK_DIR \

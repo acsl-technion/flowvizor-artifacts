@@ -1,9 +1,9 @@
 #!/bin/bash
 
-root_dir="$HOME/sca-fuzzer/"
+root_dir="$HOME/sca-fuzzer-ofir/"
 old_dir=$(realpath $(pwd))
-evaluation_dir="$HOME/sca-fuzzer/evaluation/mwait_stability"
-revizor="$HOME/sca-fuzzer/revizor.py"
+evaluation_dir="$HOME/flowvizor-artifacts/Evaluations/mwait_stability"
+revizor="$HOME/sca-fuzzer-ofir/revizor.py"
 script="$evaluation_dir/run_single_evaluation.sh"
 
 # activate python env and change to root_dir

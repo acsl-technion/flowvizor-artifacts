@@ -41,7 +41,7 @@ set -euo pipefail
 #      • Sufficient permissions (sudo) for MSR writes
 #  -----------------------------------------------------------------------------
 
-root_dir="$HOME/InsideTheBlackBox-Artifacts/Evaluations/mwait_reset/"
+root_dir="$HOME/flowvisor-Artifacts/Evaluations/mwait_reset/"
 create_confs_py="${root_dir}/create-confs.py"  # path to your Python generator
 
 revizor_dir="$HOME/sca-fuzzer/" # TODO: fix position

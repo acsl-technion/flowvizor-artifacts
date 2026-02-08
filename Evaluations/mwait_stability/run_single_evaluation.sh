@@ -1,9 +1,9 @@
 #!/bin/bash
 
-root_dir="$HOME/sca-fuzzer/"
+root_dir="$HOME/sca-fuzzer-ofir/"
 old_dir=$(realpath $(pwd))
-evaluation_dir="$HOME/sca-fuzzer/evaluation/mwait_stability"
-revizor="$HOME/sca-fuzzer/revizor.py"
+evaluation_dir="$HOME/flowvizor-artifacts/Evaluations/mwait_stability"
+revizor="$HOME/sca-fuzzer-ofir/revizor.py"
 
 # activate python env and change to root_dir
 source $HOME/venv-revizor/bin/activate
@@ -38,8 +38,10 @@ for i in 5 10 20; do
     LOGFILE="$evaluation_dir/$EVAL_NAME/$EVAL_NAME-${i}-inputs.txt"
 
     # run Revizor on the pre-generated tests and inputs
+
+    #TODO: handle problem with number of inputs
     "$revizor" fuzz \
-        -s "base-with-indirect.json" \
+        -s "base.json" \
         -c $CONFIG_FILE \
         -w $WORK_DIR \
         --tests-dir $TESTS_DIR \
