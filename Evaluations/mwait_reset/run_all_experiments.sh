@@ -111,7 +111,7 @@ run_experiment() {
 
     campaign_dir="${root_dir}/${EXPERIMENT_NAME}"
     conf_dir="${campaign_dir}/generation"
-    results_dir="${campaign_dir}/results"
+    results_dir="${campaign_dir}/traces"
     inputs_dir="${campaign_dir}/inputs"
 
     ################################## Generate configurations if missing ###########################
