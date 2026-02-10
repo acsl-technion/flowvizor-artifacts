@@ -28,7 +28,7 @@ done
 # Generation (if specified)
 if $generate; then
   echo ">>> Generating testcases..."
-
+  rm -rf $TESTS_DIR
   generation_script="$evaluation_dir/generate-testcases.sh"
   GENERATION_CONFIG="$evaluation_dir/generate.yaml"
 
