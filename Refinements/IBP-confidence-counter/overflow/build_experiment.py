@@ -4,8 +4,10 @@ import random
 from pathlib import Path
 import shutil
 import sys
+import datetime
+import json
 
-ITERATIONS_NUM = 30
+ITERATIONS_NUM = 15
 
 def main():
     ap = argparse.ArgumentParser(
@@ -22,8 +24,11 @@ def main():
     args = ap.parse_args()
 
     src = Path(args.src)
+    
     dst = Path(args.dst)
-    dst.mkdir(parents=True, exist_ok=True)
+    if dst.exists():
+        shutil.rmtree(dst)
+    dst.mkdir(parents=True)
 
     if not src.is_dir():
         print(f"ERROR: source directory not found: {src}", file=sys.stderr)
@@ -40,8 +45,6 @@ def main():
     i1, i2, i3, i4 = random.sample(candidates, 4)
 
     print("Selected files:")
-    # print(f"  i1: {i1.name}")
-    # print(f"  i2: {i2.name}")
     print(f"  i: {i3.name}")
     print(f"  j: {i4.name}")
 
@@ -69,8 +72,17 @@ def main():
         for _ in range(16):
             put(i4)
 
-        print(f"Created {outdir} with {idx} files "
-              f"(i1×1, i2×1, i3×{i}, i4×16)")
+    # save selected inputs in conf files as json
+    original_names = [int(i.name.split("_")[-1].split(".")[0]) for i in [i1, i2, i3, i4]]
+    conf_data = {
+        "date": datetime.datetime.now().isoformat(),
+        "i1": original_names[0],
+        "i2": original_names[1],
+        "i3": original_names[2],
+        "i4": original_names[3],
+    }
+    with open(dst / "inputs.json", "w") as f:
+        json.dump(conf_data, f, indent=4)
 
 if __name__ == "__main__":
     main()
