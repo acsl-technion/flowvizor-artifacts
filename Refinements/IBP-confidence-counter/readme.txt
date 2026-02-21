@@ -1,3 +1,6 @@
+First make sure IBP is on
+    sudo wrmsr -p 0 0x48 1
+
 overflow: [shows that max_confidence = 3]
 1. create inputs folders
     [in overflow dir]
