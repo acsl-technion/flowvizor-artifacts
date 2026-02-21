@@ -1,0 +1,5 @@
+host: 3fir
+branch: evluation-indirect
+last_commit: 5aafe7d320d0d9fb969284691fccb6797feb040f
+date executed: 21.2.2026
+time to run: ~5 min each test.
