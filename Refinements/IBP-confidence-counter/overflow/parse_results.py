@@ -39,9 +39,9 @@ def main():
         description="Build inputs_i dirs to demonstrate a 2-bit saturating counter setup."
     )
     ap.add_argument("-i", default="input_options",
-                    help="Directory containing candidate inputs to sample from (default: input_options)")
+                    help="ID of first input")
     ap.add_argument("-j", default="experiments",
-                    help="Root output directory where inputs_i dirs will be created (default: experiments)")
+                    help="ID of second input")
     ap.add_argument("--results-dir", default="results",
                     help="Directory with results files (default: results)")
     ap.add_argument("--pattern", default="reproduce_experiment_*.txt",
@@ -67,7 +67,7 @@ def main():
         total += c
 
     print(f"Total matches across {len(files)} files: {total}")
-    print(f"Signature: '{wanted_signature}' (len={len(wanted_signature)})")
+    # print(f"Signature: '{wanted_signature}' (len={len(wanted_signature)})")
 
     # TODO: define a condition check for test-success
 

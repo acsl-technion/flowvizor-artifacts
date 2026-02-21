@@ -4,7 +4,7 @@ contract_execution_clause:
     - cond
 
 # FPR checks
-perform_speculative_path_mismatch_check: true
+# perform_speculative_path_mismatch_check: true - todo: check about returning
 
 executor_taskset: 2
 
@@ -13,7 +13,7 @@ x86_executor_enable_mwait_reset: false
 x86_executor_enable_reset_on_start_of_round: true
 
 # Mwait duration 
-x86_executor_mwait_duration_length: 5000000
+# x86_executor_mwait_duration_length: 5000000
 
 executor_sample_sizes: [100]
 
@@ -26,7 +26,7 @@ logging_modes:
 
 # Generation related parameters
 input_gen_entropy_bits: 24
-inputs_per_class: 1
+inputs_per_class: 2
 
 max_function_per_actor: 1
 min_function_per_actor: 1
@@ -46,7 +46,7 @@ input_gen_seed: 123456
 # Disable uncessary extensions
 disable_indirect_dispatch_table: true
 # To ensure that the initialization branches and test branches don't train each other
-enforce_cbp_seperation: true
+# enforce_cbp_seperation: true
 
 # INSTRUCTIONS
 instruction_categories:

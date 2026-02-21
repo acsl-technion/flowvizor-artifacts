@@ -35,6 +35,4 @@ logging_modes:
   # - dbg_dump_ctraces
   # - dbg_model
 
-x86_cig_reset_optimization: false
-
 # Overwrite some of the configuration options to reproduce the violation

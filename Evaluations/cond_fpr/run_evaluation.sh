@@ -1,10 +1,10 @@
 #!/bin/bash
 
-root_dir="$HOME/sca-fuzzer/evaluation/cond_fpr"
+root_dir="$HOME/flowvizor-artifacts/Evaluations/cond_fpr"
 source $HOME/venv-revizor/bin/activate
 old_dir=$(realpath $(pwd))
-cd $HOME/sca-fuzzer/ 
-revizor="$HOME/sca-fuzzer/revizor.py"
+cd $HOME/flowvizor-sca-fuzzer/ 
+revizor="$HOME/flowvizor-sca-fuzzer/revizor.py"
 
 # Parse params
 TESTS_NUMBER=10000

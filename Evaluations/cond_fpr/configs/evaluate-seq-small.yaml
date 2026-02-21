@@ -10,6 +10,8 @@ executor_sample_sizes: [100]
 enable_observation_filter: true
 enable_speculation_filter: true
 
+x86_executor_enable_mwait_reset: false
+x86_executor_enable_reset_on_start_of_round: false
 logging_modes:
     - info
     - stat

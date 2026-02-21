@@ -33,8 +33,8 @@ set -euo pipefail
 
 # === Default parameters ======================================================
 HOME=$(eval echo ~${SUDO_USER:-$USER})
-REVIZOR_DIR="$HOME/sca-fuzzer"
-ROOT_DIR="$HOME/InsideTheBlackBox-Artifacts/Evaluations/indirect_fpr" # TODO: change this path
+REVIZOR_DIR="$HOME/flowvizor-sca-fuzzer"
+ROOT_DIR="$HOME/flowvizor-artifacts/Evaluations/indirect_fpr" # TODO: change this path
 GENERATION_DIR="$ROOT_DIR/testcases" # todo: make it configurable with installation
 CONFIGS_DIR="$ROOT_DIR/configs" # todo: make it configurable with installation
 RESULTS_DIR="$ROOT_DIR/results" # todo: make it configurable with installation
@@ -43,7 +43,7 @@ REVIZOR_VENV="$HOME/venv-revizor/bin/activate"
 CPU_AFFINITY=2        # todo: Must match executor_taskset in the config files
 user="${SUDO_USER:-$(logname)}"
 
-TESTS_NUMBER=10000
+TESTS_NUMBER=100
 INPUTS_NUMBER=20
 OVERWRITE_GENERATION=false
 

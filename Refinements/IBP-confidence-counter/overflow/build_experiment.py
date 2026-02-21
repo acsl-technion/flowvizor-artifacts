@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import sys
 
-ITERATIONS_NUM = 16
+ITERATIONS_NUM = 30
 
 def main():
     ap = argparse.ArgumentParser(
@@ -40,10 +40,10 @@ def main():
     i1, i2, i3, i4 = random.sample(candidates, 4)
 
     print("Selected files:")
-    print(f"  i1: {i1.name}")
-    print(f"  i2: {i2.name}")
-    print(f"  i3: {i3.name}")
-    print(f"  i4: {i4.name}")
+    # print(f"  i1: {i1.name}")
+    # print(f"  i2: {i2.name}")
+    print(f"  i: {i3.name}")
+    print(f"  j: {i4.name}")
 
     # Build inputs_i dirs
     for i in range(1, ITERATIONS_NUM+1):

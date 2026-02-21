@@ -1,5 +1,5 @@
-# Clauses
-contract_observation_clause: ct
+# # Clauses
+# contract_observation_clause: ct
 contract_execution_clause:
     - seq
 
@@ -29,7 +29,7 @@ program_generator_seed: 123456
 input_gen_seed: 123456
 
 # Perform the generation with SEQ boosting  
-gen_seq_mode: true
+#gen_seq_mode: true
 
 # Disable uncessary extensions
 disable_indirect_dispatch_table: true
