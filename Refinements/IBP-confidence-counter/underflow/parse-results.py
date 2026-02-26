@@ -21,6 +21,8 @@ def plot_results(misprediction_training_iterations, misprediction_iterations):
     misprediction_training_iterations = misprediction_training_iterations[valid_mask]
     misprediction_iterations = misprediction_iterations[valid_mask]
 
+    plt.figure(figsize=(2.8, 1.8))
+
     plt.plot(misprediction_training_iterations,
                 misprediction_iterations,
                 '-o',
