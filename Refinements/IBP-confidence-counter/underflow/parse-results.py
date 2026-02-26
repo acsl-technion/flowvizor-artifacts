@@ -6,40 +6,43 @@ from pathlib import Path
 import shutil
 import sys
 import re 
+import json
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator
 
-ITERATIONS_NUM = 8
+ITERATIONS_NUM = 7
 NUM_OF_CACHE_LINES = 64
-
+TEST_ITERATIONS = 1001
+LAST_INPUT_ITERATIONS = 5 # number of iterations for last input
 def plot_results(misprediction_training_iterations, misprediction_iterations):
     # Remove any NaN values
     valid_mask = ~(np.isnan(misprediction_training_iterations) | np.isnan(misprediction_iterations))
     misprediction_training_iterations = misprediction_training_iterations[valid_mask]
     misprediction_iterations = misprediction_iterations[valid_mask]
-    
-    # Create the plot
-    plt.figure(figsize=(6, 4))
-    
-    # Plot the data
-    plt.plot(misprediction_training_iterations, misprediction_iterations, '-o', color='#2aa198',
-            markersize=8, linewidth=2, alpha=0.7, label='Confidence Counter Data')
-    
-    # Customize the plot
-    plt.xlabel('Mispredictions (not A)', fontsize=14)
-    plt.ylabel('Iter. until B', fontsize=14)
-    # plt.title('Confidence Counters: Training Progress vs Change Iterations', fontsize=16)
+
+    plt.plot(misprediction_training_iterations,
+                misprediction_iterations,
+                '-o',
+                color='#1E8F8F',
+                markersize=7,
+                linewidth=1.5,
+                alpha=0.8)
+
     plt.grid(True, alpha=0.3)
-    
-    
-    # Set integer ticks on x-axis since these are iteration counts
-    plt.xticks(range(int(min(misprediction_training_iterations)), ITERATIONS_NUM+1))
+    plt.xlabel('Mispredictions (not A)', fontsize=11)
+    plt.ylabel('Iter. until B', fontsize=11)
+
+    plt.xticks(range(int(min(misprediction_training_iterations)), ITERATIONS_NUM + 1, 2), fontsize=10)
+    plt.yticks(fontsize=10)
+
     ax = plt.gca()
     ax.yaxis.set_major_locator(MultipleLocator(1))
-    ax.set_ylim(bottom=0)
-
+    ax.set_ylim(0, max(misprediction_iterations) + 0.2)
     ax.minorticks_off()
-    
     plt.tight_layout()
-    
+
+
     # Save the plot
     plt.savefig('confidence_counters_underflow_plot.png', dpi=300, bbox_inches='tight')
     plt.show()
@@ -68,7 +71,8 @@ def count_matches_in_file(path, needle):
         for line in f:
             if "slow path" in line or "Traces" in line:
                 break
-            #print(line.rstrip('\r\n'))
+            if str(TEST_ITERATIONS) not in line:
+                continue
             if needle in line.rstrip('\r\n'):
                 cnt += 1
     return cnt
@@ -111,7 +115,7 @@ def main():
         print(f"{fp.name}: {c}")
 
         train_iterations.append(iterations)
-        misprediction_iterations.append(c)
+        misprediction_iterations.append(LAST_INPUT_ITERATIONS-c)
         total += c
 
     print(f"Total matches across {len(files)} files: {total}")

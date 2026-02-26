@@ -173,8 +173,6 @@ mov qword ptr [r14 + 12344], rax
 pop rax
 push rcx
 push rdx
-#mov rcx, 16
-#mov rcx, 98
 mov rcx, 200
 lea rdx, qword ptr [rip + .after_ret]
 .loop_ret:

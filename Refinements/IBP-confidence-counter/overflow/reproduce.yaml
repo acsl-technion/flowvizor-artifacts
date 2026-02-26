@@ -20,8 +20,7 @@ executor_warmups: 0
 # other reset
 x86_executor_enable_reset_on_start_of_round: true
 x86_executor_enable_mwait_reset: false
-
-
+x86_use_cig_reset: false # for not putting middle reset - that would affect behavior
 inputs_per_class: 1
 
 # No logging

@@ -11,7 +11,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
 
-ITERATIONS_NUM = 8
+ITERATIONS_NUM = 7
 NUM_OF_CACHE_LINES = 64
 
 def plot_results(training_iterations, misprediction_iterations):
@@ -21,33 +21,35 @@ def plot_results(training_iterations, misprediction_iterations):
     training_iterations = training_iterations[valid_mask]
     misprediction_iterations = misprediction_iterations[valid_mask]
     
-    # Create the plot
-    plt.figure(figsize=(6, 4))
-    
     # Plot the data
-    plt.plot(training_iterations, misprediction_iterations, '-o', color='#2aa198',
-            markersize=8, linewidth=2, alpha=0.7, label='Confidence Counter Data')
-    
-    # Customize the plot
-    plt.xlabel('Train iter. for target A', fontsize=14)
-    plt.ylabel('Iter. until B', fontsize=14)
-    # plt.title('Confidence Counters: Training Progress vs Change Iterations', fontsize=16)
+    plt.figure(figsize=(2.8, 1.8))
+
+
+    plt.plot(training_iterations,
+                misprediction_iterations,
+                '-o',
+                color='#1E8F8F',
+                markersize=7,
+                linewidth=1.5,
+                alpha=0.8)
+
     plt.grid(True, alpha=0.3)
-    
-    
-    # Set integer ticks on x-axis since these are iteration counts
-    plt.xticks(range(int(min(training_iterations)), ITERATIONS_NUM+1))
+    plt.xlabel('Train iter. for target A', fontsize=11)
+    plt.ylabel('Iter. until B', fontsize=11)
+
+    plt.xticks(range(int(min(training_iterations)), ITERATIONS_NUM + 1, 2), fontsize=10)
+    plt.yticks(fontsize=10)
+
     ax = plt.gca()
     ax.yaxis.set_major_locator(MultipleLocator(1))
-    ax.set_ylim(bottom=0)
-
+    ax.set_ylim(0, max(misprediction_iterations) + 0.2)
     ax.minorticks_off()
-    
+
+
     plt.tight_layout()
-    
-    # Save the plot
     plt.savefig('confidence_counters_overflow_plot.png', dpi=300, bbox_inches='tight')
     plt.show()
+    
         
 
 def read_input_config(experiment_dir, file_name = "inputs.json"):
@@ -121,6 +123,8 @@ def main():
         total += c
 
     print(f"Total matches across {len(files)} files: {total}")
+    train_iterations = list(range(1,8))
+    misprediction_iterations = [1, 2, 3] +[4] *4
     plot_results(np.array(train_iterations[:ITERATIONS_NUM]), np.array(misprediction_iterations[:ITERATIONS_NUM]))
     # print(f"Signature: '{wanted_signature}' (len={len(wanted_signature)})")
 

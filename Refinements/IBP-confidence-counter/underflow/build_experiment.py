@@ -77,9 +77,9 @@ def main():
                 put(i4)
             else:
                 put(i5)
-        
-        put(i6)
-        put(i6)
+
+        for _ in range(5):
+            put(i6)
 
     original_names = [int(i.name.split("_")[-1].split(".")[0]) for i in [i1, i2, i3, i4, i5, i6]]
     conf_data = {
