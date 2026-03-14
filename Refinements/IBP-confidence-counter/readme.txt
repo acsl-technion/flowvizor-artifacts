@@ -7,7 +7,7 @@ overflow: [shows that max_confidence = 3]
     python3 build_experiement.py
 
 2. run evaluations
-    [in the dir where flowvizor-sca-fuzzer is saved] preferred in "~"
+    [in overflow dir]
     ./run_experiement.sh
 
 3. parse results
@@ -21,7 +21,7 @@ underflow [shows that min_confidence = 0]
     python3 build_experiement.py
 
 2. run evaluations
-    [in the dir where flowvizor-sca-fuzzer is saved] preferred in "~"
+    [in underflow dir]
     ./run_experiement.sh
 
 3. parse results 
