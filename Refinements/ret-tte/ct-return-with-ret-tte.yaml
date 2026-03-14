@@ -12,12 +12,13 @@ allow_speculative_updates_on_rets: true
 #############################################
 executor_taskset: 2
 executor_sample_sizes:
-  - 100
-
+  - 101
+x86_executor_enable_mwait_reset: true
+x86_executor_enable_reset_on_start_of_round: false
 follow_misprediction_before_tracing: true
 
 # No logging
 logging_modes:
   - info
-  # - stat
+  - stat
   # - dbg_model

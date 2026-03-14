@@ -10,7 +10,7 @@
 #         a violation in the handcrafted testcase.
 #      2. It then attempts to reproduce the same violation using
 #         `ct-return-ret-tte.yaml`, which should **fail to reproduce**
-#         and thus confirm the refinement.
+#         and thus confirms the refinement.
 #
 #  Usage:
 #      ./run_experiment.sh [path_to_dir]
@@ -31,7 +31,7 @@ VIOLATIONS_DIR="${TEST_DIR}/Violations"
 rm -rf $VIOLATIONS_DIR
 mkdir -p "$VIOLATIONS_DIR"
 
-REVIZOR_DIR="$HOME/sca-fuzzer"
+REVIZOR_DIR="$HOME/flowvizor-sca-fuzzer"
 REVIZOR="$REVIZOR_DIR/revizor.py"
 REVIZOR_ENV="$HOME/venv-revizor"
 BASE_JSON="${REVIZOR_DIR}/base.json"
