@@ -28,8 +28,15 @@ case "$EXPERIMENT_ID" in
     1)
         EXPERIMENT_NAME="rsb-hit-btb-miss"
         ;;
+    2)
+        EXPERIMENT_NAME="rsb-hit-btb-incorrect"
+        ;;
+    3)
+        EXPERIMENT_NAME="rsb-incorrect-btb-incorrect"
+        ;;
+
     *)
-        echo "[ERROR] Invalid experiment_id: $EXPERIMENT_ID. Must be 0 or 1."
+        echo "[ERROR] Invalid experiment_id: $EXPERIMENT_ID. Must be 0, 1, or 2."
         exit 1
         ;;
 esac
