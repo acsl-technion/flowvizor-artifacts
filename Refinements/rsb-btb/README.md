@@ -29,6 +29,6 @@ The test performs two executions of the same `ret` instruction.
 Since the second access occurs with an **empty RSB**, the processor predicts the return using the **BTB**.  
 This allows us to observe whether the BTB was updated by the first `ret`.
 
-In the second round, the memory access depends on the value of `rax`, therefore any update to the BTB (that will lead to a speculation to `after`) will cause a violation.
+In the second round, the memory access depends on the value of `rax`, therefore any update to the BTB (that will lead to a speculation to `.after`) will cause a violation.
 
 The campaign runs with **MBR-every-input**, which clears the **RSB and BTB** between inputs.
