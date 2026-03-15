@@ -21,9 +21,6 @@ fi
 TEST_DIR="$1"
 EXPERIMENT_ID="$2"
 
-# ---------------------------------------------------------------------------
-# Map experiment_id to ASM file and experiment name
-# ---------------------------------------------------------------------------
 case "$EXPERIMENT_ID" in
     0)
         EXPERIMENT_NAME="rsb-miss-btb-miss"
@@ -43,7 +40,6 @@ TEST_DIR="${TEST_DIR}"
 EXPERIMENT_DIR="${TEST_DIR}/${EXPERIMENT_NAME}"
 ASM="${EXPERIMENT_DIR}/${EXPERIMENT_NAME}.asm"
 RESULTS_DIR="${EXPERIMENT_DIR}/results"
-# VIOLATIONS_DIR="${EXPERIMENT_DIR}/Violations"
 
 rm -rf "$RESULTS_DIR"
 
@@ -59,9 +55,6 @@ source "$REVIZOR_ENV/bin/activate"
 FUZZ_CONF="${TEST_DIR}/ct-seq.yaml"
 
 
-# ---------------------------------------------------------------------------
-# Stage 1: Run fuzzing
-# ---------------------------------------------------------------------------
 EXISTING_VIOLATIONS=$(find "$EXPERIMENT_DIR" -maxdepth 1 -type d -name "violation-*")
 
 python3 "$REVIZOR" fuzz \
