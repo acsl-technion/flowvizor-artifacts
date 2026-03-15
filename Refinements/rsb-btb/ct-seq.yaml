@@ -12,7 +12,7 @@ logging_modes:
   - stat
   # - dbg_priming
   #- dbg_violation
-  - dbg_dump_htraces
+  # - dbg_dump_htraces
 
 
 contract_observation_clause: ct
