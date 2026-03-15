@@ -16,7 +16,7 @@ The violation originates from a `ret` instruction located in an unreachable loca
 
 During the training phase, the processor transiently executes this `ret` and jumps to `.l1`. This location performs the only memory access in the code(in the measured area).
 
-During the test phase, we reach this `ret` again (this time not transiently), the `ret` should return to `.l2`, but due to the prior speculative training it mispredicts and jumps to `.l1`, causing the memory access and resulting leak.
+During the test phase, we reach this `ret` again (this time not transiently), the `ret` should return to `.l3`, but due to the prior speculative training it mispredicts and jumps to `.l1`, causing the memory access and resulting leak.
 
 The hardware trace differs depending on the value of `rax`, demonstrating the leakage.
 
