@@ -1,7 +1,7 @@
 # Clauses (don't matter)
 contract_observation_clause: ct
 contract_execution_clause:
-    - cond
+    - seq
 
 executor_taskset: 2
 

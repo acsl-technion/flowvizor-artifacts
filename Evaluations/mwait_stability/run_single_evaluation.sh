@@ -1,9 +1,9 @@
 #!/bin/bash
 
-root_dir="$HOME/sca-fuzzer-ofir/"
+root_dir="$HOME/flowvizor-sca-fuzzer/"
 old_dir=$(realpath $(pwd))
 evaluation_dir="$HOME/flowvizor-artifacts/Evaluations/mwait_stability"
-revizor="$HOME/sca-fuzzer-ofir/revizor.py"
+revizor="$HOME/flowvizor-sca-fuzzer/revizor.py"
 
 # activate python env and change to root_dir
 source $HOME/venv-revizor/bin/activate
@@ -12,7 +12,8 @@ cd $root_dir
 # Evaluation 
 EVAL_NAME="no-mwait"
 TESTS_DIR="$evaluation_dir/tests/"
-TESTS_NUMBER=10000
+OUTPUT_DIR="$evaluation_dir/stability/"
+TESTS_NUMBER=1000
 
 # parse params
 while getopts "e:t:n:" opt; do
@@ -30,17 +31,17 @@ CONFIG_FILE="$evaluation_dir/$EVAL_NAME.yaml"
 
 # evaluate with 5,10 and 20 inputs
 for i in 5 10 20; do 
-    WORK_DIR="$evaluation_dir/$EVAL_NAME/${i}-inputs"
+    WORK_DIR="$OUTPUT_DIR/$EVAL_NAME/${i}-inputs"
     # delete work dir and recreate to not accidently mix traces from previous runs
     rm -rf $WORK_DIR
     mkdir -p $WORK_DIR
 
-    LOGFILE="$evaluation_dir/$EVAL_NAME/$EVAL_NAME-${i}-inputs.txt"
+    LOGFILE="$OUTPUT_DIR/$EVAL_NAME/$EVAL_NAME-${i}-inputs.txt"
 
     # run Revizor on the pre-generated tests and inputs
 
     #TODO: handle problem with number of inputs
-    "$revizor" fuzz \
+    python "$revizor" fuzz \
         -s "base.json" \
         -c $CONFIG_FILE \
         -w $WORK_DIR \

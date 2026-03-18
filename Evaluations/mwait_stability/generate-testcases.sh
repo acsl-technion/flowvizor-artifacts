@@ -1,9 +1,9 @@
 #!/bin/bash
 
-root_dir="$HOME/sca-fuzzer-ofir/" #TODO: switch
+root_dir="$HOME/flowvizor-sca-fuzzer/"
 old_dir=$(realpath $(pwd))
 evaluation_dir="$HOME/flowvizor-artifacts/Evaluations/mwait_stability"
-revizor="$HOME/sca-fuzzer-ofir/revizor.py"
+revizor="$HOME/flowvizor-sca-fuzzer/revizor.py"
 
 # activate python env and change to root_dir
 source $HOME/venv-revizor/bin/activate
@@ -11,7 +11,7 @@ cd $root_dir
 
 CONFIG_FILE="$evaluation_dir/generate.yaml"
 TESTS_DIR="$evaluation_dir/tests"
-TESTS_NUMBER=10000
+TESTS_NUMBER=1000
 INPUTS_NUMBER=20
 
 # parse params
@@ -31,7 +31,7 @@ mkdir -p $TESTS_DIR
 
 # generate testcases
 echo ">>> Generating $TESTS_NUMBER testcases with $INPUTS_NUMBER inputs each..."
-"$revizor" generate \
+python "$revizor" generate \
     -s "base.json" \
     -c $CONFIG_FILE \
     -w $TESTS_DIR \

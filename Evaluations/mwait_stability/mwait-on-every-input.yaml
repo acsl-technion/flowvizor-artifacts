@@ -1,7 +1,7 @@
 # Clauses (don't matter)
 contract_observation_clause: ct
 contract_execution_clause:
-    - cond
+    - seq
 
 executor_taskset: 2
 
@@ -27,17 +27,17 @@ disable_rsb_underflow_prologue: true
 disable_indirect_dispatch_table: false
 
 executor_only: true
-executor_sample_sizes: [300]
+executor_sample_sizes: [101]
 
 # Mwait before every input
 x86_executor_enable_mwait_reset: true
-x86_executor_enable_reset_on_start_of_round: true
+x86_executor_enable_reset_on_start_of_round: false
 
 # Duration of mwait slightly above the threshold 
-x86_executor_mwait_duration: 700000 # 0.7ms
+x86_executor_mwait_duration: 4000000 
 
-enable_observation_filter: true
-enable_speculation_filter: true
+enable_speculation_filter: false
+enable_speculation_filter: false
 
 # INSTRUCTIONS
 instruction_categories:

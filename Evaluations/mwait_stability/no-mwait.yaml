@@ -1,7 +1,7 @@
 # Clauses (don't matter)
 contract_observation_clause: ct
 contract_execution_clause:
-    - cond
+    - seq
 
 executor_taskset: 2
 
@@ -31,10 +31,12 @@ x86_executor_enable_mwait_reset: false
 x86_executor_enable_reset_on_start_of_round: false
 
 executor_only: true
-executor_sample_sizes: [300]
+executor_sample_sizes: [101]
 
-enable_observation_filter: true
-enable_speculation_filter: true
+# enable_observation_filter: true
+# enable_speculation_filter: true
+enable_speculation_filter: false
+enable_speculation_filter: false
 
 # INSTRUCTIONS
 instruction_categories:
