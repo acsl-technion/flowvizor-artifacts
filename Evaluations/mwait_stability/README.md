@@ -8,7 +8,6 @@
    chmod +x ./generate-testcases.sh
    chmod +x ./run_single_evaluation.sh
    chmod +x ./run_all_evaluations.sh
-
    </pre>
    ## Option 1
    <pre>
