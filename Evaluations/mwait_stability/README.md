@@ -20,7 +20,7 @@
    </pre>
 
 3. Generate Paper Figures
-```sh
-python3 plot_trace_distributions.py
-```
+   ```sh
+   python3 plot_trace_distributions.py
+   ```
 
