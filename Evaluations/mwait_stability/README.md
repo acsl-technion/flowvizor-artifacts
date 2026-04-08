@@ -3,17 +3,22 @@
 1. Run the evaluation with the branch **`export-branch`** of flowvizor-sca-fuzzer repo. 
 
 2. To run the evaluation:
-   2.1 Inside this folder
+   Inside this folder
    <pre>
    chmod +x ./generate-testcases.sh
    chmod +x ./run_single_evaluation.sh
    chmod +x ./run_all_evaluations.sh
-   .//generate-testcases.sh                 // To generate tests only
-   ./run_all_evaluations.sh                // To run the evaluation after generating tests
-   ./run_all_evaluations.sh -g             // To run the evaluation and generate tests before together
-   </pre>
 
-**Note:** the scripts need to run properly installed Revizor and when the "x86_executor" kernel module is loaded (see [Revizor: quick start guide](https://microsoft.github.io/sca-fuzzer/quick-start/))
+   </pre>
+   ## Option 1
+   <pre>
+   ./generate-testcases.sh                 // To generate tests only
+   ./run_all_evaluations.sh                // To run the evaluation after generating tests
+   </pre>
+   ## Option 2
+   <pre>
+   ./run_all_evaluations.sh -g             // To run the evaluation and tests generation together
+   </pre>
 
 3. Generate Paper Figures
 ```sh
