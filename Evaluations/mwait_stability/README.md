@@ -21,6 +21,6 @@
 
 3. Generate Paper Figures
    ```sh
-   python3 plot_trace_distributions.py
+   ~/venv-revizor/bin/python3 plot_trace_distributions.py
    ```
 
