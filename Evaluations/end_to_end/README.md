@@ -1,19 +1,21 @@
-# Running the Contract Construction Latency Evaluation
+# Running the End2End Evaluation
 
-1. Run the evaluation in the branch **`evaluation-contract-construction-latency`** and with commit hash **`dfb79bdb68bd11a2f60b564c3815056008ca7f40`**.
+1. Run the evaluation in the branch **`evaluation-contract-construction-latency`**
 
-2. To run the evaluation:  
-   2.1. Place this evaluation directory in:  
+2. To run the evaluation:
+   Inside this folder
    <pre>
-   $HOME/sca-fuzzer/evaluation/end_to_end
+   chmod +x ./generate-testcases.sh
+   chmod +x ./run_evaluation.sh
    </pre>
-   2.2 Inside **`sca-fuzzer`** Run: 
+   Afetwards:
    <pre>
-   chmod +x ./evaluation/end_to_end/generate-testcases.sh
-   chmod +x ./evaluation/end_to_end/run_evaluation.sh
-   ./evaluation/end_to_end/generate-testcases.sh            // To generate tests
-   ./evaluation/end_to_end/run_evaluation.sh                // To run the evaluation
+   ./generate-testcases.sh                 // To generate tests
+   ./run_all_evaluations.sh                // To run the evaluation after generating tests
    </pre>
 
-**Note:** the scripts need to run properly installed Revizor and when the "x86_executor" kernel module is loaded (see [Revizor: quick start guide](https://microsoft.github.io/sca-fuzzer/quick-start/))
- 
+3. Generate Paper Figures
+   ```sh
+   ~/venv-revizor/bin/python3 plot_e2e.py
+   ```
+
