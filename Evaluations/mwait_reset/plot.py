@@ -26,6 +26,8 @@ def remove_outliers(data, method='iqr', factor=1.5):
     
     return data
 
+PRINTING_IBPB_STATS = False
+
 def process_directory(results_dir, label):
     """Process files in a results directory and return time_ratios and ibpb_ratios"""
     time_ratios = defaultdict(list)
@@ -128,10 +130,16 @@ def process_directory(results_dir, label):
 def main():
     # Define the three dataset directories
     traces_dir = "traces"
+    # datasets = {
+    #     'CBP': os.path.join("conditional/", traces_dir),
+    #     'IBP': os.path.join("ibp/", traces_dir),
+    #     'iBTB': os.path.join("btb/", traces_dir)
+    # }
+
     datasets = {
-        'CBP': os.path.join("conditional/", traces_dir),
-        'IBP': os.path.join("ibp/", traces_dir),
-        'iBTB': os.path.join("btb/", traces_dir)
+        'CBP': os.path.join("paper-results/conditional/", traces_dir),
+        'IBP': os.path.join("paper-results/ibp/", traces_dir),
+        'iBTB': os.path.join("paper-results/btb/", traces_dir)
     }
     
     # Process each dataset
@@ -178,11 +186,12 @@ def main():
                 if ratios_for_time:
                     filtered_ratios = remove_outliers(ratios_for_time)
                     if filtered_ratios:
-                        times.append(time_ns / (10**6))  # Convert to ms
+                        times.append(time_ns / (10**3))  # Convert to ms
                         ratios.append(np.mean(filtered_ratios))
                         ratio_stds.append(np.std(filtered_ratios))
             
             if times and ratios:
+                print(times)
                 all_times.extend(times)
                 plt.plot(times, [1-x for x in ratios], color=colors[label], marker=markers[label], 
                         markersize=6, linewidth=2, alpha=0.7, label=f'{label} (mwait)')
@@ -206,7 +215,7 @@ def main():
         #             plt.plot(x_range, [1, 1], color=colors['iBTB'], 
         #                     linestyle='dotted', linewidth=4, alpha=0.8, label=f'iBTB (ibpb)')
     
-    plt.xlabel('mwait time [ms]', fontsize=10)
+    plt.xlabel('mwait time [us]', fontsize=10)
     plt.ylabel('Reset Success Rate', fontsize=10)
     plt.grid(True, alpha=0.3)
     
@@ -216,15 +225,15 @@ def main():
     
     # Format the plot
     plt.tight_layout()
-    plt.xlim(0, 1)
+    plt.xlim(0, 1000)
     # Save both linear and log scale versions
     plt.yscale('linear')
     plt.savefig('mwait-linear.png', dpi=300, bbox_inches='tight')
     plt.savefig('mwait-linear.pdf', format='pdf', bbox_inches='tight')
     
-    plt.yscale('log')
-    plt.savefig('mwait-log.png', dpi=300, bbox_inches='tight')
-    plt.savefig('mwait-log.pdf', format='pdf', bbox_inches='tight')
+    # plt.yscale('log')
+    # plt.savefig('mwait-log.png', dpi=300, bbox_inches='tight')
+    # plt.savefig('mwait-log.pdf', format='pdf', bbox_inches='tight')
     
     # plt.show()
 
@@ -248,15 +257,16 @@ def main():
         else:
             print("No length-based measurements found")
         
-        print(f"\n=== {label.upper()} - IBPB measurements ===")
-        if ibpb_ratios:
-            ibpb_filtered = remove_outliers(ibpb_ratios)
-            print(f"Processed {len(ibpb_ratios)} total ibpb measurements")
-            if ibpb_filtered:
-                print(f"Mean ibpb ratio: {np.mean(ibpb_filtered):.6f}")
-                print(f"Std dev: {np.std(ibpb_filtered):.6f}")
-        else:
-            print("No ibpb measurements found")
+        if PRINTING_IBPB_STATS:
+            print(f"\n=== {label.upper()} - IBPB measurements ===")
+            if ibpb_ratios:
+                ibpb_filtered = remove_outliers(ibpb_ratios)
+                print(f"Processed {len(ibpb_ratios)} total ibpb measurements")
+                if ibpb_filtered:
+                    print(f"Mean ibpb ratio: {np.mean(ibpb_filtered):.6f}")
+                    print(f"Std dev: {np.std(ibpb_filtered):.6f}")
+            else:
+                print("No ibpb measurements found")
 
 if __name__ == "__main__":
     main() 

@@ -35,16 +35,16 @@ set -euo pipefail
 #
 #  -----------------------------------------------------------------------------
 #  Requirements:
-#      • Revizor environment configured at: $HOME/sca-fuzzer/
+#      • Flowvizor environment configured at: $HOME/flowvizor-sca-fuzzer/
 #      • Virtual environment: $HOME/venv-revizor/
 #      • wrmsr utility (from msr-tools) for setting CPU MSR registers
 #      • Sufficient permissions (sudo) for MSR writes
 #  -----------------------------------------------------------------------------
 
-root_dir="$HOME/flowvisor-Artifacts/Evaluations/mwait_reset/"
-create_confs_py="${root_dir}/create-confs.py"  # path to your Python generator
+root_dir="$HOME/flowvizor-artifacts/Evaluations/mwait_reset"
+create_confs_py="${root_dir}/create-confs.py"  
 
-revizor_dir="$HOME/sca-fuzzer/" # TODO: fix position
+revizor_dir="$HOME/flowvizor-sca-fuzzer" 
 revizor="$revizor_dir/revizor.py"
 source "$HOME/venv-revizor/bin/activate"
 old_dir=$(realpath "$(pwd)")
@@ -98,6 +98,11 @@ while [[ $# -gt 0 ]]; do
     shift
 done
 
+cleanup() {
+    chown -R "$SUDO_USER:$SUDO_USER" "$ROOT_DIR"
+}
+
+trap cleanup EXIT
 # ---------------------------------------------------------------------------
 # Function for checking a single experiment
 # ---------------------------------------------------------------------------
@@ -210,5 +215,5 @@ echo "========================================================="
 echo "All experiments completed."
 echo "========================================================="
 
-echo "Total elapsed time: ${total} ms"
+# echo "Total elapsed time: ${total} ms"
 cd $old_dir
