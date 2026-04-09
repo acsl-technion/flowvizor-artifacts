@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#  run_campaigns.sh
+#  run_campaign.sh
 ##
 #  Description: Run the indirect-fpr evaluation campaigns
 #      1. small-testcases:   2-4 BBs
@@ -11,14 +11,14 @@
 #       b. BTB enabled + IBP disabled (BHI_DIS_S enabled)
 #
 #  Usage:
-#   [sudo] [nohup] ./run_campaigns.sh [-c <root_dir>] [-n <tests_number>] [-i <inputs_number>] [-b]
+#   [sudo] [nohup] ./run_campaign.sh [-c <root_dir>] [-n <tests_number>] [-i <inputs_number>] [-g]
 #  -----------------------------------------------------------------------------
 
 #  Options:
 #    -c <root_dir>        Base directory for campaign results (default: $HOME/sca-fuzzer/evaluation/indirect_flood)
 #    -n <tests_number>    Number of test cases per campaign (default: 10000)
 #    -i <inputs_number>   Number of input samples per test (default: 20)
-#    -o                   Overwrite previous testcases generation (otherwise, skip generation if already exists)
+#    -g                   Overwrite previous testcases generation (otherwise, skip generation if already exists)
 #
 # -----------------------------------------------------------------------------
 
@@ -27,7 +27,7 @@
 set -euo pipefail
 # if [ "$(id -u)" -ne 0 ]; then
 #   echo "[ERROR] This script must be run with sudo (root privileges)."
-#   echo "Usage: sudo [nohup] ./run_campaigns.sh [-c <root_dir>] [-n <tests_number>] [-i <inputs_number>] [-b]"
+#   echo "Usage: sudo [nohup] ./run_campaigns.sh [-c <root_dir>] [-n <tests_number>] [-i <inputs_number>] [-g]"
 #   exit 1
 # fi
 
@@ -43,21 +43,21 @@ REVIZOR_VENV="$HOME/venv-revizor/bin/activate"
 CPU_AFFINITY=2        # todo: Must match executor_taskset in the config files
 user="${SUDO_USER:-$(logname)}"
 
-TESTS_NUMBER=100
+TESTS_NUMBER=10000
 INPUTS_NUMBER=20
 OVERWRITE_GENERATION=false
 
 TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
 
 # === Parse command-line options ==============================================
-while getopts "c:n:i:o" opt; do
+while getopts "c:n:i:g" opt; do
   case $opt in
     c) ROOT_DIR="$OPTARG" ;;
     n) TESTS_NUMBER="$OPTARG" ;;
     i) INPUTS_NUMBER="$OPTARG" ;;
-    o) OVERWRITE_GENERATION=true ;;
+    g) OVERWRITE_GENERATION=true ;;
     *)
-      echo "Usage: $0 [-c <root_dir>] [-n <tests_number>] [-i <inputs_number>] [-b]" >&2
+      echo "Usage: $0 [-c <root_dir>] [-n <tests_number>] [-i <inputs_number>] [-g]" >&2
       exit 1
       ;;
   esac
@@ -82,10 +82,13 @@ requires_root() {
     exit 1
   fi
 }
+cleanup() {
+    chown -R "$SUDO_USER:$SUDO_USER" "$ROOT_DIR"
+}
 
+trap cleanup EXIT
 # === Environment setup =======================================================
 if [ -f $REVIZOR_VENV ]; then
-  # shellcheck disable=SC1090
   source $REVIZOR_VENV
   echo ">>> Activated Revizor virtual environment from: $REVIZOR_VENV"
 else
@@ -152,10 +155,11 @@ fuzz_subcampaign() {
 }
 
 # === Evaluation Part ==========================================================
+# ========================================================= 
+echo ">>> Starting Indirect-FPR Evaluation Campaigns with $TESTS_NUMBER test cases and $INPUTS_NUMBER inputs per test"
 
-
-# # === Indirect-Only Campaign ==========================================
-#  # ENABLE IBP
+# # === Small-size Campaign ==========================================
+# # ENABLE IBP
  sudo wrmsr -p $CPU_AFFINITY 0x48 0x1
 
  echo ">>> Starting Small Indirect-FPR Campaign"
@@ -171,7 +175,7 @@ fuzz_subcampaign() {
 # echo ">>> Completed Small Indirect-FPR Campaign"
 # echo
 
-# === Indirect-Only Campaign ==========================================
+# === Medium-size Campaign ==========================================
  sudo wrmsr -p $CPU_AFFINITY 0x48 0x1
 
  echo ">>> Starting Medium Indirect-FPR Campaign"
@@ -182,11 +186,10 @@ fuzz_subcampaign() {
  sudo wrmsr -p $CPU_AFFINITY 0x48 0x401
  fuzz_subcampaign  "seq-btb"                     "${CONFIGS_DIR}/medium-indirect/eval_seq.yaml"                           "medium-indirect"
  fuzz_subcampaign  "indirect-btb"            "${CONFIGS_DIR}/medium-indirect/eval_indirect-btb.yaml"                  "medium-indirect"
-
 echo ">>> Completed Medium Indirect-FPR Campaign"
 echo
 
-# === Indirect-Only Campaign ==========================================
+# === Large-size Campaign ==========================================
  sudo wrmsr -p $CPU_AFFINITY 0x48 0x1
 
  echo ">>> Starting Large Indirect-FPR Campaign"
@@ -194,7 +197,12 @@ echo
 
  fuzz_subcampaign  "indirect-btb-ibp"        "${CONFIGS_DIR}/large-indirect/eval_indirect-btb-ibp.yaml"              "large-indirect"
  fuzz_subcampaign  "seq"                     "${CONFIGS_DIR}/large-indirect/eval_seq.yaml"                           "large-indirect"
+
  sudo wrmsr -p $CPU_AFFINITY 0x48 0x401
  fuzz_subcampaign  "seq-btb"                     "${CONFIGS_DIR}/large-indirect/eval_seq.yaml"                           "large-indirect"
  fuzz_subcampaign  "indirect-btb"            "${CONFIGS_DIR}/large-indirect/eval_indirect-btb.yaml"                  "large-indirect"
+
+
+# ========================================================= 
+echo ">>> All campaigns completed successfully!"
 
