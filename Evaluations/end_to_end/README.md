@@ -1,21 +1,26 @@
 # Running the End2End Evaluation
 
-1. Run the evaluation in the branch **`evaluation-contract-construction-latency`**
+## Reproduce
+1. Run the evaluation with the branch **`evaluation-contract-construction-latency`** of `flowvizor-sca-fuzzer`.
 
 2. To run the evaluation:
    Inside this folder
-   <pre>
+   ```sh
    chmod +x ./generate-testcases.sh
    chmod +x ./run_evaluation.sh
-   </pre>
+   ```
    Afetwards:
-   <pre>
+   ```sh
    ./generate-testcases.sh                 // To generate tests
    ./run_all_evaluations.sh                // To run the evaluation after generating tests
-   </pre>
+   ```
 
-3. Generate Paper Figures
+3. Generate paper figures
    ```sh
    ~/venv-revizor/bin/python3 plot_e2e.py
    ```
+
+## Paper Results
+The results used in the paper are stored in [paper-results](./paper-results/).
+
 
