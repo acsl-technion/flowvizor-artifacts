@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 import sys
 import numpy as np
 import os
+
 INPUTS_NUM=20
 def parse_log(dir_path):
     """

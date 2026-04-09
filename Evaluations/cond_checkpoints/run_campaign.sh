@@ -8,7 +8,7 @@
 #  -----------------------------------------------------------------------------
 
 #  Options:
-#    -c <root_dir>        Base directory for campaign results (default: $HOME/sca-fuzzer/evaluation/indirect_flood)
+#    -c <root_dir>        Base directory for campaign results (default: $HOME/flowvizor-artifacts/Evaluations/cond_checkpoints)
 #    -n <tests_number>    Number of test cases per campaign (default: 10000)
 #    -i <inputs_number>   Number of input samples per test (default: 20)
 #
@@ -18,8 +18,8 @@ set -euo pipefail
 
 # === Default parameters ======================================================
 HOME=$(eval echo ~${SUDO_USER:-$USER})
-ROOT_DIR="$HOME/sca-fuzzer/evaluation/cond-checkpoints" # todo: make it configurable with installation
-REVIZOR_DIR="$HOME/sca-fuzzer"
+ROOT_DIR="$HOME/flowvizor-artifacts/Evaluations/cond_checkpoints"
+REVIZOR_DIR="$HOME/flowvizor-sca-fuzzer"
 REVIZOR="$REVIZOR_DIR/revizor.py"
 REVIZOR_VENV="$HOME/venv-revizor/bin/activate"
 CPU_AFFINITY=2        # todo: Must match executor_taskset in the config files
