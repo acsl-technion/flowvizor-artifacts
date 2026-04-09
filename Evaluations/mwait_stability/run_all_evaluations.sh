@@ -41,9 +41,9 @@ echo ">>> Starting evaluation..."
 echo "Evaluating with no mwait..."
 "$script" -e no-mwait -t $TESTS_DIR -n $TESTS_NUMBER
 echo "Evaluating with mwait on start of round..."
-# "$script" -e mwait-on-start-of-round  -t $TESTS_DIR -n $TESTS_NUMBER
-# echo "Evaluating with mwait on every input..."
-# "$script" -e mwait-on-every-input -t $TESTS_DIR -n $TESTS_NUMBER
+"$script" -e mwait-on-start-of-round  -t $TESTS_DIR -n $TESTS_NUMBER
+echo "Evaluating with mwait on every input..."
+"$script" -e mwait-on-every-input -t $TESTS_DIR -n $TESTS_NUMBER
 
 cd $old_dir
 echo "<<< Done"
