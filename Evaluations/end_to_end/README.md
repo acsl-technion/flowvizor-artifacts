@@ -9,7 +9,7 @@
    chmod +x ./generate-testcases.sh
    chmod +x ./run_evaluation.sh
    ```
-   Afetwards:
+   Afterwards:
    ```sh
    ./generate-testcases.sh                 // To generate tests
    ./run_all_evaluations.sh                // To run the evaluation after generating tests

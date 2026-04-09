@@ -8,7 +8,7 @@
    ```sh
    chmod +x ./run_campaign.sh
    ```
-   Afetwards:
+   Afterwards:
    ```sh
    sodo nohup ./run_campaign.sh -g  > run.log
    ```
