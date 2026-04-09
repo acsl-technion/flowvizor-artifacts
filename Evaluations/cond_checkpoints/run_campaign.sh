@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-#  run_campaigns.sh
+#  run_campaign.sh
 ##
-#  Description: Run the indirect flood evaluation campaigns
+#  Description: Run the Cond Checkpoints evaluation campaign.
 # 
 #  Usage:
-#   sudo [nohup] ./run_campaigns.sh [-c <root_dir>] [-n <tests_number>] [-i <inputs_number>] [-b]
+#   sudo [nohup] ./run_campaign.sh [-c <root_dir>] [-n <tests_number>] [-i <inputs_number>] [-b]
 #  -----------------------------------------------------------------------------
 
 #  Options:
@@ -74,7 +74,7 @@ run_campaign() {
   local campaign_dir="${ROOT_DIR}/${label}"
   mkdir -p "$campaign_dir"
 
-  local log_file="${campaign_dir}/log_${iterations_num}.txt"
+  local log_file="${campaign_dir}/log_$(printf "%03d" "$iterations_num").txt"
 
   # create test case file with patched nesting level
 
@@ -97,10 +97,7 @@ run_campaign() {
   echo
 }
 
-# === Enable IBP ==============================================================
-# echo ">>> Enabling IBP (wrmsr 0x48 = 0x1)"
-# wrmsr -p "$CPU_AFFINITY" 0x48 0x1
-# 
+
 VALUES=(5 7 9 11 13 15)     # values to substitute
 # === Primary campaigns =======================================================
 for i in "${VALUES[@]}"; do

@@ -11,7 +11,7 @@ def parse_log(dir_path):
     from a given log file.
     """
     line_re = re.compile(r"^\s*([\w\.]+)\s+calls=\s*(\d+)")
-    checkpoint_pattern = re.compile(r"\.checkpoint$")
+    checkpoint_pattern = re.compile(r"checkpoint$")
     speculate_pattern = re.compile(r"\.speculate_instruction$")
     # example line:
     # fuzzing_round  ... total=    62.665 ms
@@ -27,7 +27,6 @@ def parse_log(dir_path):
     fuzz_total = None
     for path in sorted(os.listdir(dir_path)):
         with open(f"{dir_path}/{path}", "r", encoding="utf-8") as f:
-            print(path)
             for line in f:
                 if "==== MicroProf Report ====" in line:
                     inside = True
@@ -61,7 +60,6 @@ def parse_log(dir_path):
                 name, calls = m.groups()
                 calls = int(calls)
                 if checkpoint_pattern.search(name):
-                    print(calls)
                     chk = calls // INPUTS_NUM
                 elif speculate_pattern.search(name):
                     spec = calls // INPUTS_NUM
@@ -103,7 +101,7 @@ am_spec_f = am_spec[mask]
 cond_chk_f = cond_chk[mask]
 cond_spec_f = cond_spec[mask]
 
-print(am_chk_f, am_spec_f, cond_chk_f, cond_spec_f)
+# print(am_chk_f, am_spec_f, cond_chk_f, cond_spec_f)
 if len(am_chk_f) == 0:
     print("No tests where COND total < AM total — nothing to plot.")
     sys.exit(0)
@@ -118,11 +116,9 @@ plt.rcParams.update({'pdf.fonttype': 42})
 
 # AM
 plt.plot(x, am_chk_f, label="Revizor", marker="o", color="tab:orange")
-# plt.plot(x, am_spec_f, label="AM speculated instructions (COND faster only)", linestyle="-", color="tab:blue", alpha=0.8)
 
 # COND
 plt.plot(x, cond_chk_f, label="HW Mispredictions", marker="x", color="tab:blue")
-# plt.plot(x, cond_spec_f, label="COND speculated instructions (COND faster only)", linestyle="-", color="tab:orange", alpha=0.8)
 
 plt.xlabel("No. of Loop Iterations")
 plt.ylabel("No. of mispredicted Branches")
@@ -134,3 +130,5 @@ plt.tight_layout()
 plt.savefig(RES_FILENAME, dpi=300)
 plt.savefig(RES_FILENAME.replace(".png", ".pdf"))
 # plt.show()
+
+print(f"Plot saved to {RES_FILENAME} and {RES_FILENAME.replace('.png', '.pdf')}")

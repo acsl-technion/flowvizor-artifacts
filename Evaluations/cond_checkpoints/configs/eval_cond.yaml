@@ -1,0 +1,29 @@
+program_generator_seed: 123456
+input_gen_seed: 123456
+
+logging_modes:
+  - info
+  # - dbg_msodel
+
+# Clauses
+contract_observation_clause: ct
+contract_execution_clause:
+    - cond
+
+executor_taskset: 2
+inputs_per_class: 1
+
+
+model_min_nesting: 30
+model_max_nesting: 30 
+
+# Turn on profiling for both the model and executor
+eval_end_to_end: true
+eval_model_time: true
+# Turn off mwait
+x86_executor_enable_reset_on_start_of_round: true
+x86_executor_enable_mwait_reset: false
+
+executor_sample_sizes: [10]
+
+disable_loop_speculation: true
