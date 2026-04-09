@@ -1,10 +1,11 @@
 #!/bin/bash
 
-root_dir="$HOME/sca-fuzzer/evaluation/end_to_end"
+root_dir="$HOME/flowvizor-artifacts/Evaluations/end_to_end"
 source $HOME/venv-revizor/bin/activate
+
 old_dir=$(realpath $(pwd))
-cd $HOME/sca-fuzzer/ 
-revizor="$HOME/sca-fuzzer/revizor.py"
+cd $HOME/flowvizor-sca-fuzzer/ 
+revizor="$HOME/flowvizor-sca-fuzzer/revizor.py"
 
 # Parse params
 TESTS_NUMBER=10000
@@ -24,6 +25,9 @@ echo ">>> Generating small testcases..."
 CONFIG="${root_dir}/configs/generate-small.yaml"
 WORK_DIR="${root_dir}/small_testcases"
 
+rm -rf $WORK_DIR
+mkdir -p $WORK_DIR
+
 "$revizor" fuzz \
     --generate-mode \
     -s "base.json" \
@@ -40,6 +44,9 @@ echo ">>> Generating medium testcases..."
 CONFIG="${root_dir}/configs/generate-medium.yaml"
 WORK_DIR="${root_dir}/medium_testcases"
 
+rm -rf $WORK_DIR
+mkdir -p $WORK_DIR
+
 "$revizor" fuzz \
     --generate-mode \
     -s "base.json" \
@@ -55,6 +62,9 @@ sleep 1
 echo ">>> Generating large testcases..."
 CONFIG="${root_dir}/configs/generate-large.yaml"
 WORK_DIR="${root_dir}/large_testcases"
+
+rm -rf $WORK_DIR
+mkdir -p $WORK_DIR
 
 "$revizor" fuzz \
     --generate-mode \

@@ -1,10 +1,10 @@
 #!/bin/bash
 
-root_dir="$HOME/sca-fuzzer/evaluation/end_to_end"
+root_dir="$HOME/flowvizor-artifacts/Evaluations/end_to_end"
 source $HOME/venv-revizor/bin/activate
 old_dir=$(realpath $(pwd))
-cd $HOME/sca-fuzzer/ 
-revizor="$HOME/sca-fuzzer/revizor.py"
+cd $HOME/flowvizor-sca-fuzzer/ 
+revizor="$HOME/flowvizor-sca-fuzzer/revizor.py"
 
 # Parse params
 TESTS_NUMBER=10000
@@ -20,6 +20,8 @@ while getopts "n:i:" opt; do
 done
 
 WORK_DIR="${root_dir}/cond"
+
+mkdir -p $WORK_DIR
 
 # Evaluate small testcases
 echo ">>> Evaluating small testcases cond..."
@@ -76,6 +78,8 @@ LOGFILE="${root_dir}/cond/log_large.txt"
 sleep 1
 
 WORK_DIR="${root_dir}/am"
+
+mkdir -p $WORK_DIR
 
 # Evaluate small testcases
 echo ">>> Evaluating small testcases am..."
