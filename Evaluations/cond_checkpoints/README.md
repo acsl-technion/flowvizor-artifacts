@@ -14,3 +14,9 @@
    ```sh
    ~/venv-revizor/bin/python3 plot.py
    ```
+
+
+## Paper Results
+The results used in the paper are stored in [paper-results](./paper-results/).
+   
+   
