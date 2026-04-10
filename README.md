@@ -1,1 +1,79 @@
 # Flowvizor-Artifacts
+
+Artifacts of "Enlighten the Black-box: Fuzzing Control Flow
+Speculation with μarch Simulation", including evaluation campaigns, violations found and refinement demonstrations.
+
+## Evaluations
+
+| Name | Branch | Runtime | Description |
+|------|--------|---------|-------------|
+| [end_to_end](./Evaluations/end_to_end) | `evaluation-contract-construction-latency` | ~2 days | Flowvizor end2end fuzzing timing comparison |
+| [cond_checkpoints](./Evaluations/cond_checkpoints) | `evaluation-contract-construction-latency` | ~30 min | AM exponential explosion evaluation |
+| [indirect_fpr](./Evaluations/indirect_fpr) | `export-branch` | ~5 days | Indirect branch predictor mechanism FPR analysis |
+| [mwait_reset](./Evaluations/mwait_reset) | `evaluation-mwait` | ~1 day | MBR reset evaluation |
+| [mwait_stability](./Evaluations/mwait_stability) | `export-branch` | ~1 day | MBR effect on trace stability |
+
+## Refinements
+
+Proofs, handcrafted tests and original violations for the BPU refinements presented in the paper (Table 2).
+
+| Name | Description | Paper Section |
+|------|-------------|----------------------|
+| [IBP-confidence-counter](./Refinements/IBP-confidence-counter) | Proof  that IBP uses a 2-bit confidence counter  | 7.2.1 |
+| [ibp-predicts-st-branch](./Refinements/ibp-predicts-st-branch) | A valid example of a case where IBP predicts an ST branch | 7.2.2 |
+| [branch-to-following-instruction](./Refinements/branch-to-following-instruction) | Predictors behavior when handling a branch to following instruction | 7.2.3 |
+| [speculative-rollback](./Refinements/speculative-rollback) | Example for a speculative rollback | 7.2.4 |
+| [bhi-dis-s-reset](./Refinements/bhi-dis-s-reset) | BHI_DIS_S resets iBTB entries | 7.2.5 |
+| [predictor-async-update](./Refinements/predictor-async-update) | Asynchronous predictor updates | Appx. E |
+| [rsb-btb](./Refinements/rsb-btb) | RSB-BTB update policy |7.2.6|
+| [ret-tte](./Refinements/ret-tte) | TTE behavior of ret instructions |7.2.7|
+| [pht_counters_initialization](./Refinements/pht_counters_initialization) | conditional PHT counters initialization | 7.2.8|
+| [speculative_phr_update](./Refinements/speculative_phr_update) | PHR is updated speculatively | |
+
+## Violations
+Newly discovered and reproduced violations.
+| Name | Description |
+|------|-------------|
+| [Non-Canonical-Fetch](./Violations/Non-Canonical-Fetch) | jump to non-canonical address leak |
+| [Post_Barrier_Reproduce](./Violations/Security_Primitives_Validation/Post_Barrier_Reproduce) | Post-Barrier RSBA (PBRSBA) violation reproduced|
+
+## Getting Started
+
+### Requirements
+
+Install the following dependencies:
+
+**1. Install flowvizor-sca-fuzzer**
+
+Clone into `$HOME/flowvizor-sca-fuzzer` and build the executor module:
+```sh
+cd ~/flowvizor-sca-fuzzer/src/x86/executor
+make uninstall
+make clean
+make 
+sudo make install    
+```
+
+**2. Setup Python Revizor venv**
+
+Install Python 3.9 and create virtual environment in `$HOME/venv-revizor`:
+```sh
+sudo apt install python3.9 python3.9-venv
+/usr/bin/python3.9 -m pip install virtualenv
+/usr/bin/python3.9 -m virtualenv ~/venv-revizor
+source ~/venv-revizor/bin/activate
+pip install revizor-fuzzer
+```
+
+**3. Install msr-tools**
+
+```sh
+sudo apt update
+sudo apt -y install msr-tools
+```
+
+### Running Evaluations
+
+1. Check the individual README in each evaluation or refinement directory for specific setup instructions
+2. Ensure you have the correct `flowvizor-sca-fuzzer` branch checked out. (re-build the `executor` module each time you checkout a branch.)
+3. Follow the reproduction steps in the respective directories
