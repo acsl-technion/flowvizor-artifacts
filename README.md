@@ -1,7 +1,6 @@
 # Flowvizor-Artifacts
 
-Artifacts of "Enlighten the Black-box: Fuzzing Control Flow
-Speculation with μarch Simulation", including evaluation campaigns, violations found and refinement demonstrations.
+Artifacts of "Enlighten the Black-box: Fuzzing Control Flow Speculation with μarch Simulation" including evaluation campaigns, violations found and refinement demonstrations.
 
 ## Evaluations
 
