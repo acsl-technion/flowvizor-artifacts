@@ -74,6 +74,6 @@ sudo apt -y install msr-tools
 
 ### Running Evaluations
 
-1. Check the individual README in each evaluation or refinement directory for specific setup instructions
+1. Check the individual README in each evaluation or refinement directory for specific instructions
 2. Ensure you have the correct `flowvizor-sca-fuzzer` branch checked out. (re-build the `executor` module each time you checkout a branch)
 3. Follow the reproduction steps in the respective directories
