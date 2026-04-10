@@ -171,7 +171,7 @@ def calculate_similarity_measure(traces_dict):
             all_inputs_distribution.append(p_max)
             # consistency = p_max
             # total_consistency += consistency
-    return 1- (np.min(np.array(all_inputs_distribution)))
+    return 1-(np.min(np.array(all_inputs_distribution)))
     
 
 def analyze_configuration(config_path, input_counts):

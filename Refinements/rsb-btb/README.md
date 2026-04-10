@@ -24,7 +24,6 @@ Available experiments:
 The test performs multiple executions of the same `ret` instruction.
 1. **Training** - The `ret` instruction is reached with RSB and BTB state according to the experiment.
 
-
 2. **Test** – The `ret` is reached again while RSB is empty, and the `ret` target is different from the what was used during the training.
 
 Since the second access occurs with an **empty RSB**, the processor predicts the return using the **BTB**.  

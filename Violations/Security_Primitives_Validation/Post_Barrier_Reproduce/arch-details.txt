@@ -1,4 +1,3 @@
-comp:                 hostname
 commit:               f4789b66a2c99fccc692794e178878c1a0539d8b 
 branch:               add_IBPB
 

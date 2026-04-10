@@ -20,5 +20,4 @@
 ![Results for inputs 1](inputs1.png)
 ![Results for inputs 2](inputs2.png)   
 
-**Note:** the scripts need to run properly installed Revizor and when the "x86_executor" kernel module is loaded (see [Revizor: quick start guide](https://microsoft.github.io/sca-fuzzer/quick-start/))
  

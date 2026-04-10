@@ -11,7 +11,7 @@ source $HOME/venv-revizor/bin/activate
 cd $root_dir
 
 TESTS_DIR="$evaluation_dir/tests/"
-TESTS_NUMBER=1000
+TESTS_NUMBER=10000
 generate=false
 
 while getopts "t:n:g" opt; do

@@ -1,4 +1,18 @@
 # Running the Mwait Stability Evaluation
+This evaluation compares trace entropy across three configurations:
+   - **No MBR**
+   - **MBR on the start of every round**
+   - **MBR on every input**
+
+for 10K tests each with 40 inputs.
+
+### Results
+
+We find that more frequent resets reduce measurement noise and trace entropy,enabling effective fuzzing with significantly fewer iterations.
+
+![Trace Stability Comparison](paper-results/trace_distribution.png)
+
+*Figure: Trace stability under different MBR configurations.*
 
 ## Reproduce
 1. Run the evaluation with the branch **`export-branch`** of `flowvizor-sca-fuzzer` repo. 
@@ -25,4 +39,3 @@
    ```sh
    ~/venv-revizor/bin/python3 plot_trace_distributions.py
    ```
-
