@@ -1,125 +1,0 @@
-
-INFO: [fuzzer] Starting at 05:43:01
-1     ( 1%)| Stats: Cls:0/0,In:40,R:10,SF:0,OF:1,Fst:0,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         2     ( 1%)| Stats: Cls:20/20,In:40,R:60,SF:0,OF:1,Fst:1,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         3     ( 1%)| Stats: Cls:20/20,In:40,R:43,SF:0,OF:2,Fst:1,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         4     ( 1%)| Stats: Cls:20/20,In:40,R:35,SF:0,OF:3,Fst:1,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         5     ( 1%)| Stats: Cls:20/20,In:40,R:30,SF:0,OF:4,Fst:1,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         6     ( 1%)| Stats: Cls:20/20,In:40,R:26,SF:0,OF:5,Fst:1,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         7     ( 1%)| Stats: Cls:20/20,In:40,R:24,SF:0,OF:6,Fst:1,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         8     ( 1%)| Stats: Cls:20/20,In:40,R:22,SF:0,OF:7,Fst:1,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         9     ( 1%)| Stats: Cls:20/20,In:40,R:32,SF:0,OF:7,Fst:2,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         10    ( 1%)| Stats: Cls:20/20,In:40,R:30,SF:0,OF:8,Fst:2,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         11    ( 1%)| Stats: Cls:20/20,In:40,R:37,SF:0,OF:8,Fst:3,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         12    ( 1%)| Stats: Cls:20/20,In:40,R:35,SF:0,OF:9,Fst:3,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         13    ( 1%)| Stats: Cls:20/20,In:40,R:33,SF:0,OF:10,Fst:3,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         14    ( 1%)| Stats: Cls:20/20,In:40,R:31,SF:0,OF:11,Fst:3,CN:0,CT:0,P1:0,CS:0,P2:0,V:0                         14    ( 1%)| Stats: Cls:20/20,In:40,R:31,SF:0,OF:11,Fst:3,CN:0,CT:0,P1:0,CS:0,P2:0,V:0> Entering slow path...14    ( 1%)| Stats: Cls:20/20,In:40,R:31,SF:0,OF:11,Fst:3,CN:0,CT:0,P1:0,CS:0,P2:0,V:0> Priming  1             
-
-================================ Violations detected ==========================
-Contract trace:
- 10430468548614988343 (hash)
-Hardware traces:
-  Input group 1: [16]
-  Input group 2: [36]
-  ^..^^........^..^^........^.^................^.................. [94     | 0     ]
-  ^...^...........^^........^..................................... [5      | 6     ]
-  ^..^^...........^^........^.^................^.................. [1      | 6     ]
-  ^..^^...........^^........^.^................^.^................ [0      | 88    ]
-
-15    ( 1%)| Stats: Cls:20/20,In:40,R:43,SF:0,OF:11,Fst:3,CN:0,CT:0,P1:0,CS:0,P2:0,V:1                         16    ( 1%)| Stats: Cls:20/20,In:40,R:47,SF:0,OF:11,Fst:4,CN:0,CT:0,P1:0,CS:0,P2:0,V:1                         17    ( 1%)| Stats: Cls:20/20,In:40,R:45,SF:0,OF:12,Fst:4,CN:0,CT:0,P1:0,CS:0,P2:0,V:1                         18    ( 1%)| Stats: Cls:20/20,In:40,R:43,SF:0,OF:13,Fst:4,CN:0,CT:0,P1:0,CS:0,P2:0,V:1                         18    ( 1%)| Stats: Cls:20/20,In:40,R:43,SF:0,OF:13,Fst:4,CN:0,CT:0,P1:0,CS:0,P2:0,V:1> Entering slow path...18    ( 1%)| Stats: Cls:20/20,In:40,R:43,SF:0,OF:13,Fst:4,CN:0,CT:0,P1:0,CS:0,P2:0,V:1> Priming  1             
-
-================================ Violations detected ==========================
-Contract trace:
- 9773690231642642784 (hash)
-Hardware traces:
-  Input group 1: [19]
-  Input group 2: [39]
-  ^..............^................................................ [100    | 8     ]
-  ^..............^^............................................... [0      | 92    ]
-
-19    ( 1%)| Stats: Cls:20/20,In:40,R:52,SF:0,OF:13,Fst:4,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         20    ( 1%)| Stats: Cls:20/20,In:40,R:50,SF:0,OF:14,Fst:4,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         21    ( 1%)| Stats: Cls:20/20,In:40,R:52,SF:0,OF:14,Fst:5,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         22    ( 1%)| Stats: Cls:20/20,In:40,R:51,SF:0,OF:15,Fst:5,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         23    ( 1%)| Stats: Cls:20/20,In:40,R:53,SF:0,OF:15,Fst:6,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         24    ( 1%)| Stats: Cls:20/20,In:40,R:51,SF:0,OF:16,Fst:6,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         25    ( 1%)| Stats: Cls:20/20,In:40,R:50,SF:0,OF:17,Fst:6,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         26    ( 1%)| Stats: Cls:20/20,In:40,R:48,SF:0,OF:18,Fst:6,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         27    ( 1%)| Stats: Cls:20/20,In:40,R:50,SF:0,OF:18,Fst:7,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         28    ( 1%)| Stats: Cls:20/20,In:40,R:49,SF:0,OF:19,Fst:7,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         29    ( 1%)| Stats: Cls:20/20,In:40,R:48,SF:0,OF:20,Fst:7,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         30    ( 1%)| Stats: Cls:20/20,In:40,R:50,SF:0,OF:20,Fst:8,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         31    ( 1%)| Stats: Cls:20/20,In:40,R:52,SF:0,OF:20,Fst:9,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         32    ( 1%)| Stats: Cls:20/20,In:40,R:50,SF:0,OF:21,Fst:9,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         33    ( 1%)| Stats: Cls:20/20,In:40,R:49,SF:0,OF:22,Fst:9,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         34    ( 1%)| Stats: Cls:20/20,In:40,R:51,SF:0,OF:22,Fst:10,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         35    ( 1%)| Stats: Cls:20/20,In:40,R:52,SF:0,OF:22,Fst:11,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         36    ( 1%)| Stats: Cls:20/20,In:40,R:51,SF:0,OF:23,Fst:11,CN:0,CT:0,P1:0,CS:0,P2:0,V:2                         36    ( 1%)| Stats: Cls:20/20,In:40,R:51,SF:0,OF:23,Fst:11,CN:0,CT:0,P1:0,CS:0,P2:0,V:2> Entering slow path...36    ( 1%)| Stats: Cls:20/20,In:40,R:51,SF:0,OF:23,Fst:11,CN:0,CT:0,P1:0,CS:0,P2:0,V:2> Priming  1             
-
-================================ Violations detected ==========================
-Contract trace:
- 10232247996364810917 (hash)
-Hardware traces:
-  Input group 1: [0]
-  Input group 2: [20]
-  ^.........................^.........^.........................^. [37     | 24    ]
-  ^.^.......................^.........^........................^^. [36     | 0     ]
-  ^.........................^.........^........................^^. [27     | 0     ]
-  ^.^...............^.......^.........^........................^^. [0      | 44    ]
-  ^.................^.......^.........^........................^^. [0      | 29    ]
-  ^...............^.^.......^.........^........................^^. [0      | 3     ]
-
-37    ( 1%)| Stats: Cls:20/20,In:40,R:56,SF:0,OF:23,Fst:11,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         38    ( 1%)| Stats: Cls:20/20,In:40,R:57,SF:0,OF:23,Fst:12,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         39    ( 1%)| Stats: Cls:20/20,In:40,R:58,SF:0,OF:23,Fst:13,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         40    ( 1%)| Stats: Cls:20/20,In:40,R:57,SF:0,OF:24,Fst:13,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         41    ( 1%)| Stats: Cls:20/20,In:40,R:56,SF:0,OF:25,Fst:13,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         42    ( 1%)| Stats: Cls:20/20,In:40,R:55,SF:0,OF:26,Fst:13,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         43    ( 1%)| Stats: Cls:20/20,In:40,R:56,SF:0,OF:26,Fst:14,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         44    ( 1%)| Stats: Cls:20/20,In:40,R:55,SF:1,OF:26,Fst:14,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         45    ( 1%)| Stats: Cls:20/20,In:40,R:54,SF:1,OF:27,Fst:14,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         46    ( 1%)| Stats: Cls:20/20,In:40,R:55,SF:1,OF:27,Fst:15,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         47    ( 1%)| Stats: Cls:20/20,In:40,R:54,SF:1,OF:28,Fst:15,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         48    ( 1%)| Stats: Cls:20/20,In:40,R:53,SF:1,OF:29,Fst:15,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         49    ( 1%)| Stats: Cls:20/20,In:40,R:54,SF:1,OF:29,Fst:16,CN:0,CT:0,P1:0,CS:0,P2:0,V:3                         49    ( 1%)| Stats: Cls:20/20,In:40,R:54,SF:1,OF:29,Fst:16,CN:0,CT:0,P1:0,CS:0,P2:0,V:3> Entering slow path...49    ( 1%)| Stats: Cls:20/20,In:40,R:54,SF:1,OF:29,Fst:16,CN:0,CT:0,P1:0,CS:0,P2:0,V:3> Priming  3             
-
-================================ Violations detected ==========================
-Contract trace:
- 14019972058107849494 (hash)
-Hardware traces:
-  Input group 1: [17]
-  Input group 2: [37]
-  ^^...........^..........^^.........^^............^.............. [100    | 0     ]
-  ^^...........^..........^^.......^.^^............^.............. [0      | 100   ]
-
-50    ( 1%)| Stats: Cls:20/20,In:40,R:57,SF:1,OF:29,Fst:16,CN:0,CT:0,P1:0,CS:0,P2:0,V:4                         51    ( 1%)| Stats: Cls:20/20,In:40,R:57,SF:1,OF:30,Fst:16,CN:0,CT:0,P1:0,CS:0,P2:0,V:4                         51    ( 1%)| Stats: Cls:20/20,In:40,R:57,SF:1,OF:30,Fst:16,CN:0,CT:0,P1:0,CS:0,P2:0,V:4> Entering slow path...51    ( 1%)| Stats: Cls:20/20,In:40,R:57,SF:1,OF:30,Fst:16,CN:0,CT:0,P1:0,CS:0,P2:0,V:4> Priming  1             52    ( 1%)| Stats: Cls:20/20,In:40,R:61,SF:1,OF:30,Fst:16,CN:0,CT:0,P1:1,CS:0,P2:0,V:4                         53    ( 1%)| Stats: Cls:20/20,In:40,R:60,SF:1,OF:31,Fst:16,CN:0,CT:0,P1:1,CS:0,P2:0,V:4                         54    ( 1%)| Stats: Cls:20/20,In:40,R:59,SF:1,OF:32,Fst:16,CN:0,CT:0,P1:1,CS:0,P2:0,V:4                         55    ( 1%)| Stats: Cls:20/20,In:40,R:59,SF:1,OF:33,Fst:16,CN:0,CT:0,P1:1,CS:0,P2:0,V:4                         56    ( 1%)| Stats: Cls:20/20,In:40,R:58,SF:1,OF:34,Fst:16,CN:0,CT:0,P1:1,CS:0,P2:0,V:4                         57    ( 1%)| Stats: Cls:20/20,In:40,R:57,SF:1,OF:35,Fst:16,CN:0,CT:0,P1:1,CS:0,P2:0,V:4                         58    ( 1%)| Stats: Cls:20/20,In:40,R:58,SF:1,OF:35,Fst:17,CN:0,CT:0,P1:1,CS:0,P2:0,V:4                         59    ( 1%)| Stats: Cls:20/20,In:40,R:57,SF:1,OF:36,Fst:17,CN:0,CT:0,P1:1,CS:0,P2:0,V:4                         60    ( 1%)| Stats: Cls:20/20,In:40,R:58,SF:1,OF:36,Fst:18,CN:0,CT:0,P1:1,CS:0,P2:0,V:4                         61    ( 1%)| Stats: Cls:20/20,In:40,R:57,SF:1,OF:37,Fst:18,CN:0,CT:0,P1:1,CS:0,P2:0,V:4                         62    ( 1%)| Stats: Cls:20/20,In:40,R:56,SF:1,OF:38,Fst:18,CN:0,CT:0,P1:1,CS:0,P2:0,V:4                         63    ( 1%)| Stats: Cls:20/20,In:40,R:56,SF:1,OF:39,Fst:18,CN:0,CT:0,P1:1,CS:0,P2:0,V:4                         63    ( 1%)| Stats: Cls:20/20,In:40,R:56,SF:1,OF:39,Fst:18,CN:0,CT:0,P1:1,CS:0,P2:0,V:4> Entering slow path...63    ( 1%)| Stats: Cls:20/20,In:40,R:56,SF:1,OF:39,Fst:18,CN:0,CT:0,P1:1,CS:0,P2:0,V:4> Priming  3             
-
-================================ Violations detected ==========================
-Contract trace:
- 16228269825547575949 (hash)
-Hardware traces:
-  Input group 1: [7]
-  Input group 2: [27]
-  ^.......................^..^...^........^.......^.....^........^ [96     | 0     ]
-  ^.......................^..^............^.......^.....^......... [2      | 3     ]
-  ^.......................^..^...^........^.......^.....^......... [2      | 0     ]
-  ^.......................^..^.......^....^.......^.....^........^ [0      | 91    ]
-  ^.......................^..^.......^....^.......^.....^......... [0      | 6     ]
-
-64    ( 1%)| Stats: Cls:20/20,In:40,R:58,SF:1,OF:39,Fst:18,CN:0,CT:0,P1:1,CS:0,P2:0,V:5                         65    ( 1%)| Stats: Cls:20/20,In:40,R:59,SF:1,OF:39,Fst:19,CN:0,CT:0,P1:1,CS:0,P2:0,V:5                         66    ( 1%)| Stats: Cls:20/20,In:40,R:58,SF:1,OF:40,Fst:19,CN:0,CT:0,P1:1,CS:0,P2:0,V:5                         67    ( 1%)| Stats: Cls:20/20,In:40,R:59,SF:1,OF:40,Fst:20,CN:0,CT:0,P1:1,CS:0,P2:0,V:5                         68    ( 1%)| Stats: Cls:20/20,In:40,R:58,SF:1,OF:41,Fst:20,CN:0,CT:0,P1:1,CS:0,P2:0,V:5                         69    ( 1%)| Stats: Cls:20/20,In:40,R:59,SF:1,OF:41,Fst:21,CN:0,CT:0,P1:1,CS:0,P2:0,V:5                         69    ( 1%)| Stats: Cls:20/20,In:40,R:59,SF:1,OF:41,Fst:21,CN:0,CT:0,P1:1,CS:0,P2:0,V:5> Entering slow path...69    ( 1%)| Stats: Cls:20/20,In:40,R:59,SF:1,OF:41,Fst:21,CN:0,CT:0,P1:1,CS:0,P2:0,V:5> Priming  2             
-
-================================ Violations detected ==========================
-Contract trace:
- 16451567503803378689 (hash)
-Hardware traces:
-  Input group 1: [11]
-  Input group 2: [31]
-  ^..............^............................^..^........^^...... [100    | 0     ]
-  ^.^............^............................^..^........^^...... [0      | 100   ]
-
-70    ( 1%)| Stats: Cls:20/20,In:40,R:61,SF:1,OF:41,Fst:21,CN:0,CT:0,P1:1,CS:0,P2:0,V:6                         71    ( 1%)| Stats: Cls:20/20,In:40,R:60,SF:1,OF:42,Fst:21,CN:0,CT:0,P1:1,CS:0,P2:0,V:6                         72    ( 1%)| Stats: Cls:20/20,In:40,R:60,SF:1,OF:43,Fst:21,CN:0,CT:0,P1:1,CS:0,P2:0,V:6                         73    ( 1%)| Stats: Cls:20/20,In:40,R:59,SF:1,OF:44,Fst:21,CN:0,CT:0,P1:1,CS:0,P2:0,V:6                         73    ( 1%)| Stats: Cls:20/20,In:40,R:59,SF:1,OF:44,Fst:21,CN:0,CT:0,P1:1,CS:0,P2:0,V:6> Entering slow path...73    ( 1%)| Stats: Cls:20/20,In:40,R:59,SF:1,OF:44,Fst:21,CN:0,CT:0,P1:1,CS:0,P2:0,V:6> Priming  4             
-
-================================ Violations detected ==========================
-Contract trace:
- 16251488934873292793 (hash)
-Hardware traces:
-  Input group 1: [9]
-  Input group 2: [29]
-  ^^................^...........^.....................^^.......... [83     | 0     ]
-  ^^............................^.....................^^.......... [17     | 0     ]
-  ^.^^.............^............^.....................^^.......... [0      | 84    ]
-  ^.............................^.....................^^.......... [0      | 9     ]
-  ^.^...........................^.....................^^.......... [0      | 5     ]
-  ^.^..............^............^.....................^^.......... [0      | 2     ]
-
-74    ( 1%)| Stats: Cls:20/20,In:40,R:61,SF:1,OF:44,Fst:21,CN:0,CT:0,P1:1,CS:0,P2:0,V:7                         75    ( 1%)| Stats: Cls:20/20,In:40,R:60,SF:1,OF:45,Fst:21,CN:0,CT:0,P1:1,CS:0,P2:0,V:7                         Exception ignored on calling ctypes callback function: <bound method Uc._hookcode_cb of <unicorn.unicorn.Uc object at 0x7dc4e86bd810>>
-Traceback (most recent call last):
-  File "/home/ofir/venv-revizor/lib/python3.10/site-packages/unicorn/unicorn.py", line 212, in wrapper
-    return func(self, *args, **kwargs)
-  File "/home/ofir/venv-revizor/lib/python3.10/site-packages/unicorn/unicorn.py", line 503, in _hookcode_cb
-    @_catch_hook_exception
-KeyboardInterrupt: 
-Traceback (most recent call last):
-  File "/home/ofir/flowvizor-sca-fuzzer/revizor.py", line 21, in <module>
-    exit_code = main()
-  File "/home/ofir/flowvizor-sca-fuzzer/src/cli.py", line 420, in main
-    exit_code = fuzzer.start_random(args.num_test_cases, args.num_inputs, args.timeout,
-  File "/home/ofir/flowvizor-sca-fuzzer/src/fuzzer.py", line 113, in start_random
-    return self._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-  File "/home/ofir/flowvizor-sca-fuzzer/src/x86/x86_fuzzer.py", line 142, in _start
-    return super()._start(num_test_cases, num_inputs, timeout, nonstop, save_violations, tests_dir, generate_mode, debug_predictor)
-  File "/home/ofir/flowvizor-sca-fuzzer/src/fuzzer.py", line 238, in _start
-    violation = self.fuzzing_round(test_case, inputs)
-  File "/home/ofir/flowvizor-sca-fuzzer/src/fuzzer.py", line 311, in fuzzing_round
-    violations, args.ctraces, htraces = self._collect_traces(args)
-  File "/home/ofir/flowvizor-sca-fuzzer/src/fuzzer.py", line 473, in _collect_traces
-    htraces = self.executor.trace_test_case(args.inputs, args.n_reps)
-  File "/home/ofir/flowvizor-sca-fuzzer/src/x86/x86_executor.py", line 418, in trace_test_case
-    for rid, iid, htrace, pfc_list in read_trace(n_reps, n_inputs, enable_warnings):
-  File "/home/ofir/flowvizor-sca-fuzzer/src/x86/x86_executor.py", line 135, in read_trace
-    output = subprocess.check_output(
-  File "/usr/lib/python3.10/subprocess.py", line 421, in check_output
-    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
-  File "/usr/lib/python3.10/subprocess.py", line 505, in run
-    stdout, stderr = process.communicate(input, timeout=timeout)
-  File "/usr/lib/python3.10/subprocess.py", line 1141, in communicate
-    stdout = self.stdout.read()
-KeyboardInterrupt
