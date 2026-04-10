@@ -10,7 +10,7 @@
    ```
    Afterwards:
    ```sh
-   sodo nohup ./run_all_experiments.sh  > run.log
+   sudo nohup ./run_all_experiments.sh  > run.log
    ```
 
    This is expected to take about a day.

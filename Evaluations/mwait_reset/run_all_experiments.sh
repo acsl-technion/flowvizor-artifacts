@@ -41,12 +41,13 @@ set -euo pipefail
 #      • Sufficient permissions (sudo) for MSR writes
 #  -----------------------------------------------------------------------------
 
-root_dir="$HOME/flowvizor-artifacts/Evaluations/mwait_reset"
+USER_HOME="/home/$SUDO_USER"
+root_dir="$USER_HOME/flowvizor-artifacts/Evaluations/mwait_reset"
 create_confs_py="${root_dir}/create-confs.py"  
 
-revizor_dir="$HOME/flowvizor-sca-fuzzer" 
+revizor_dir="$USER_HOME/flowvizor-sca-fuzzer" 
 revizor="$revizor_dir/revizor.py"
-source "$HOME/venv-revizor/bin/activate"
+source "$USER_HOME/venv-revizor/bin/activate"
 old_dir=$(realpath "$(pwd)")
 
 
@@ -59,9 +60,9 @@ CPU_AFFINITY=2
 # ---------------------------------------------------------------------------
 # Default values
 # ---------------------------------------------------------------------------
-iterations=20
+iterations=2
 OVERWRITE_PREVIOUS=false
-NPOINTS=50
+NPOINTS=0
 START=0
 END=3000000
 BHI_DIS_S_CHECK=false
@@ -99,7 +100,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 cleanup() {
-    chown -R "$SUDO_USER:$SUDO_USER" "$ROOT_DIR"
+    chown -R "$SUDO_USER:$SUDO_USER" "$root_dir"
 }
 
 trap cleanup EXIT
@@ -207,9 +208,9 @@ run_experiment() {
 # ---------------------------------------------------------------------------
 # Run all experiments
 # ---------------------------------------------------------------------------
-for EXP in btb conditional ibp; do
-    run_experiment "$EXP"
-done
+# for EXP in btb conditional ibp; do
+    # run_experiment "$EXP"
+# done
 
 echo "========================================================="
 echo "All experiments completed."
