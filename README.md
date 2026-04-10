@@ -24,10 +24,10 @@ Proofs, handcrafted tests and original violations for the BPU refinements presen
 | [branch-to-following-instruction](./Refinements/branch-to-following-instruction) | Predictors behavior when handling a branch to following instruction | 7.2.3 |
 | [speculative-rollback](./Refinements/speculative-rollback) | Example for a speculative rollback | 7.2.4 |
 | [bhi-dis-s-reset](./Refinements/bhi-dis-s-reset) | BHI_DIS_S resets iBTB entries | 7.2.5 |
-| [predictor-async-update](./Refinements/predictor-async-update) | Asynchronous predictor updates | Appx. E |
 | [rsb-btb](./Refinements/rsb-btb) | RSB-BTB update policy |7.2.6|
 | [ret-tte](./Refinements/ret-tte) | TTE behavior of ret instructions |7.2.7|
 | [pht_counters_initialization](./Refinements/pht_counters_initialization) | conditional PHT counters initialization | 7.2.8|
+| [predictor-async-update](./Refinements/predictor-async-update) | Asynchronous predictor updates | Appx. E |
 | [speculative_phr_update](./Refinements/speculative_phr_update) | PHR is updated speculatively | |
 
 ## Violations
@@ -75,5 +75,5 @@ sudo apt -y install msr-tools
 ### Running Evaluations
 
 1. Check the individual README in each evaluation or refinement directory for specific setup instructions
-2. Ensure you have the correct `flowvizor-sca-fuzzer` branch checked out. (re-build the `executor` module each time you checkout a branch.)
+2. Ensure you have the correct `flowvizor-sca-fuzzer` branch checked out. (re-build the `executor` module each time you checkout a branch)
 3. Follow the reproduction steps in the respective directories
