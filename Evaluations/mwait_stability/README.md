@@ -8,11 +8,11 @@ for 10K tests each with 40 inputs.
 
 ### Results
 
-We find that more frequent resets reduce measurement noise and trace entropy,enabling effective fuzzing with significantly fewer iterations.
+We find that more frequent resets reduce measurement noise and trace entropy, enabling effective fuzzing with significantly fewer iterations.
 
 ![Trace Stability Comparison](paper-results/trace_distribution.png)
 
-*Figure: Trace stability under different MBR configurations.*
+*Figure: Trace Entropy under different MBR configurations.*
 
 ## Reproduce
 1. Run the evaluation with the branch **`export-branch`** of `flowvizor-sca-fuzzer` repo. 
@@ -39,3 +39,6 @@ We find that more frequent resets reduce measurement noise and trace entropy,ena
    ```sh
    ~/venv-revizor/bin/python3 plot_trace_distributions.py
    ```
+
+### Expected execution time
+~1 day

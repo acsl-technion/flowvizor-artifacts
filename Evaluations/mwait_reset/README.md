@@ -31,6 +31,10 @@
   ```sh
    ~/venv-revizor/bin/python3 plot.py
    ```
+### Expected execution time
+
+~1 day
+
 ---
 
 ## Paper Results

@@ -19,6 +19,9 @@
    ```sh
    ~/venv-revizor/bin/python3 plot_e2e.py
    ```
+### Expected execution time
+
+~2 days
 
 ## Paper Results
 The results used in the paper are stored in [paper-results](./paper-results/).

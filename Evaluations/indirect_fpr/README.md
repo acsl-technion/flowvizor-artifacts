@@ -18,6 +18,9 @@
    > CLI of the script:
    > `[sudo] [nohup] ./run_campaign.sh [-c <root_dir>] [-n <tests_number>] [-i <inputs_number>] [-g]`
 
+### Expected execution time
+~5 days
+
 ---
 
 ## Analyse 
