@@ -52,6 +52,7 @@ make clean
 make 
 sudo make install    
 ```
+_Note: The executor module differs between the branches and should be loaded each time a checkout is done._
 
 **2. Setup Python Revizor venv**
 
