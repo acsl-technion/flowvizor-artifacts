@@ -21,7 +21,7 @@ The experiment is divided into two phases:
 1. **when `pc[47] != pc[48]`:**   
     the branch is predicted  to `.bb_sls` (the next instruction after the branch). 
 
-2. **when `pc[47] = pc[48]`:**  
+2. **when `pc[47] == pc[48]`:**  
     the branch is predicted to `.speculative_target` (as if the training target was canonical).
 
 ---
