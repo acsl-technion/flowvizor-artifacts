@@ -16,8 +16,8 @@ set -euo pipefail
 #  -----------------------------------------------------------------------------
 
 
-EXEC_DIR="$HOME/InsideTheBlackBox-Artifacts/Refinements/ibp-predicts-st-branch"
-REVIZOR_DIR="$HOME/sca-fuzzer/"
+EXEC_DIR="$HOME/flowvizor-artifacts/Refinements/ibp-predicts-st-branch"
+REVIZOR_DIR="$HOME/flowvizor-sca-fuzzer/"
 REVIZOR="$REVIZOR_DIR/revizor.py"
 BASE_JSON="$REVIZOR_DIR/base.json"
 VENVDIR="$HOME/venv-revizor"

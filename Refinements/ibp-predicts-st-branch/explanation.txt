@@ -17,6 +17,3 @@ provided also:
     * reproduce_debug.txt: full report of the violation.
 
 
-TODO:
-1. move it to readme.
-2. make a deeper explanation.
