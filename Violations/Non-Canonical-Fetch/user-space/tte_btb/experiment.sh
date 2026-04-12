@@ -23,7 +23,7 @@ for name in "${!CASES[@]}"; do
   : > "${RESULTS_DIR}/${name}.txt"
 done
 
-
+echo ">> Executing $ROUNDS rounds per case..."
 for r in $(seq 1 "$ROUNDS"); do
   for name in "${!CASES[@]}"; do
     n_val="${CASES[$name]}"

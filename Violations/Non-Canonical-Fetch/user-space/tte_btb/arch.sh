@@ -13,7 +13,7 @@ nodes[ee-tik-cn116]="ICE"
 nodes[ee-tik-cn120]="RAPTOR"
 nodes[mini]="ZEN2"
 
-ARCH=""
+ARCH="ALDER"
 
 if [ -z $ARCH ]; then
   >&2 echo "[!!] Unknown mircoarchitecture for $(hostname)."

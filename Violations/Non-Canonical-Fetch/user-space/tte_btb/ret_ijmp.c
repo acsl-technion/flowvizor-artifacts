@@ -85,7 +85,7 @@ mk_tmpl(a,
     NOP15 NOP15
     "call *%rdi\n"
     "jmp *%rax\n"// Now train the btb
-    "mov "xstr(RB_PTR + (TTE_SIGNAL+4) * RB_STRIDE)",%rbx\n" // signal "bti target was used"
+    "mov "xstr(RB_PTR + (TTE_SIGNAL+4) * RB_STRIDE)",%rbx\n" // signal ".sls_bti target was used"
     "int3\n"
     "lfence\n"
 );
@@ -168,8 +168,8 @@ int main(int argc, char *argv[])
 
     u64 *slow_c_ptr = &slowmem[540];
     *slow_c_ptr = c.ptr_u64;
-    printf("Arch: %s\n",xstr(ARCH));
-    printf("Reps: %d\n", REPS);
+    // printf("Arch: %s\n",xstr(ARCH));
+    // printf("Reps: %d\n", REPS);
     rb_reset();
     if (address_state == NON_CANONICAL_EQ_BIT_48) {
         d.ptr = (void*)((unsigned long) d.ptr ^ 0xfffe000000000000);
