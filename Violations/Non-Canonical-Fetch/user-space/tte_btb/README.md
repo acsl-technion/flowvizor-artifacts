@@ -63,4 +63,4 @@ We modified the code to:
 *Inception: Exposing New Attack Surfaces with Training in Transient Execution*. 
 32nd USENIX Security Symposium (USENIX Security 23), 2023.  
 
-[2] Inception Github Repository: https://github.com/comsec-group/inception.
+[2] Inception GitHub Repository: https://github.com/comsec-group/inception.
