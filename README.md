@@ -1,4 +1,4 @@
-# Flowvizor-Artifacts
+`# Flowvizor-Artifacts
 
 Artifacts of "Enlighten the Black-box: Fuzzing Control Flow Speculation with μarch Simulation" including evaluation campaigns, violations found and refinement demonstrations.
 
@@ -6,7 +6,7 @@ Artifacts of "Enlighten the Black-box: Fuzzing Control Flow Speculation with μa
 
 | Name | Branch | Runtime | Description |
 |------|--------|---------|-------------|
-| [end_to_end](./Evaluations/end_to_end) | `evaluation-contract-construction-latency` | ~2 days | Flowvizor end2end fuzzing timing comparison |
+| [end_to_end](./Evaluations/end_to_end) | `indirect-e2e` | ~2 days | Flowvizor end2end fuzzing timing comparison |
 | [cond_checkpoints](./Evaluations/cond_checkpoints) | `evaluation-contract-construction-latency` | ~30 min | AM exponential explosion evaluation |
 | [indirect_fpr](./Evaluations/indirect_fpr) | `export-branch` | ~5 days | Indirect branch predictor mechanism FPR analysis |
 | [mwait_reset](./Evaluations/mwait_reset) | `evaluation-mwait` | ~1 day | MBR reset evaluation |
