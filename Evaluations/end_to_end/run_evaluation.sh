@@ -19,15 +19,15 @@ while getopts "n:i:" opt; do
   esac
 done
 
-WORK_DIR="${root_dir}/cond"
+WORK_DIR="${root_dir}/indirect"
 
 mkdir -p $WORK_DIR
 
 # Evaluate small testcases
-echo ">>> Evaluating small testcases cond..."
-CONFIG="${root_dir}/configs/evaluate-cond-small.yaml"
+echo ">>> Evaluating small testcases indirect..."
+CONFIG="${root_dir}/configs/evaluate-indirect-small.yaml"
 TESTS_DIR="${root_dir}/small_testcases/"
-LOGFILE="${root_dir}/cond/log_small.txt"
+LOGFILE="${root_dir}/indirect/log_small.txt"
 
 "$revizor" fuzz \
     -s "base.json" \
@@ -42,10 +42,10 @@ LOGFILE="${root_dir}/cond/log_small.txt"
 sleep 1
 
 # Evaluate medium testcases
-echo ">>> Evaluating medium testcases cond..."
-CONFIG="${root_dir}/configs/evaluate-cond-medium.yaml"
+echo ">>> Evaluating medium testcases indirect..."
+CONFIG="${root_dir}/configs/evaluate-indirect-medium.yaml"
 TESTS_DIR="${root_dir}/medium_testcases/"
-LOGFILE="${root_dir}/cond/log_medium.txt"
+LOGFILE="${root_dir}/indirect/log_medium.txt"
 
 "$revizor" fuzz \
     -s "base.json" \
@@ -60,10 +60,10 @@ LOGFILE="${root_dir}/cond/log_medium.txt"
 sleep 1
 
 # Evaluate large testcases
-echo ">>> Evaluating large testcases cond..."
-CONFIG="${root_dir}/configs/evaluate-cond-large.yaml"
+echo ">>> Evaluating large testcases indirect..."
+CONFIG="${root_dir}/configs/evaluate-indirect-large.yaml"
 TESTS_DIR="${root_dir}/large_testcases/"
-LOGFILE="${root_dir}/cond/log_large.txt"
+LOGFILE="${root_dir}/indirect/log_large.txt"
 
 "$revizor" fuzz \
     -s "base.json" \
@@ -96,10 +96,8 @@ LOGFILE="${root_dir}/am/log_small.txt"
     -i $INPUTS_NUMBER \
     > $LOGFILE 2>&1
 
-# Wait a bit before continuing to not crash revizor while it's running
-sleep 1
 
-# Evaluate medium testcases
+# # Evaluate medium testcases
 echo ">>> Evaluating medium testcases am..."
 CONFIG="${root_dir}/configs/evaluate-am-medium.yaml"
 TESTS_DIR="${root_dir}/medium_testcases/"
@@ -114,7 +112,7 @@ LOGFILE="${root_dir}/am/log_medium.txt"
     -i $INPUTS_NUMBER \
     > $LOGFILE 2>&1
 
-# Wait a bit before continuing to not crash revizor while it's running
+# # Wait a bit before continuing to not crash revizor while it's running
 sleep 1
 
 # Evaluate large testcases
@@ -130,7 +128,7 @@ LOGFILE="${root_dir}/am/log_large.txt"
     --tests-dir $TESTS_DIR \
     -n $TESTS_NUMBER \
     -i $INPUTS_NUMBER \
-    > $LOGFILE 2>&1
+    > $LOGFILE 
 
 cd $old_dir
 echo "<<< Done" 

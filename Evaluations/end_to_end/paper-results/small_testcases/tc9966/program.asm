@@ -3,38 +3,90 @@
 .section .data.main
 .function_0:
 .bb_0.0:
+
+sub rsp, 8
+push rax
+lea rax, qword ptr [rip + .exit_0]
+mov qword ptr [rsp + 8], rax 
+lea rax, qword ptr [rip + .bb_0.1]
+mov qword ptr [r14 + 12288], rax
+lea rax, qword ptr [rip + .bb_0.2]
+mov qword ptr [r14 + 12296], rax
+lea rax, qword ptr [rip + .bb_0.2]
+mov qword ptr [r14 + 12304], rax
+lea rax, qword ptr [rip + .exit_0]
+mov qword ptr [r14 + 12312], rax
+pop rax
+push rcx
+push rdx
+mov rcx, 16
+lea rdx, qword ptr [rip + .after_ret]
+.loop_ret: 
+push rdx
+ret
+.after_ret:
+lfence 
+loop .loop_ret 
+.after_loop:
+pop rdx
+pop rcx
+lfence
 .macro.measurement_start: nop qword ptr [rax + 0xff]
-add sil, 67 # instrumentation
+xchg esi, eax 
+and ebx, 46 
+setb bl 
 and rdi, 0b1111111111111 # instrumentation
-mov dword ptr [r14 +rdi], eax 
-and rbx, 0b1111111111111 # instrumentation
-cmovs eax, dword ptr [r14 +rbx] 
-setns bl 
-cmovnz ax, cx 
-lea di, qword ptr [rdx +rdx] 
-jno .bb_0.1 
-jmp .bb_0.2 
-.bb_0.1:
-add dil, 16 # instrumentation
-xchg al, bl 
+cmovnp bx, word ptr [r14 + rdi] 
 and rsi, 0b1111111111111 # instrumentation
-not dword ptr [r14 +rsi] 
-movsx ebx, dl 
-and rcx, 0b1111111111111 # instrumentation
-seto byte ptr [r14 +rcx] 
-and rax, 0b1111111111111 # instrumentation
-xor al, byte ptr [r14 +rax] 
-add dil, 112 
+cmovnle ebx, dword ptr [r14 + rsi] 
+bswap esi 
 and rdi, 0b1111111111111 # instrumentation
-movzx ecx, byte ptr [r14 +rdi] 
-and rdi, 0b1111111111000 # instrumentation
-lock adc word ptr [r14 +rdi], ax 
-cmovns dx, ax 
-jb .bb_0.2 
-jmp .exit_0 
+bt qword ptr [r14 + rdi], 250 
+or cx, 74 
+and rcx, 0b1000 # instrumentation
+add rcx, 0b11000000000000 # instrumentation
+jmp qword ptr [r14 + rcx] 
+.bb_0.1:
+and rsi, 0b1111111111111 # instrumentation
+not dword ptr [r14 + rsi] 
+and rdx, 0b1111111111111 # instrumentation
+or byte ptr [r14 + rdx], 1 # instrumentation
+add dil, 112 
+xor edi, 39 
+and rdx, 0b1111111111111 # instrumentation
+neg dword ptr [r14 + rdx] 
+add ebx, 77 
+mov dl, 96 
+and rdx, 0b1111111111111 # instrumentation
+cmovno eax, dword ptr [r14 + rdx] 
+cmovnbe edi, edx 
+and sil, -112 
+and rdi, 0b1000 # instrumentation
+add rdi, 0b11000000010000 # instrumentation
+jmp qword ptr [r14 + rdi] 
 .bb_0.2:
-bts rbx, rdi 
-stc  
+btc ebx, esi 
+and rdx, 0b1111111111000 # instrumentation
+lock add byte ptr [r14 + rdx], al 
+sets bl 
+and rdx, 0b1111111111111 # instrumentation
+cmovnl rdi, qword ptr [r14 + rdx] 
+adc edx, edx 
+and rcx, 0b1111111111111 # instrumentation
+cmovnp rax, qword ptr [r14 + rcx] 
+and rax, 0b1111111111111 # instrumentation
+test dword ptr [r14 + rax], esi 
+and rsi, 0b1111111111111 # instrumentation
+test dword ptr [r14 + rsi], edx 
+dec dx 
+and rax, 0b1111111111111 # instrumentation
+cmovnbe dx, word ptr [r14 + rax] 
+and esi, 84 
+mul al 
+add dil, -108 # instrumentation
+and rsi, 0b1111111111111 # instrumentation
+setnb byte ptr [r14 + rsi] 
+setbe cl 
 .exit_0:
 .macro.measurement_end: nop qword ptr [rax + 0xff]
 jmp .test_case_exit 

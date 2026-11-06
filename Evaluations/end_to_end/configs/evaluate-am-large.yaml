@@ -1,12 +1,20 @@
 # Clauses
 contract_observation_clause: ct
 contract_execution_clause:
-    - cond-am
+    - indirect-am
+
+# logging_modes:
+    # - info
+    # - stat
+    # - dbg_model
 
 executor_taskset: 2
 
 # Turn on profiling for both the model and executor
 eval_end_to_end: true
+enable_observation_filter: false
+enable_speculation_filter: false
+
 
 # Turn off mwait
 x86_executor_enable_reset_on_start_of_round: false
@@ -18,37 +26,7 @@ executor_sample_sizes: [10]
 input_gen_entropy_bits: 24
 inputs_per_class: 2
 
-min_function_per_actor: 1
-max_function_per_actor: 1
-
-min_bb_per_function: 6
-max_bb_per_function: 8
-
-min_successors_per_bb: 1
-max_successors_per_bb: 2
-
-program_size: 64
-avg_mem_accesses: 36
+model_max_nesting: 30
 
 program_generator_seed: 123456
 input_gen_seed: 123456
-
-# Disable uncessary extensions
-disable_indirect_dispatch_table: true
-disable_phr_reset: true
-
-# INSTRUCTIONS
-instruction_categories:
-- BASE-BINARY
-- BASE-BITBYTE
-- BASE-CMOV
-- BASE-CONVERT
-- BASE-DATAXFER
-- BASE-FLAGOP
-- BASE-LOGICAL
-- BASE-MISC
-- BASE-NOP
-- BASE-POP
-- BASE-PUSH
-- BASE-SETCC
-- BASE-COND_BR

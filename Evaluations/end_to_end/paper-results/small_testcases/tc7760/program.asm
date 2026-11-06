@@ -3,34 +3,69 @@
 .section .data.main
 .function_0:
 .bb_0.0:
+
+sub rsp, 8
+push rax
+lea rax, qword ptr [rip + .exit_0]
+mov qword ptr [rsp + 8], rax 
+pop rax
+push rcx
+push rdx
+mov rcx, 16
+lea rdx, qword ptr [rip + .after_ret]
+.loop_ret: 
+push rdx
+ret
+.after_ret:
+lfence 
+loop .loop_ret 
+.after_loop:
+pop rdx
+pop rcx
+lfence
 .macro.measurement_start: nop qword ptr [rax + 0xff]
 and rdi, 0b1111111111111 # instrumentation
-cmp word ptr [r14 +rdi], -107 
+cmp word ptr [r14 + rdi], -107 
 adc edx, 85 
 neg sil 
-and rsi, 0b1111111111111 # instrumentation
-cmp rcx, qword ptr [r14 +rsi] 
-add rax, -58 
-and rax, 0b1111111111000 # instrumentation
-lock xor byte ptr [r14 +rax], al 
-and rdx, 0b1111111111000 # instrumentation
-lock xor qword ptr [r14 +rdx], 25 
+lea ecx, qword ptr [rdx + rdi + 52565] 
+or rax, 488398045 
+bts si, ax 
+not cl 
+add dl, cl 
 and rdi, 0b1111111111111 # instrumentation
-bts qword ptr [r14 +rdi], 232 
-and rcx, 0b1111111111111 # instrumentation
-xor byte ptr [r14 +rcx], dl 
-cmovnb dx, dx 
-and rax, 0b1111111111111 # instrumentation
-sub rdx, qword ptr [r14 +rax] 
+bts qword ptr [r14 + rdi], 232 
+mov dil, -120 
+cmovnz ax, cx 
+or rax, 1814631588 
+and rbx, 0b1111111111111 # instrumentation
+sbb dword ptr [r14 + rbx], ebx 
+or rbx, 0b1000000000000000000000000000000 # instrumentation
+bsf rdx, rbx 
+add sil, -10 # instrumentation
+setb al 
+sbb ebx, ebx 
+sub sil, -10 
+or di, -22 
+imul dil 
+dec dil 
+cmovo ecx, edx 
+or rdx, rsi 
+xchg ecx, eax 
 jmp .bb_0.1 
 .bb_0.1:
-and rax, 0b1111111111111 # instrumentation
-btr qword ptr [r14 +rax], 180 
-add sil, -44 # instrumentation
-cmovs rsi, rbx 
-movzx edi, di 
-cmovo rax, rsi 
-mov cl, -49 
+cmp rax, rcx 
+cmovo eax, ebx 
+and rdi, 0b1111111111000 # instrumentation
+and rax, 0b111 # instrumentation
+lock btc qword ptr [r14 + rdi], rax 
+cmovbe rbx, rdx 
+and rdi, 0b1111111111111 # instrumentation
+xor word ptr [r14 + rdi], -76 
+cmp rdx, -81 
+seto dl 
+adc eax, 57 
+cmovo edi, ecx 
 .exit_0:
 .macro.measurement_end: nop qword ptr [rax + 0xff]
 jmp .test_case_exit 
