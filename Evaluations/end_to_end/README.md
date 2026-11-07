@@ -1,7 +1,8 @@
 # Running the End2End Evaluation
+This artifact evaluates the end2end running time of Flowvizor vs AM over indirect branches.
 
 ## Reproduce
-1. Run the evaluation with the branch **`evaluation-contract-construction-latency`** of `flowvizor-sca-fuzzer`.
+1. Run the evaluation with the branch **`indirect-e2e`** of `flowvizor-sca-fuzzer`.
 
 2. To run the evaluation:
    Inside this folder
@@ -25,5 +26,8 @@
 
 ## Paper Results
 The results used in the paper are stored in [paper-results](./paper-results/).
+
+## Cond Evaluation
+Attaches also an end2end running time evaluation of Flowvizor vs AM over conditional branches.
 
 
