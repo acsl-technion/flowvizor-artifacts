@@ -1,6 +1,7 @@
 import os
 import re
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import numpy as np
 import sys
 from collections import defaultdict
@@ -63,7 +64,7 @@ def process_directory(results_dir, label):
             line_007_values = []
             
             # For IBP files, look for 008 lines; for others, look for 007 lines
-            if label == 'ibp':
+            if label.upper() == 'IBP':
                 # For IBP files, collect all 008 line values and identify misprediction pattern
                 all_008_values = []
                 mispred_value = 0
@@ -153,7 +154,7 @@ def main():
     plt.figure(figsize=(4, 2))
     plt.rcParams.update({'font.size': 8})
     
-    colors = {'CBP': 'blue', 'IBP': 'teal', 'iBTB': 'violet'}
+    colors = {'CBP': '#0072B2', 'IBP': '#D55E00', 'iBTB': '#009E73'}
     markers = {'CBP': 'o', 'IBP': 's', 'iBTB': '^'}
     
     all_times = []
@@ -162,19 +163,6 @@ def main():
     for label, data in all_data.items():
         time_ratios = data['time_ratios']
         ibpb_ratios = data['ibpb_ratios']
-        if ibpb_ratios:
-            ibpb_filtered = remove_outliers(ibpb_ratios)
-            if ibpb_filtered:
-                ibpb_mean = np.mean(ibpb_filtered)
-                if all_times:  # Only plot if we have x-axis data
-                    x_range = [min(all_times), max(all_times)]
-                    plt.plot(x_range, [0, 0], color='orange', 
-                            linestyle='-', linewidth=4, alpha=0.8, label=f'CBP (ibpb)')
-                    plt.plot(x_range, [1, 1], color='red', 
-                            linestyle='--', linewidth=4, alpha=0.8, label=f'IBP (ibpb)')
-                    plt.plot(x_range, [1, 1], color=colors['iBTB'], 
-                            linestyle='dotted', linewidth=4, alpha=0.8, label=f'iBTB (ibpb)')
-    
         if time_ratios:
             # Calculate average ratios for each time point
             times = []
@@ -191,10 +179,12 @@ def main():
                         ratio_stds.append(np.std(filtered_ratios))
             
             if times and ratios:
-                print(times)
                 all_times.extend(times)
-                plt.plot(times, [1-x for x in ratios], color=colors[label], marker=markers[label], 
-                        markersize=6, linewidth=2, alpha=0.7, label=f'{label} (mwait)')
+                times_t = times
+                if label == "CBP":
+                    times_t = [t -10 for t in times]
+                plt.scatter(times_t, [1-x for x in ratios], color=colors[label], marker=markers[label], 
+                         label=f'{label} (mwait)', alpha = 0.6, s = 55)
                 
                 # Add error bars if we have multiple measurements
                 # if len(ratio_stds) > 0 and any(std > 0 for std in ratio_stds):
@@ -219,13 +209,55 @@ def main():
     plt.ylabel('Reset Success Rate', fontsize=10)
     plt.grid(True, alpha=0.3)
     
-    # Only show legend if we have data to plot
-    if all_times or any(data['ibpb_ratios'] for data in all_data.values()):
-        plt.legend()
+    # Draw IBPB reference lines once, using the same color as each predictor's MWAIT points.
+    has_ibpb = any(data['ibpb_ratios'] for data in all_data.values())
+    if has_ibpb:
+        x_range = [0, 800]
+        plt.plot(x_range, [0, 0], color=colors['CBP'], linestyle='-',
+                 linewidth=1.8, alpha=0.5, zorder=1, label='_nolegend_')
+        plt.plot(x_range, [1, 1], color=colors['IBP'], linestyle='--',
+                 linewidth=1.8, alpha=0.5, zorder=1, label='_nolegend_')
+        plt.plot(x_range, [1, 1], color=colors['iBTB'], linestyle=':',
+                 linewidth=1.8, alpha=0.5, zorder=2, label='_nolegend_')
+
+    # Compact, square legend on the right. Each row pairs one predictor's
+    # MWAIT marker with its IBPB line.
+    mwait_handles = []
+    ibpb_handles = []
+    for label in ('CBP', 'IBP', 'iBTB'):
+        name = label
+        if label == "CBP":
+            name = "CBP "
+        if label == "IBP":
+            name = "IBP  "
+        mwait_handles.append(
+            Line2D([0], [0], linestyle='none', marker=markers[label],
+                markersize=4.5, markerfacecolor=colors[label],
+                markeredgecolor=colors[label], label=f'{name} (mwait)', alpha=0.6)
+        )
+        if has_ibpb:
+            ibpb_linestyle = {'CBP': '-', 'IBP': '--', 'iBTB': ':'}[label]
+            ibpb_handles.append(
+                Line2D([0], [0], color=colors[label], linestyle=ibpb_linestyle,
+                    linewidth=1.8, label=f'{name} (ibpb)', alpha=0.65)
+            )
+
+
+    # Matplotlib fills legend columns vertically; this order gives paired rows:
+    # CBP MWAIT | CBP IBPB, IBP MWAIT | IBP IBPB, iBTB MWAIT | iBTB IBPB.
+    legend_handles = mwait_handles + ibpb_handles
+
+    if legend_handles:
+        plt.legend(handles=legend_handles, ncol=2.5, fontsize=8,
+                   handlelength=1.0, handletextpad=0.3,
+                   labelspacing=0.22, columnspacing=0.7,
+                   borderpad=0.3, markerscale=0.75,
+                   loc='lower right', bbox_to_anchor=(0.99, 0.22),
+                   frameon=True, fancybox=False, framealpha=0.9)
     
     # Format the plot
     plt.tight_layout()
-    plt.xlim(0, 1000)
+    plt.xlim(0, 800)
     # Save both linear and log scale versions
     plt.yscale('linear')
     plt.savefig('mwait-linear.png', dpi=300, bbox_inches='tight')
