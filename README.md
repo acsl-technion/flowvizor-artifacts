@@ -27,7 +27,6 @@ Proofs, handcrafted tests and original violations for the BPU refinements presen
 | [rsb-btb](./Refinements/rsb-btb) | RSB-BTB update policy |7.2.7|
 | [pht_counters_initialization](./Refinements/pht_counters_initialization) | conditional PHT counters initialization |7.2.8|
 | [predictor-async-update](./Refinements/predictor-async-update) | Asynchronous predictor updates | Appx. E |
-| [speculative_phr_update](./Refinements/speculative_phr_update) | PHR is updated speculatively | |
 
 ## Violations
 Newly discovered and reproduced violations.
