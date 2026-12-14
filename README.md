@@ -4,7 +4,7 @@ Artifacts of "Enlighten the Black-box: Fuzzing Control Flow Speculation with μa
 
 ## Evaluations
 
-| Name | Branch | Runtime | Description |
+| Name | Flowvizor's Branch | Runtime | Description |
 |------|--------|---------|-------------|
 | [end_to_end](./Evaluations/end_to_end) | `indirect-e2e` | ~2 days | Flowvizor end2end fuzzing timing comparison |
 | [indirect_fpr](./Evaluations/indirect_fpr) | `export-branch` | ~5 days | Indirect branch predictor mechanism FPR analysis |
