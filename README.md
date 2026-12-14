@@ -1,9 +1,10 @@
-# Flowvizor-Artifacts
+# Flowvizor Artifacts
 
-Artifacts of "Enlighten the Black-box: Fuzzing Control Flow Speculation with μarch Simulation" including evaluation campaigns, violations found and refinement demonstrations.
+Artifacts for the uASC'27 paper "Enlighten the Black-box: Fuzzing Control Flow Speculation with μarch Simulation". They include the evaluation campaigns, the violations we found, and the refinement demonstrations.
+
+Flowvizor's code is available [here](https://github.com/acsl-technion/flowvizor-sca-fuzzer.git)
 
 ## Evaluations
-
 | Name | Flowvizor's Branch | Runtime | Description |
 |------|--------|---------|-------------|
 | [end_to_end](./Evaluations/end_to_end) | `indirect-e2e` | ~2 days | Flowvizor end2end fuzzing timing comparison |
@@ -76,3 +77,18 @@ sudo apt -y install msr-tools
 1. Check the individual README in each evaluation or refinement directory for specific instructions
 2. Ensure you have the correct `flowvizor-sca-fuzzer` branch checked out. (re-build the `executor` module each time you checkout a branch)
 3. Follow the reproduction steps in the respective directories
+
+## Citation
+
+```bibtex
+@inproceedings{flowvizor2027,
+  title     = {Enlighten the Black-box: Fuzzing Control Flow Speculation with {$\mu$}arch Simulation},
+  author    = {Ofir Shapira and Yonatan Rosen and Jakob Krebs and Mark Silberstein},
+  booktitle = {Proceedings of the Microarchitecture Security Conference (uASC '27)},
+  publisher = {Ruhr University Bochum},
+  address   = {Amsterdam, Netherlands},
+  year      = {2027},
+  url       = {TODO},
+  isbn      = {TODO}
+}
+```
