@@ -2,7 +2,7 @@
 
 Artifacts for the uASC'27 paper "Enlighten the Black-box: Fuzzing Control Flow Speculation with μarch Simulation". They include the evaluation campaigns, the violations we found, and the refinement demonstrations.
 
-Flowvizor's code is available [here](https://github.com/acsl-technion/flowvizor-sca-fuzzer.git)
+Flowvizor's code is available [here](https://github.com/acsl-technion/flowvizor-sca-fuzzer.git).
 
 ## Evaluations
 | Name | Flowvizor's Branch | Runtime | Description |
