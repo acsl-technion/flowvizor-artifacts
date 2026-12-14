@@ -80,6 +80,7 @@ sudo apt -y install msr-tools
 
 ## Citation
 
+When referring to this repository, please cite our publication.
 ```bibtex
 @inproceedings{flowvizor2027,
   title     = {Enlighten the Black-box: Fuzzing Control Flow Speculation with {$\mu$}arch Simulation},
