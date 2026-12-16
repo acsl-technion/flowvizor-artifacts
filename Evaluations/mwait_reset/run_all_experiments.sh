@@ -184,7 +184,7 @@ run_experiment() {
             -c "${campaign_dir}/${IBPB_CONFIG_FILE}" \
             -t "${campaign_dir}/${PROGRAM_NAME}" \
             -i "${INPUT_FILES[@]}" \
-            > "${results_dir}/reproduce_ibpb.txt" 2>&1 || true
+            > "${results_dir}/reproduce_1_conf-ibpb.txt" 2>&1 || true
     fi
 
     if [[ "$BHI_DIS_S_CHECK" == "true" && ( "$EXPERIMENT_NAME" == "btb" || "$EXPERIMENT_NAME" == "ibp" ) ]]; 

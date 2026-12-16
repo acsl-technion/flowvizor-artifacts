@@ -27,7 +27,7 @@ def remove_outliers(data, method='iqr', factor=1.5):
     
     return data
 
-PRINTING_IBPB_STATS = False
+PRINTING_IBPB_STATS = True
 
 def process_directory(results_dir, label):
     """Process files in a results directory and return time_ratios and ibpb_ratios"""
@@ -131,18 +131,14 @@ def process_directory(results_dir, label):
 def main():
     # Define the three dataset directories
     traces_dir = "traces"
-    # datasets = {
-    #     'CBP': os.path.join("conditional/", traces_dir),
-    #     'IBP': os.path.join("ibp/", traces_dir),
-    #     'iBTB': os.path.join("btb/", traces_dir)
-    # }
-
-    datasets = {
-        'CBP': os.path.join("paper-results/conditional/", traces_dir),
-        'IBP': os.path.join("paper-results/ibp/", traces_dir),
-        'iBTB': os.path.join("paper-results/btb/", traces_dir)
-    }
+    results_root = sys.argv[1] if len(sys.argv) > 1 else "."
     
+    datasets = {
+        'CBP': os.path.join(results_root, "conditional", traces_dir),
+        'IBP': os.path.join(results_root, "ibp", traces_dir),
+        'iBTB': os.path.join(results_root, "btb", traces_dir)
+    }
+
     # Process each dataset
     all_data = {}
     for label, results_dir in datasets.items():
