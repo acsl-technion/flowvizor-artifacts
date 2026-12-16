@@ -8,7 +8,7 @@ cd $HOME/flowvizor-sca-fuzzer/
 REVIZOR="$HOME/flowvizor-sca-fuzzer/revizor.py"
 
 # Parse params
-TESTS_NUMBER=100
+TESTS_NUMBER=10000
 INPUTS_NUMBER=20
 
 while getopts "n:i:" opt; do
