@@ -1,5 +1,0 @@
-host: 2fir
-branch: evaluation-mwait
-last_commit: c87a7485e1231be25a21b10ea3e1de49d4db8ab0
-date executed: 9.4.2026
-time to run: ~1 day.

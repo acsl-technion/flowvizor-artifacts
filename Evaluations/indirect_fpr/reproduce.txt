@@ -1,5 +1,0 @@
-host: 3fir
-branch: export_branch
-last_commit: 1fac2a6cfd751da41bb8855a2f6272561955b712
-date executed: 7.11.25
-time to run: ~5 days.
