@@ -282,8 +282,7 @@ def make_breakdown_plot(
     ]
 
     mbr_data = [
-        min(3.0, executor_total[i])
-        for i in range(len(sizes_order))
+        min(3.0, executor_total[i]) for i in range(len(sizes_order))
     ]
 
     executor_other = [

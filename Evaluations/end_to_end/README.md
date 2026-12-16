@@ -1,5 +1,5 @@
 # Running the End2End Evaluation
-This artifact evaluates the end2end running time of Flowvizor vs AM over indirect branches.
+This artifact evaluates the end2end running time of Flowvizor over indirect branches.
 
 ## Reproduce
 1. Run the evaluation with the branch **`indirect-e2e`** of `flowvizor-sca-fuzzer`.
@@ -13,7 +13,7 @@ This artifact evaluates the end2end running time of Flowvizor vs AM over indirec
    Afterwards:
    ```sh
    ./generate-testcases.sh                 // To generate tests
-   ./run_all_evaluations.sh                // To run the evaluation after generating tests
+   ./run_evaluation.sh                   // To run the evaluation after generating tests
    ```
 
 3. Generate paper figures

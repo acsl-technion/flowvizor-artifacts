@@ -8,10 +8,10 @@ Flowvizor's code is available [here](https://github.com/acsl-technion/flowvizor-
 | Name | Flowvizor's Branch | Runtime | Description |
 |------|--------|---------|-------------|
 | [end_to_end](./Evaluations/end_to_end) | `indirect-e2e` | ~2 days | Flowvizor end2end fuzzing timing comparison |
-| [indirect_fpr](./Evaluations/indirect_fpr) | `export-branch` | ~5 days | Indirect branch predictor mechanism FPR analysis |
+| [indirect_fpr](./Evaluations/indirect_fpr) | `export_branch` | ~5 days | Indirect branch predictor mechanism FPR analysis |
 | [mwait_reset](./Evaluations/mwait_reset) | `evaluation-mwait` | ~1 day | MBR reset evaluation |
 | [cond_checkpoints](./Evaluations/cond_checkpoints) | `evaluation-contract-construction-latency` | ~30 min | AM exponential explosion evaluation |
-| [mwait_stability](./Evaluations/mwait_stability) | `export-branch` | ~1 day | MBR effect on trace stability |
+| [mwait_stability](./Evaluations/mwait_stability) | `export_branch` | ~1 day | MBR effect on trace stability |
 
 ## Refinements
 Proofs, handcrafted tests and original violations for the BPU refinements presented in the paper (Table 2).

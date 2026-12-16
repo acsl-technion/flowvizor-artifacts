@@ -6,7 +6,7 @@
 2. To run the evaluation:
    Inside this folder
    ```sh
-   chmod +x ./run_all_experiements.sh
+   chmod +x ./run_all_experiments.sh
    ```
    Afterwards:
    ```sh
