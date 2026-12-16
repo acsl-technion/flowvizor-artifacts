@@ -18,7 +18,7 @@ This artifact evaluates the end2end running time of Flowvizor vs AM over indirec
 
 3. Generate paper figures
    ```sh
-   ~/venv-revizor/bin/python3 plot_e2e.py
+   ~/venv-revizor/bin/python3 plot.py
    ```
 ### Expected execution time
 
@@ -26,8 +26,4 @@ This artifact evaluates the end2end running time of Flowvizor vs AM over indirec
 
 ## Paper Results
 The results used in the paper are stored in [paper-results](./paper-results/).
-
-## Cond Evaluation
-Attaches also an end2end running time evaluation of Flowvizor vs AM over conditional branches.
-
 

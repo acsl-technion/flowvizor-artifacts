@@ -36,7 +36,6 @@ mkdir -p $WORK_DIR
     -i "$INPUTS_NUMBER" \
     > /dev/null 2>&1 ||  echo ">>> Completed Generation: small testcases"
 
-cd $old_dir
 echo "<<< Done" 
 
 # Wait a bit before continuing to not crash revizor while it's running
@@ -58,7 +57,6 @@ mkdir -p $WORK_DIR
     -i "$INPUTS_NUMBER" \
     > /dev/null 2>&1 ||  echo ">>> Completed Generation: medium testcases"
 
-cd $old_dir
 echo "<<< Done" 
 
 # Wait a bit before continuing to not crash revizor while it's running

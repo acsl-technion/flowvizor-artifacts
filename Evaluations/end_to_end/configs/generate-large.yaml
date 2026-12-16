@@ -2,16 +2,11 @@
 program_generator_seed: 123456
 input_gen_seed: 123456
 
-
 contract_observation_clause: ct
 contract_execution_clause:
     - indirect
 
 executor_taskset: 2
-
-logging_modes:
-    - info
-    - stat
 
 # Generation related parameters
 input_gen_entropy_bits: 24

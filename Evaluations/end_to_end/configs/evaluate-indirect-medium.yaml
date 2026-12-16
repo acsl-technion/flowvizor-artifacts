@@ -1,12 +1,7 @@
 # Clauses
 contract_observation_clause: ct
 contract_execution_clause:
-    - indirect-am
-
-# logging_modes:
-    # - info
-    # - stat
-    # - dbg_model
+    - indirect
 
 executor_taskset: 2
 
@@ -15,10 +10,10 @@ eval_end_to_end: true
 enable_observation_filter: false
 enable_speculation_filter: false
 
-
-# Turn off mwait
-x86_executor_enable_reset_on_start_of_round: false
+# Put mwait at start of round
+x86_executor_enable_reset_on_start_of_round: true
 x86_executor_enable_mwait_reset: false
+x86_executor_mwait_duration: 300000
 
 executor_sample_sizes: [10]
 
@@ -30,3 +25,4 @@ model_max_nesting: 30
 
 program_generator_seed: 123456
 input_gen_seed: 123456
+
