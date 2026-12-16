@@ -60,9 +60,9 @@ CPU_AFFINITY=2
 # ---------------------------------------------------------------------------
 # Default values
 # ---------------------------------------------------------------------------
-iterations=2
+iterations=20
 OVERWRITE_PREVIOUS=false
-NPOINTS=0
+NPOINTS=50
 START=0
 END=3000000
 BHI_DIS_S_CHECK=false
@@ -168,7 +168,7 @@ run_experiment() {
                 -c "${dir}/${CONFIG_FILE}" \
                 -t "${campaign_dir}/${PROGRAM_NAME}" \
                 -i "${INPUT_FILES[@]}" \
-                > "$result_file" 2>&1
+                > "$result_file" 2>&1 || true
         done
     done
     # ---------------------------------------------------------
@@ -184,7 +184,7 @@ run_experiment() {
             -c "${campaign_dir}/${IBPB_CONFIG_FILE}" \
             -t "${campaign_dir}/${PROGRAM_NAME}" \
             -i "${INPUT_FILES[@]}" \
-            > "${results_dir}/reproduce_ibpb.txt" 2>&1
+            > "${results_dir}/reproduce_ibpb.txt" 2>&1 || true
     fi
 
     if [[ "$BHI_DIS_S_CHECK" == "true" && ( "$EXPERIMENT_NAME" == "btb" || "$EXPERIMENT_NAME" == "ibp" ) ]]; 
@@ -195,7 +195,7 @@ run_experiment() {
             -c "${campaign_dir}/${BHI_DIS_S_CONFIG_FILE}" \
             -t "${campaign_dir}/${PROGRAM_NAME}" \
             -i "${INPUT_FILES[@]}" \
-            > "${results_dir}/reproduce_bhi_dis_s.txt" 2>&1
+            > "${results_dir}/reproduce_bhi_dis_s.txt" 2>&1 || true
     fi
 
 
@@ -208,9 +208,9 @@ run_experiment() {
 # ---------------------------------------------------------------------------
 # Run all experiments
 # ---------------------------------------------------------------------------
-# for EXP in btb conditional ibp; do
-    # run_experiment "$EXP"
-# done
+for EXP in btb conditional ibp; do
+    run_experiment "$EXP"
+done
 
 echo "========================================================="
 echo "All experiments completed."
