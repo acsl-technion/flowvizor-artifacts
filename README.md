@@ -51,11 +51,17 @@ Install the following dependencies:
 
 **1. Install flowvizor-sca-fuzzer**
 
-Clone into `$HOME/flowvizor-sca-fuzzer` and build the executor module:
+Clone into `$HOME/flowvizor-sca-fuzzer`
 ```sh
 cd $HOME
 git clone https://github.com/acsl-technion/flowvizor-sca-fuzzer.git
-cd flowvizor-sca-fuzzer/src/x86/executor
+```
+Building the Executor module:
+```sh
+# building a kernel module require kernel headers
+sudo apt-get install linux-headers-$(uname -r) linux-headers-generic
+# building the module
+cd $HOME/flowvizor-sca-fuzzer/src/x86/executor
 make uninstall
 make clean
 make 
