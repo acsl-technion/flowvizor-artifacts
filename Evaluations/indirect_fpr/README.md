@@ -4,16 +4,14 @@
 1. Run the evaluation with the branch **`export_branch`** of `flowvizor-sca-fuzzer`.
 
 2. To run the evaluation:
-   Inside this folder
    ```sh
+   # At the `indirect_fpr` directory
    chmod +x ./run_campaign.sh
    ```
    Afterwards:
    ```sh
    sudo nohup ./run_campaign.sh -g  > run.log
    ```
-
-   This is expected to take about ~5 days.
 
    > CLI of the script:
    > `[sudo] [nohup] ./run_campaign.sh [-c <root_dir>] [-n <tests_number>] [-i <inputs_number>] [-g]`
