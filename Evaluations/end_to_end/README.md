@@ -5,8 +5,9 @@ This artifact evaluates the end2end running time of Flowvizor over indirect bran
 1. Run the evaluation with the branch **`indirect-e2e`** of `flowvizor-sca-fuzzer`.
 
 2. To run the evaluation:
-   Inside this folder
+   
    ```sh
+   # At the `end_to_end` directory
    chmod +x ./generate-testcases.sh
    chmod +x ./run_evaluation.sh
    ```
