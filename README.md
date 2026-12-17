@@ -37,6 +37,14 @@ Newly discovered and reproduced violations.
 
 ## Getting Started
 
+**Install flowvizor-artifacts**
+
+Clone into `$HOME/flowvizor-artifacts`:
+```sh
+cd $HOME
+git clone https://github.com/acsl-technion/flowvizor-artifacts.git
+```
+
 ### Requirements
 
 Install the following dependencies:
@@ -45,7 +53,9 @@ Install the following dependencies:
 
 Clone into `$HOME/flowvizor-sca-fuzzer` and build the executor module:
 ```sh
-cd ~/flowvizor-sca-fuzzer/src/x86/executor
+cd $HOME
+git clone https://github.com/acsl-technion/flowvizor-sca-fuzzer.git
+cd flowvizor-sca-fuzzer/src/x86/executor
 make uninstall
 make clean
 make 
@@ -73,9 +83,9 @@ sudo apt -y install msr-tools
 
 ### Running Evaluations
 
-1. Check the individual README in each evaluation or refinement directory for specific instructions
+1. Check the individual README in each evaluation or refinement directory for specific instructions.
 2. Ensure you have the correct `flowvizor-sca-fuzzer` branch checked out. (re-build the `executor` module each time you checkout a branch)
-3. Follow the reproduction steps in the respective directories
+3. Follow the reproduction steps in the respective directories.
 
 ## Citation
 
@@ -87,8 +97,6 @@ When referring to this repository, please cite our publication.
   booktitle = {Proceedings of the Microarchitecture Security Conference (uASC '27)},
   publisher = {Ruhr University Bochum},
   address   = {Amsterdam, Netherlands},
-  year      = {2027},
-  url       = {TODO},
-  isbn      = {TODO}
+  year      = {2027}
 }
 ```
