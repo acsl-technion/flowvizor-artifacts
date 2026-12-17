@@ -13,7 +13,7 @@ enable_speculation_filter: false
 # Put mwait at start of round
 x86_executor_enable_reset_on_start_of_round: true
 x86_executor_enable_mwait_reset: false
-x86_executor_mwait_duration: 300000
+x86_executor_mwait_duration: 500_000
 
 executor_sample_sizes: [10]
 

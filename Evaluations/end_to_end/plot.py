@@ -7,6 +7,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
+TSC_HZ = 2.9952e9  # i5-12500 TSC frequency; change this for another CPU
+MBR_LENGTH_CYCLES = 500_000 
+EXECUTOR_ITERATIONS = 10
+MBR_TOTAL_EXECUTIONS_PER_TEST = EXECUTOR_ITERATIONS * 2
+MBR_TOTAL_LATENCY_MS = (1000 * (MBR_LENGTH_CYCLES / TSC_HZ)) * MBR_TOTAL_EXECUTIONS_PER_TEST
+print(MBR_TOTAL_LATENCY_MS)
+
 MICROPROF_START = "==== MicroProf Report ===="
 MICROPROF_END = "==== End Report ===="
 
@@ -280,9 +287,8 @@ def make_breakdown_plot(
     executor_total = [
         indirect_executor.get(s, 0.0) for s in sizes_order
     ]
-
     mbr_data = [
-        min(3.0, executor_total[i]) for i in range(len(sizes_order))
+        min(MBR_TOTAL_LATENCY_MS, executor_total[i]) for i in range(len(sizes_order))
     ]
 
     executor_other = [
