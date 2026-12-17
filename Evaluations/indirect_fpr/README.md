@@ -35,7 +35,4 @@ After the evaluation is finished, observe the following files and count the numb
 
 ---
 
-## Paper Results
-The testcase used in the paper are stored in [paper-results](./paper-results/).
-
 
