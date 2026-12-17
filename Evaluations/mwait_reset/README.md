@@ -4,8 +4,8 @@
 1. Run the evaluation with the branch **`evaluation-mwait`** of `flowvizor-sca-fuzzer`.
 
 2. To run the evaluation:
-   Inside this folder
    ```sh
+   # At the `mwait_reset` directory
    chmod +x ./run_all_experiments.sh
    ```
    Afterwards:
@@ -13,7 +13,6 @@
    sudo nohup ./run_all_experiments.sh  > run.log
    ```
 
-   This is expected to take about a day.
 
    > CLI of the script:
    >       [sudo] [nohup] ./run_all_experiments.sh
