@@ -5,9 +5,6 @@ program_generator_seed: 1234567
 executor_sample_sizes:
   - 1001
 
-program_generator_seed: 100
-input_gen_seed: 100
-
 analyser_stat_threshold: 1.0
 
 logging_modes:
@@ -46,5 +43,3 @@ logging_modes:
   - dbg_executor_raw
   # - dbg_dump_ctraces
   #- dbg_model
-
-# Overwrite some of the configuration options to reproduce the violation

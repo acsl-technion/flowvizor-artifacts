@@ -26,7 +26,7 @@ set -euo pipefail
 #
 #  -----------------------------------------------------------------------------
 #  Options:
-#      -o, --overwrite        Overwrite previous results and regenerate configs
+#      -o, --overwrite        Delete previous results (traces) and regenerate configs
 #      -i, --iterations <N>   Number of iterations to run each configuration (default: 20)
 #      -n, --npoints <N>      Number of mwait latencies points to generate (default: 50)
 #      --start <VAL>          Start value for mwait latency to check (default: 0)
@@ -122,7 +122,8 @@ run_experiment() {
 
     ################################## Generate configurations if missing ###########################
     if [ "$OVERWRITE_PREVIOUS" == "true" ]; then
-        rm -rf "$conf_dir"
+        # Delete the traces too, otherwise old durations get mixed into the new plot
+        rm -rf "$conf_dir" "$results_dir"
     fi
     # check if confs already exists
     if [ ! -d "$conf_dir" ] || [ -z "$(ls -A "$conf_dir" 2>/dev/null)" ]; then
@@ -195,7 +196,7 @@ run_experiment() {
             -c "${campaign_dir}/${BHI_DIS_S_CONFIG_FILE}" \
             -t "${campaign_dir}/${PROGRAM_NAME}" \
             -i "${INPUT_FILES[@]}" \
-            > "${results_dir}/reproduce_bhi_dis_s.txt" 2>&1 || true
+            > "${results_dir}/reproduce_1_conf_bhi_dis_s.txt" 2>&1 || true
     fi
 
 

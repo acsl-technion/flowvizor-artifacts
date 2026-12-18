@@ -28,6 +28,12 @@ def remove_outliers(data, method='iqr', factor=1.5):
     return data
 
 PRINTING_IBPB_STATS = True
+TSC_HZ = 2.9952e9  # i5-12500 TSC frequency; change this for another CPU
+PLOT_EVERY_NTH_DURATION = 2  # plot only every Nth measured duration (statistics use all)
+X_MIN, X_MAX = -13, 335  # in us; starts below 0 so the markers at 0 are not cut
+# Drawing only: small x offsets and sizes, so overlapping markers stay visible
+X_SHIFT = {'CBP': -5, 'IBP': 0, 'iBTB': 5}
+MARKER_SIZE = {'CBP': 50, 'IBP': 50, 'iBTB': 50}
 
 def process_directory(results_dir, label):
     """Process files in a results directory and return time_ratios and ibpb_ratios"""
@@ -56,13 +62,10 @@ def process_directory(results_dir, label):
             time_ns = int(length_match.group(2))
             file_type = 'length'
         
-        # Read file and find 007 lines
         try:
             with open(os.path.join(results_dir, filename), 'r') as f:
                 lines = f.readlines()
-            
-            line_007_values = []
-            
+                        
             # For IBP files, look for 008 lines; for others, look for 007 lines
             if label.upper() == 'IBP':
                 # For IBP files, collect all 008 line values and identify misprediction pattern
@@ -80,7 +83,7 @@ def process_directory(results_dir, label):
                                 
                                 # Check if this is the misprediction pattern (^.^...^)
                                 if pattern.startswith("^.^"):
-                                    mispred_value = value
+                                    mispred_value += value
                             except ValueError:
                                 continue
                 
@@ -93,6 +96,8 @@ def process_directory(results_dir, label):
                         ibpb_ratios.append(ratio)
                     continue  # Skip the general calculation below
             else:
+                all_007_values = []
+                mispred_value = 0
                 # For conditional and BTB, use 007 lines as before
                 for line in lines:
                     if "007" in line and line.strip().startswith("007,"):
@@ -101,27 +106,31 @@ def process_directory(results_dir, label):
                         if len(parts) >= 4:  # Should have at least 4 parts: 007, pattern, hash, count
                             try:
                                 value = int(parts[-1].strip())
-                                line_007_values.append(value)
+                                trace = parts[1].strip()
+                                all_007_values.append(value)
+
+                                if label.upper() == "CBP":
+                                    # check for training of to previous target (pos 4) ^...^...........................................................,
+                                    if trace[4] == "^":
+                                        mispred_value += value
+                                elif label.upper() == "IBTB":
+                                    # check for training of to previous target (pos 2) ^.^.............................................................,
+                                    if trace[2] == "^":
+                                        mispred_value += value
                             except ValueError:
                                 continue
             
-            # Calculate ratio based on the values found
-            if len(line_007_values) >= 2:
-                # Sum all values for the denominator, use the last values for numerator calculation
-                total = sum(line_007_values)
-                # Calculate misprediction ratio
-                if total > 0:
-                    ratio = line_007_values[-1] / total
-                    if file_type == 'length':
-                        time_ratios[time_ns].append(ratio)
-                    elif file_type == 'ibpb':
-                        ibpb_ratios.append(ratio)
-            elif len(line_007_values) == 1:
-                # Only one 007 line found, ratio is 1.0 (100% of that pattern)
-                if file_type == 'length':
-                    time_ratios[time_ns].append(1.0)
-                elif file_type == 'ibpb':
-                    ibpb_ratios.append(0)
+                # Calculate ratio based on the values found
+                if len(all_007_values) >= 1:
+                    # Sum all values for the denominator, use the last values for numerator calculation
+                    total = sum(all_007_values)
+                    # Calculate misprediction ratio
+                    if total > 0:
+                        ratio = mispred_value / total
+                        if file_type == 'length':
+                            time_ratios[time_ns].append(ratio)
+                        elif file_type == 'ibpb':
+                            ibpb_ratios.append(ratio)
                 
         except Exception as e:
             print(f"Error processing {filename} in {label}: {e}")
@@ -165,22 +174,22 @@ def main():
             ratios = []
             ratio_stds = []
             
-            for time_ns in sorted(time_ratios.keys()):
+            for time_ns in sorted(time_ratios.keys())[::PLOT_EVERY_NTH_DURATION]:
+                if time_ns / TSC_HZ * 10**6 > X_MAX:
+                    break
                 ratios_for_time = time_ratios[time_ns]
                 if ratios_for_time:
                     filtered_ratios = remove_outliers(ratios_for_time)
                     if filtered_ratios:
-                        times.append(time_ns / (10**3))  # Convert to ms
+                        times.append(time_ns / TSC_HZ * 10**6)  # TSC cycles to us
                         ratios.append(np.mean(filtered_ratios))
                         ratio_stds.append(np.std(filtered_ratios))
             
             if times and ratios:
                 all_times.extend(times)
-                times_t = times
-                if label == "CBP":
-                    times_t = [t -10 for t in times]
+                times_t = [t + X_SHIFT[label] for t in times]
                 plt.scatter(times_t, [1-x for x in ratios], color=colors[label], marker=markers[label], 
-                         label=f'{label} (mwait)', alpha = 0.6, s = 55)
+                         label=f'{label} (mwait)', alpha = 0.6, s = MARKER_SIZE[label], zorder=3)
                 
                 # Add error bars if we have multiple measurements
                 # if len(ratio_stds) > 0 and any(std > 0 for std in ratio_stds):
@@ -208,7 +217,7 @@ def main():
     # Draw IBPB reference lines once, using the same color as each predictor's MWAIT points.
     has_ibpb = any(data['ibpb_ratios'] for data in all_data.values())
     if has_ibpb:
-        x_range = [0, 800]
+        x_range = [X_MIN, X_MAX]
         plt.plot(x_range, [0, 0], color=colors['CBP'], linestyle='-',
                  linewidth=1.8, alpha=0.5, zorder=1, label='_nolegend_')
         plt.plot(x_range, [1, 1], color=colors['IBP'], linestyle='--',
@@ -251,9 +260,18 @@ def main():
                    loc='lower right', bbox_to_anchor=(0.99, 0.22),
                    frameon=True, fancybox=False, framealpha=0.9)
     
+    # Reset cut-off, from all measured durations: last one without a reset, first one with
+    below, above = [], []
+    for data in all_data.values():
+        for cycles, ratios_at in data['time_ratios'].items():
+            (above if 1 - np.mean(ratios_at) > 0.5 else below).append(cycles / TSC_HZ * 10**6)
+    cut_low, cut_high = max(below), min(above)
+    print(f"Reset cut-off: between {cut_low:.1f} and {cut_high:.1f} us")
+    plt.axvline(cut_high, color='black', linestyle='--', linewidth=1, zorder=2)
+    plt.text(cut_high - 3, 0.5, f'{cut_high:.0f} us', ha='right', va='center', fontsize=8)
     # Format the plot
     plt.tight_layout()
-    plt.xlim(0, 800)
+    plt.xlim(X_MIN, X_MAX)
     # Save both linear and log scale versions
     plt.yscale('linear')
     plt.savefig('mwait-linear.png', dpi=300, bbox_inches='tight')
