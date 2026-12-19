@@ -75,7 +75,7 @@ mkdir -p $WORK_DIR
     -c "$CONFIG" \
     -w "$WORK_DIR" \
     -n "$TESTS_NUMBER" \
-    -i "$INPUTS_NUMBER" 
+    -i "$INPUTS_NUMBER" \
     > /dev/null 2>&1 ||  echo ">>> Completed Generation: large testcases"
 
 cd $old_dir
