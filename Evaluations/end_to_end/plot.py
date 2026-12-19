@@ -12,7 +12,6 @@ MBR_LENGTH_CYCLES = 500_000
 EXECUTOR_ITERATIONS = 10
 MBR_TOTAL_EXECUTIONS_PER_TEST = EXECUTOR_ITERATIONS * 2
 MBR_TOTAL_LATENCY_MS = (1000 * (MBR_LENGTH_CYCLES / TSC_HZ)) * MBR_TOTAL_EXECUTIONS_PER_TEST
-print(MBR_TOTAL_LATENCY_MS)
 
 MICROPROF_START = "==== MicroProf Report ===="
 MICROPROF_END = "==== End Report ===="
@@ -86,13 +85,6 @@ def parse_log_file_for_e2e(log_path: str) -> List[float]:
                     total_v, total_u or "us"
                 )
                 continue
-
-            if "decode" in line:
-                _, total_v, total_u, _, _ = parse_line_metrics(line)
-                current_trace_us -= convert_to_microseconds(
-                    total_v, total_u or "us"
-                )
-
     return per_test_trace_us
 
 
@@ -126,13 +118,6 @@ def parse_log_file_for_model_construction(log_path: str) -> List[float]:
                     total_v, total_u or "us"
                 )
                 continue
-
-            if "decode" in line:
-                _, total_v, total_u, _, _ = parse_line_metrics(line)
-                current_boost_us -= convert_to_microseconds(
-                    total_v, total_u or "us"
-                )
-
     return per_test_sums_us
 
 

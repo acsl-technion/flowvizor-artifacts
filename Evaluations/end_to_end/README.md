@@ -23,7 +23,7 @@ This artifact evaluates the end2end running time of Flowvizor over indirect bran
    ```
 ### Expected execution time
 
-~2 days
+~1 day
 
 ## Paper Results
 The results used in the paper are stored in [paper-results](./paper-results/).
