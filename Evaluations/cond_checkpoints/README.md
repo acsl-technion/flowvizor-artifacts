@@ -1,7 +1,7 @@
 # Running the AM Exponential Explosion Evaluation
 
 ## Reproduce
-1. Run the evaluation with the branch **`evaluation-contract-construction-latency`**.
+1. Run the evaluation with the branch **`evaluation-cond-oracle`**.
 
 2. To run the evaluation:
    Inside this folder

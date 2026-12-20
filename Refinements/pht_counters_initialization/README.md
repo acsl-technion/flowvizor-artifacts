@@ -1,6 +1,6 @@
 # Running the experiment
 
-1. Switch to the branch **`evaluation-contract-construction-latency`**.
+1. Switch to the branch **`evaluation-cond-oracle`**.
 
 2. To run:  
    2.1. Place this directory in:  

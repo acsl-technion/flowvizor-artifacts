@@ -10,7 +10,7 @@ Flowvizor's code is available [here](https://github.com/acsl-technion/flowvizor-
 | [end_to_end](./Evaluations/end_to_end) | `indirect-e2e` | ~1 day | Flowvizor end2end fuzzing timing evaluation |
 | [indirect_fpr](./Evaluations/indirect_fpr) | `export_branch` | ~5 days | Indirect branch predictor mechanism FPR analysis |
 | [mwait_reset](./Evaluations/mwait_reset) | `evaluation-mwait` | ~1 day | MBR reset evaluation |
-| [cond_checkpoints](./Evaluations/cond_checkpoints) | `evaluation-contract-construction-latency` | ~30 min | AM exponential explosion evaluation |
+| [cond_checkpoints](./Evaluations/cond_checkpoints) | `evaluation-cond-oracle` | ~30 min | AM exponential explosion evaluation |
 | [mwait_stability](./Evaluations/mwait_stability) | `export_branch` | ~1 day | MBR effect on trace stability |
 
 ## Refinements
