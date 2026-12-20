@@ -17,7 +17,7 @@ set -euo pipefail
 
 
 EXEC_DIR="$HOME/InsideTheBlackBox-Artifacts/Refinements/branch-to-following-instruction/phr/conditional"
-REVIZOR_DIR="$HOME/sca-fuzzer/"
+REVIZOR_DIR="$HOME/flowvizor/"
 REVIZOR="$REVIZOR_DIR/revizor.py"
 BASE_JSON="$REVIZOR_DIR/base.json"
 VENVDIR="$HOME/venv-revizor"

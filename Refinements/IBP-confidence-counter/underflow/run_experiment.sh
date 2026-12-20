@@ -2,7 +2,7 @@
 
 prev_dir=$(realpath $(pwd))
 root_dir="$HOME/flowvizor-artifacts/Refinements/IBP-confidence-counter/underflow"
-revizor_dir="$HOME/flowvizor-sca-fuzzer"
+revizor_dir="$HOME/flowvizor"
 revizor="$revizor_dir/revizor.py"
 REVIZOR_VENV="$HOME/venv-revizor/bin/activate"
 

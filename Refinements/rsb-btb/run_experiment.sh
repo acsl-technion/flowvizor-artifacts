@@ -52,7 +52,7 @@ rm -rf "$RESULTS_DIR"
 
 mkdir -p "$RESULTS_DIR"
 
-REVIZOR_DIR="$HOME/flowvizor-sca-fuzzer"
+REVIZOR_DIR="$HOME/flowvizor"
 REVIZOR="$REVIZOR_DIR/revizor.py"
 REVIZOR_ENV="$HOME/venv-revizor"
 BASE_JSON="${REVIZOR_DIR}/base.json"

@@ -31,7 +31,7 @@ VIOLATIONS_DIR="${TEST_DIR}/Violations"
 rm -rf $VIOLATIONS_DIR
 mkdir -p "$VIOLATIONS_DIR"
 
-REVIZOR_DIR="$HOME/flowvizor-sca-fuzzer"
+REVIZOR_DIR="$HOME/flowvizor"
 REVIZOR="$REVIZOR_DIR/revizor.py"
 REVIZOR_ENV="$HOME/venv-revizor"
 BASE_JSON="${REVIZOR_DIR}/base.json"

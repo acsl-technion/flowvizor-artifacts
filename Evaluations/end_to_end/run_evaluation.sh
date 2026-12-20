@@ -3,8 +3,8 @@
 root_dir="$HOME/flowvizor-artifacts/Evaluations/end_to_end"
 source $HOME/venv-revizor/bin/activate
 old_dir=$(realpath $(pwd))
-cd $HOME/flowvizor-sca-fuzzer/ 
-revizor="$HOME/flowvizor-sca-fuzzer/revizor.py"
+cd $HOME/flowvizor/ 
+revizor="$HOME/flowvizor/revizor.py"
 
 # Parse params
 TESTS_NUMBER=10000

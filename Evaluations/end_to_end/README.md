@@ -2,7 +2,7 @@
 This artifact evaluates the end2end running time of Flowvizor over indirect branches.
 
 ## Reproduce
-1. Run the evaluation with the branch **`indirect-e2e`** of `flowvizor-sca-fuzzer`.
+1. Run the evaluation with the branch **`indirect-e2e`** of `flowvizor`.
 
 2. To run the evaluation:
    

@@ -5,10 +5,10 @@
 2. To run:  
    2.1. Place this directory in:  
    <pre>
-   $HOME/sca-fuzzer/experiments
+   $HOME/flowvizor/experiments
    </pre>
 
-   2.2. Inside "$HOME/sca-fuzzer" Run: 
+   2.2. Inside "$HOME/flowvizor" Run: 
    ```sh
    chmod +x ./experiments/pht_counters-initialization/prepare_inputs.sh
    chmod +x ./experiments/pht_counters-initialization/run_experiment.sh

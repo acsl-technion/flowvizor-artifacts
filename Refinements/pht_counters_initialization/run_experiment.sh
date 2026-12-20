@@ -1,8 +1,8 @@
 #!/bin/bash
 
 prev_dir=$(realpath $(pwd))
-root_dir="$HOME/sca-fuzzer/"
-revizor="$HOME/sca-fuzzer/revizor.py"
+root_dir="$HOME/flowvizor/"
+revizor="$HOME/flowvizor/revizor.py"
 cd $root_dir
 
 echo ">>> Running experiment with inputs 1..."

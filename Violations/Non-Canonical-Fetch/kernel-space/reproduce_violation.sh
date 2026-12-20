@@ -8,7 +8,7 @@
 LOG_SUFFIX=""
 PROGRAM_NAME="program.asm"
 
-revizor_dir="$HOME/flowvizor-sca-fuzzer/" # TODO: fix position
+revizor_dir="$HOME/flowvizor/" # TODO: fix position
 revizor="$revizor_dir/revizor.py"
 source "$HOME/venv-revizor/bin/activate"
 
@@ -23,7 +23,7 @@ while getopts "l:t:" opt; do
 done
 
 EXEC_DIR="$HOME/flowvizor-artifacts/Violations/Non-Canonical-Fetch/kernel-space"
-REVIZOR_DIR="$HOME/flowvizor-sca-fuzzer/"
+REVIZOR_DIR="$HOME/flowvizor/"
 REVIZOR="$REVIZOR_DIR/revizor.py"
 BASE_JSON="$REVIZOR_DIR/base.json"
 

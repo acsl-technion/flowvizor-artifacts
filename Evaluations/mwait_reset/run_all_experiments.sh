@@ -35,7 +35,7 @@ set -euo pipefail
 #
 #  -----------------------------------------------------------------------------
 #  Requirements:
-#      • Flowvizor environment configured at: $HOME/flowvizor-sca-fuzzer/
+#      • Flowvizor environment configured at: $HOME/flowvizor/
 #      • Virtual environment: $HOME/venv-revizor/
 #      • wrmsr utility (from msr-tools) for setting CPU MSR registers
 #      • Sufficient permissions (sudo) for MSR writes
@@ -45,7 +45,7 @@ USER_HOME="/home/$SUDO_USER"
 root_dir="$USER_HOME/flowvizor-artifacts/Evaluations/mwait_reset"
 create_confs_py="${root_dir}/create-confs.py"  
 
-revizor_dir="$USER_HOME/flowvizor-sca-fuzzer" 
+revizor_dir="$USER_HOME/flowvizor" 
 revizor="$revizor_dir/revizor.py"
 source "$USER_HOME/venv-revizor/bin/activate"
 old_dir=$(realpath "$(pwd)")

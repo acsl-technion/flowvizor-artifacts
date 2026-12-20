@@ -19,7 +19,7 @@ set -euo pipefail
 # === Default parameters ======================================================
 HOME=$(eval echo ~${SUDO_USER:-$USER})
 ROOT_DIR="$HOME/flowvizor-artifacts/Evaluations/cond_checkpoints"
-REVIZOR_DIR="$HOME/flowvizor-sca-fuzzer"
+REVIZOR_DIR="$HOME/flowvizor"
 REVIZOR="$REVIZOR_DIR/revizor.py"
 REVIZOR_VENV="$HOME/venv-revizor/bin/activate"
 CPU_AFFINITY=2        # todo: Must match executor_taskset in the config files

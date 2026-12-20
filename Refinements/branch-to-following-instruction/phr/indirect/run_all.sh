@@ -26,7 +26,7 @@ END=65
 
 CPU_AFFINITY=2
 
-REVIZOR_DIR="$HOME/sca-fuzzer/"
+REVIZOR_DIR="$HOME/flowvizor/"
 REVIZOR="$REVIZOR_DIR/revizor.py"
 BASE_JSON="$REVIZOR_DIR/base.json"
 VENVDIR="$HOME/venv-revizor"

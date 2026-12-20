@@ -2,7 +2,7 @@
 
 Artifacts for the uASC'27 paper "Enlighten the Black-box: Fuzzing Control Flow Speculation with μarch Simulation". They include the evaluation campaigns, the violations we found, and the refinement demonstrations.
 
-Flowvizor's code is available [here](https://github.com/acsl-technion/flowvizor-sca-fuzzer.git).
+Flowvizor's code is available [here](https://github.com/acsl-technion/flowvizor.git).
 
 ## Evaluations
 | Name | Flowvizor's Branch | Runtime | Description |
@@ -49,19 +49,19 @@ git clone https://github.com/acsl-technion/flowvizor-artifacts.git
 
 Install the following dependencies:
 
-**1. Install flowvizor-sca-fuzzer**
+**1. Install flowvizor**
 
-Clone into `$HOME/flowvizor-sca-fuzzer`
+Clone into `$HOME/flowvizor`
 ```sh
 cd $HOME
-git clone https://github.com/acsl-technion/flowvizor-sca-fuzzer.git
+git clone https://github.com/acsl-technion/flowvizor.git
 ```
 Building the Executor module:
 ```sh
 # building a kernel module require kernel headers
 sudo apt-get install linux-headers-$(uname -r) linux-headers-generic
 # building the module
-cd $HOME/flowvizor-sca-fuzzer/src/x86/executor
+cd $HOME/flowvizor/src/x86/executor
 make uninstall
 make clean
 make 
@@ -90,7 +90,7 @@ sudo apt -y install msr-tools
 ### Running Evaluations
 
 1. Check the individual README in each evaluation or refinement directory for specific instructions.
-2. Ensure you have the correct `flowvizor-sca-fuzzer` branch checked out. (re-build the `executor` module each time you checkout a branch)
+2. Ensure you have the correct `flowvizor` branch checked out. (re-build the `executor` module each time you checkout a branch)
 3. Follow the reproduction steps in the respective directories.
 
 ## Citation

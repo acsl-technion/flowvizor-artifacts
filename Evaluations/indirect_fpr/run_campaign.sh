@@ -15,7 +15,7 @@
 #  -----------------------------------------------------------------------------
 
 #  Options:
-#    -c <root_dir>        Base directory for campaign results (default: $HOME/sca-fuzzer/evaluation/indirect_flood)
+#    -c <root_dir>        Base directory for campaign results (default: $HOME/flowvizor-artifacts/Evaluations/indirect_fpr)
 #    -n <tests_number>    Number of test cases per campaign (default: 10000)
 #    -i <inputs_number>   Number of input samples per test (default: 20)
 #    -g                   Overwrite previous testcases generation (otherwise, skip generation if already exists)
@@ -33,7 +33,7 @@ set -euo pipefail
 
 # === Default parameters ======================================================
 HOME=$(eval echo ~${SUDO_USER:-$USER})
-REVIZOR_DIR="$HOME/flowvizor-sca-fuzzer"
+REVIZOR_DIR="$HOME/flowvizor"
 ROOT_DIR="$HOME/flowvizor-artifacts/Evaluations/indirect_fpr" # TODO: change this path
 GENERATION_DIR="$ROOT_DIR/testcases" # todo: make it configurable with installation
 CONFIGS_DIR="$ROOT_DIR/configs" # todo: make it configurable with installation

@@ -15,7 +15,7 @@ We find that more frequent resets reduce measurement noise and trace entropy, en
 *Figure: Trace Entropy under different MBR configurations.*
 
 ## Reproduce
-1. Run the evaluation with the branch **`export_branch`** of `flowvizor-sca-fuzzer` repo. 
+1. Run the evaluation with the branch **`export_branch`** of `flowvizor` repo. 
 
 2. To run the evaluation:
    Inside this folder

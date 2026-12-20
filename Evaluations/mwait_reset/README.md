@@ -1,7 +1,7 @@
 # Running the Mwait Reset Evaluation
 
 ## Reproduce
-1. Run the evaluation with the branch **`evaluation-mwait`** of `flowvizor-sca-fuzzer`.
+1. Run the evaluation with the branch **`evaluation-mwait`** of `flowvizor`.
 
 2. To run the evaluation:
    ```sh
