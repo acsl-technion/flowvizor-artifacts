@@ -1,7 +1,7 @@
 import os
 import re
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
+from matplotlib.patches import ConnectionPatch
 import numpy as np
 import sys
 from collections import defaultdict
@@ -29,11 +29,9 @@ def remove_outliers(data, method='iqr', factor=1.5):
 
 PRINTING_IBPB_STATS = True
 TSC_HZ = 2.9952e9  # i5-12500 TSC frequency; change this for another CPU
-PLOT_EVERY_NTH_DURATION = 2  # plot only every Nth measured duration (statistics use all)
-X_MIN, X_MAX = -13, 335  # in us; starts below 0 so the markers at 0 are not cut
-# Drawing only: small x offsets and sizes, so overlapping markers stay visible
-X_SHIFT = {'CBP': -5, 'IBP': 0, 'iBTB': 5}
-MARKER_SIZE = {'CBP': 50, 'IBP': 50, 'iBTB': 50}
+X_MIN, X_MAX = -8, 328  # in us; starts below 0 so the markers at 0 are not cut
+COLORS = {'iBTB': '#009E73', 'IBP': '#D55E00', 'CBP': '#0072B2'}  # also the order of the rows
+MARKERS = {'iBTB': ('^', 24), 'IBP': ('s', 17), 'CBP': ('o', 20)}  # shape, size
 
 def process_directory(results_dir, label):
     """Process files in a results directory and return time_ratios and ibpb_ratios"""
@@ -155,111 +153,6 @@ def main():
         time_ratios, ibpb_ratios = process_directory(results_dir, label)
         all_data[label] = {'time_ratios': time_ratios, 'ibpb_ratios': ibpb_ratios}
     
-    # Create the plot
-    plt.figure(figsize=(4, 2))
-    plt.rcParams.update({'font.size': 8})
-    
-    colors = {'CBP': '#0072B2', 'IBP': '#D55E00', 'iBTB': '#009E73'}
-    markers = {'CBP': 'o', 'IBP': 's', 'iBTB': '^'}
-    
-    all_times = []
-    
-    # Plot each dataset
-    for label, data in all_data.items():
-        time_ratios = data['time_ratios']
-        ibpb_ratios = data['ibpb_ratios']
-        if time_ratios:
-            # Calculate average ratios for each time point
-            times = []
-            ratios = []
-            ratio_stds = []
-            
-            for time_ns in sorted(time_ratios.keys())[::PLOT_EVERY_NTH_DURATION]:
-                if time_ns / TSC_HZ * 10**6 > X_MAX:
-                    break
-                ratios_for_time = time_ratios[time_ns]
-                if ratios_for_time:
-                    filtered_ratios = remove_outliers(ratios_for_time)
-                    if filtered_ratios:
-                        times.append(time_ns / TSC_HZ * 10**6)  # TSC cycles to us
-                        ratios.append(np.mean(filtered_ratios))
-                        ratio_stds.append(np.std(filtered_ratios))
-            
-            if times and ratios:
-                all_times.extend(times)
-                times_t = [t + X_SHIFT[label] for t in times]
-                plt.scatter(times_t, [1-x for x in ratios], color=colors[label], marker=markers[label], 
-                         label=f'{label} (mwait)', alpha = 0.6, s = MARKER_SIZE[label], zorder=3)
-                
-                # Add error bars if we have multiple measurements
-                # if len(ratio_stds) > 0 and any(std > 0 for std in ratio_stds):
-                #     plt.errorbar(times, ratios, yerr=ratio_stds, color=colors[label], 
-                #                alpha=0.3, capsize=3, capthick=1, linestyle='none')
-        
-        # Plot ibpb measurements as horizontal line
-        # if ibpb_ratios:
-        #     ibpb_filtered = remove_outliers(ibpb_ratios)
-        #     if ibpb_filtered:
-        #         ibpb_mean = np.mean(ibpb_filtered)
-        #         if all_times:  # Only plot if we have x-axis data
-        #             x_range = [min(all_times), max(all_times)]
-        #             plt.plot(x_range, [0, 0], color='orange', 
-        #                     linestyle='-', linewidth=4, alpha=0.8, label=f'CBP (ibpb)')
-        #             plt.plot(x_range, [1, 1], color='red', 
-        #                     linestyle='--', linewidth=4, alpha=0.8, label=f'IBP (ibpb)')
-        #             plt.plot(x_range, [1, 1], color=colors['iBTB'], 
-        #                     linestyle='dotted', linewidth=4, alpha=0.8, label=f'iBTB (ibpb)')
-    
-    plt.xlabel('mwait time [us]', fontsize=10)
-    plt.ylabel('Reset Success Rate', fontsize=10)
-    plt.grid(True, alpha=0.3)
-    
-    # Draw IBPB reference lines once, using the same color as each predictor's MWAIT points.
-    has_ibpb = any(data['ibpb_ratios'] for data in all_data.values())
-    if has_ibpb:
-        x_range = [X_MIN, X_MAX]
-        plt.plot(x_range, [0, 0], color=colors['CBP'], linestyle='-',
-                 linewidth=1.8, alpha=0.5, zorder=1, label='_nolegend_')
-        plt.plot(x_range, [1, 1], color=colors['IBP'], linestyle='--',
-                 linewidth=1.8, alpha=0.5, zorder=1, label='_nolegend_')
-        plt.plot(x_range, [1, 1], color=colors['iBTB'], linestyle=':',
-                 linewidth=1.8, alpha=0.5, zorder=2, label='_nolegend_')
-
-    # Compact, square legend on the right. Each row pairs one predictor's
-    # MWAIT marker with its IBPB line.
-    mwait_handles = []
-    ibpb_handles = []
-    for label in ('CBP', 'IBP', 'iBTB'):
-        name = label
-        if label == "CBP":
-            name = "CBP "
-        if label == "IBP":
-            name = "IBP  "
-        mwait_handles.append(
-            Line2D([0], [0], linestyle='none', marker=markers[label],
-                markersize=4.5, markerfacecolor=colors[label],
-                markeredgecolor=colors[label], label=f'{name} (mwait)', alpha=0.6)
-        )
-        if has_ibpb:
-            ibpb_linestyle = {'CBP': '-', 'IBP': '--', 'iBTB': ':'}[label]
-            ibpb_handles.append(
-                Line2D([0], [0], color=colors[label], linestyle=ibpb_linestyle,
-                    linewidth=1.8, label=f'{name} (ibpb)', alpha=0.65)
-            )
-
-
-    # Matplotlib fills legend columns vertically; this order gives paired rows:
-    # CBP MWAIT | CBP IBPB, IBP MWAIT | IBP IBPB, iBTB MWAIT | iBTB IBPB.
-    legend_handles = mwait_handles + ibpb_handles
-
-    if legend_handles:
-        plt.legend(handles=legend_handles, ncol=2.5, fontsize=8,
-                   handlelength=1.0, handletextpad=0.3,
-                   labelspacing=0.22, columnspacing=0.7,
-                   borderpad=0.3, markerscale=0.75,
-                   loc='lower right', bbox_to_anchor=(0.99, 0.22),
-                   frameon=True, fancybox=False, framealpha=0.9)
-    
     # Reset cut-off, from all measured durations: last one without a reset, first one with
     below, above = [], []
     for data in all_data.values():
@@ -267,21 +160,52 @@ def main():
             (above if 1 - np.mean(ratios_at) > 0.5 else below).append(cycles / TSC_HZ * 10**6)
     cut_low, cut_high = max(below), min(above)
     print(f"Reset cut-off: between {cut_low:.1f} and {cut_high:.1f} us")
-    plt.axvline(cut_high, color='black', linestyle='--', linewidth=1, zorder=2)
-    plt.text(cut_high - 3, 0.5, f'{cut_high:.0f} us', ha='right', va='center', fontsize=8)
-    # Format the plot
-    plt.tight_layout()
-    plt.xlim(X_MIN, X_MAX)
-    # Save both linear and log scale versions
-    plt.yscale('linear')
-    plt.savefig('mwait-linear.png', dpi=300, bbox_inches='tight')
-    plt.savefig('mwait-linear.pdf', format='pdf', bbox_inches='tight')
-    
-    # plt.yscale('log')
-    # plt.savefig('mwait-log.png', dpi=300, bbox_inches='tight')
-    # plt.savefig('mwait-log.pdf', format='pdf', bbox_inches='tight')
-    
-    # plt.show()
+
+    # Create the plot: one row per predictor, mwait on the left and ibpb on the right
+    plt.rcParams.update({'font.size': 8, 'pdf.fonttype': 42, 'axes.linewidth': 0.7,
+                         'xtick.major.width': 0.7, 'ytick.major.width': 0.7})
+    fig, axes = plt.subplots(len(COLORS), 2, figsize=(4, 2.1), sharex='col', sharey=True,
+                             gridspec_kw={'hspace': 0.28, 'wspace': 0.093, 'width_ratios': [8, 1]})
+
+    for (ax_mwait, ax_ibpb), label in zip(axes, COLORS):
+        time_ratios = all_data[label]['time_ratios']
+        ibpb_ratios = all_data[label]['ibpb_ratios']
+        marker, size = MARKERS[label]
+        style = {'marker': marker, 's': size, 'color': COLORS[label],
+                 'alpha': 0.6, 'linewidths': 0.8, 'zorder': 3}
+
+        # Average reset success rate for each measured mwait duration (TSC cycles to us)
+        durations = [c for c in sorted(time_ratios) if c / TSC_HZ * 10**6 <= X_MAX]
+        ax_mwait.scatter([c / TSC_HZ * 10**6 for c in durations],
+                         [1 - np.mean(remove_outliers(time_ratios[c])) for c in durations], **style)
+        if ibpb_ratios:
+            ax_ibpb.scatter([0], [1 - np.mean(remove_outliers(ibpb_ratios))], **style)
+
+        ax_mwait.set(xlim=(X_MIN, X_MAX), ylim=(-0.25, 1.25), yticks=[0, 1])
+        ax_ibpb.set(xlim=(-1, 1), xticks=[])
+        for ax in (ax_mwait, ax_ibpb):
+            ax.spines[['top', 'right']].set_visible(False)
+            ax.grid(axis='y', alpha=0.35, linewidth=0.5)
+            ax.set_axisbelow(True)
+            ax.patch.set_visible(False)  # keeps the cut-off line visible behind the rows
+        ax_ibpb.spines['left'].set_visible(False)
+        ax_ibpb.tick_params(left=False)
+        ax_ibpb.text(1.12, 0.5, label, transform=ax_ibpb.transAxes, va='center',
+                     color=COLORS[label], weight='bold')
+
+    # One cut-off line through all rows
+    fig.add_artist(ConnectionPatch((cut_high, 1.25), (cut_high, -0.25), 'data', 'data',
+                                   axesA=axes[0, 0], axesB=axes[-1, 0],
+                                   color='0.5', linewidth=1, linestyle=':', zorder=0))
+    axes[0, 0].text(cut_high, 1.3, rf'{cut_high:.0f} $\mu$s', ha='center', va='bottom',
+                    fontsize=7.5, color='0.25')
+
+    axes[-1, 0].set_xlabel(r'mwait duration [$\mu$s]')
+    axes[-1, 1].set_xlabel('ibpb', labelpad=5.5)
+    fig.supylabel('Reset success rate', x=0.04, fontsize=8)
+
+    fig.savefig('mwait-linear.png', dpi=300, bbox_inches='tight', pad_inches=0.03)
+    fig.savefig('mwait-linear.pdf', format='pdf', bbox_inches='tight', pad_inches=0.03)
 
     # Print statistics for each dataset
     for label, data in all_data.items():
